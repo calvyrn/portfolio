@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231F5A5C%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pell &amp; Hart · Sofas and chairs built by hand in Red Hook, Brooklyn</title>
 <meta name="description" content="Made-to-order sofas and chairs, hand-built in our Red Hook workshop. Choose the size, fabric and legs in 3D, order free fabric swatches, and visit the showroom.">
@@ -22,7 +23,7 @@ img{display:block;max-width:100%}a{color:inherit}
 #pre.done{opacity:0;visibility:hidden}
 #pre .in{text-align:center}#pre .ser{font-size:44px}#pre p{color:var(--brown);font-size:14px;margin-top:8px}
 #pre .bar{width:220px;height:1px;background:var(--line);margin:22px auto 0;overflow:hidden}#pre .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
-.topbar{position:relative;z-index:30;background:var(--ink);color:#cbbfb2;font-size:12.5px;text-align:center;padding:6px 14px}.topbar a{color:#fff}
+.topbar{position:relative;z-index:30;background:var(--ink);color:#cbbfb2;font-size:12.5px;text-align:center;padding:6px 14px}.topbar a{color:#fff;text-decoration:underline}
 header{position:fixed;left:0;right:0;top:var(--tb,31px);z-index:40;transition:top .4s,background .4s,box-shadow .4s}
 header.solid{top:0;background:rgba(243,239,232,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .nav{display:flex;align-items:center;gap:34px;height:78px}
@@ -295,11 +296,11 @@ footer.site{background:var(--ink);color:#c9bcae;padding:100px 0 40px;margin-top:
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="bagT">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="bagT">
  <div class="dh"><h3 id="bagT">Your bag</h3><button class="x" id="bagX" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></button></div>
  <ul class="items" id="items"></ul>
  <div class="dfoot"><div class="tot"><span>Total</span><span id="bagTot">$0</span></div><span style="font-size:14px;color:var(--brown)">Delivery and setup in NYC included. 50% deposit today, the rest before delivery.</span><button class="btn" id="checkout">Reserve a build slot<svg><use href="#i-arrow"/></svg></button><p id="coMsg" style="font-size:14px;color:var(--brown);margin-top:10px"></p></div>
-</aside>
+</div>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>

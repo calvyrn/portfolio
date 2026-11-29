@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23B48A4A%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resham House · South Asian occasion wear in Sugar Land, TX · Mehndi, nikkah and walima outfits</title>
 <meta name="description" content="Hand-embroidered shalwar kameez, organza sets and bridal wear, made to your measurements. Shop online or reserve a try-on at our Sugar Land, Texas studio.">
@@ -9,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--plum:#2A1420;--rose:#C98F8A;--blush:#F6E9E7;--gold:#B48A4A;--ink:#21141A;--mute:#7A6168;--line:#E4CFCB}
+:root{--plum:#2A1420;--rose:#C98F8A;--blush:#F6E9E7;--gold:#76572a;--ink:#21141A;--mute:#7A6168;--line:#E4CFCB}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:300 17px/1.65 "Jost",system-ui,sans-serif;color:var(--ink);background:var(--blush)}
 img{max-width:100%;display:block}a{color:inherit}
@@ -17,7 +18,7 @@ h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;line-height:1;m
 h2{font-size:clamp(2.4rem,5vw,4.4rem);letter-spacing:-.02em}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
-.topbar{background:var(--plum);color:#e9cfcf;font-size:13px;text-align:center;padding:7px 14px}.topbar a{color:#fff}
+.topbar{background:var(--plum);color:#e9cfcf;font-size:13px;text-align:center;padding:7px 14px}.topbar a{color:#fff;text-decoration:underline}
 header{position:fixed;left:0;right:0;top:var(--tb,33px);z-index:40;color:#fff;transition:background .4s,top .4s,color .4s}
 header.solid{top:0;background:rgba(246,233,231,.94);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;height:72px;gap:32px}
@@ -289,7 +290,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:500;font-size:14p
 </footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+<div class="drawer" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
  <div class="dhd"><h3 id="qvTitle">Look</h3><button class="close" data-close aria-label="Close">×</button></div>
  <div class="qvimg"><img id="qvImg" src="" alt=""></div>
  <form class="qvbody" id="qvForm" novalidate>
@@ -305,8 +306,8 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:500;font-size:14p
   <div class="err" id="eMeas"></div>
   <button class="btn" type="submit" style="width:100%">Add to bag</button>
  </form>
-</aside>
-<aside class="drawer" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+</div>
+<div class="drawer" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
  <div class="dhd"><h3 id="bagTitle">Your bag</h3><button class="close" data-close aria-label="Close">×</button></div>
  <ul class="bagitems" id="bagItems"></ul>
  <div class="bagfoot">
@@ -325,7 +326,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:500;font-size:14p
   </form>
   <div class="okbox" id="tryOk" tabindex="-1"></div>
  </div>
-</aside>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>

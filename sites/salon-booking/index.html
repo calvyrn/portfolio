@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%239CAF88%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fern &amp; Fade | Hair Studio in Plaza Midwood, Charlotte · Book Online</title>
 <meta name="description" content="Example concept by Calvyrn: a hair studio website where clients pick a service, a stylist and a time, any hour of the day.">
@@ -9,14 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--plum:#4A2C40;--sage:#9CAF88;--blush:#F3D7D3;--milk:#FFFDFB;--ink:#2A1F27;--muted:#76656F;--line:#EBDDDD}
+:root{--plum:#4A2C40;--sage:#9CAF88;--blush:#F3D7D3;--milk:#FFFDFB;--ink:#2A1F27;--muted:#665660;--line:#EBDDDD}
 *{box-sizing:border-box}
 body{margin:0;background:var(--milk);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .concept{background:var(--plum);color:var(--blush);text-align:center;font-size:13px;padding:7px 12px}
-.concept a{color:#fff}
+.concept a{color:#fff;text-decoration:underline}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
 .logo{font:400 30px/1 "DM Serif Display",serif;text-decoration:none;color:var(--plum)}
@@ -173,7 +174,7 @@ footer.big{background:var(--plum);color:var(--blush);padding:40px 0;font-size:14
 <script>
 (() => {
   const SVC = [["Women's cut and style", "60 min", 68], ["Men's cut", "30 min", 42], ["Skin fade", "45 min", 46], ["Single process color", "90 min", 95], ["Blowout", "40 min", 45]];
-  const STY = [["Ari", "Cuts & fades", "#9CAF88"], ["Noor", "Color", "#4A2C40"], ["Dee", "Curly hair", "#C08497"], ["Any", "First available", "#76656F"]];
+  const STY = [["Ari", "Cuts & fades", "#9CAF88"], ["Noor", "Color", "#4A2C40"], ["Dee", "Curly hair", "#C08497"], ["Any", "First available", "#665660"]];
   const s = {svc: null, sty: null, day: null, time: null}; let p = 0;
   const $ = q => document.querySelector(q), panes = [...document.querySelectorAll('.pane')], steps = [...document.querySelectorAll('.stepper span')];
   const pick = (box, btn) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));

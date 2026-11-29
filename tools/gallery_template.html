@@ -5,11 +5,11 @@
 <meta property="og:title" content="Calvyrn portfolio: {{COUNT}} working websites">
 <meta property="og:description" content="Open any of them on your phone and try it: booking, ordering, calculators and interactive 3D.">
 <meta property="og:image" content="https://calvyrn.github.io/portfolio/sites/freight-globe/screenshots/mockup-laptop.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%234B3CF5%22/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F6F7F9;--ink:#0F1115;--mute:#5B6170;--line:#E2E4EA;--accent:#4B3CF5;--soft:#ECEBFF;--card:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
 a{color:inherit}img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
@@ -41,6 +41,30 @@ h1 em{font-style:italic;font-weight:500;color:var(--accent)}
 .collage img{width:100%;height:100%;object-fit:cover}
 .collage .tag{position:absolute;left:5%;bottom:6%;background:#fff;border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 14px 30px -10px rgba(15,17,21,.3);display:flex;gap:10px;align-items:center}
 .collage .tag i{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.2)}
+
+
+/* showreel hero */
+.reel{position:relative;height:620vh;background:#0F1115;margin-top:-69px}
+.reel .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.reel .rv-hero{position:absolute;inset:0;background:#0F1115}
+.reel .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,11,14,.72),rgba(10,11,14,.15) 55%,rgba(10,11,14,0)),linear-gradient(0deg,rgba(10,11,14,.55),rgba(10,11,14,0) 35%)}
+.reel .intro{position:absolute;left:0;right:0;bottom:12vh;color:#fff}
+.reel h1{color:#fff;font-size:clamp(3rem,7.4vw,7.2rem);max-width:11ch}
+.reel h1 em{color:#B9B2FF}
+.reel .intro p{color:#d5d8e0;max-width:38ch;font-size:19px;margin:20px 0 26px}
+.reel .stats span{color:#b8bcc8}.reel .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.reel .btn.line:hover{border-color:#fff}
+.reel .cap{position:absolute;left:0;right:0;bottom:12vh;color:#fff;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s;pointer-events:none}
+.reel .cap.on{opacity:1;transform:none;pointer-events:auto}
+.reel .cap small{display:block;font-weight:600;font-size:14px;color:#B9B2FF;margin-bottom:8px}
+.reel .cap b{display:block;font-weight:800;font-size:clamp(2.2rem,4.6vw,4.4rem);line-height:1;letter-spacing:-.03em;max-width:16ch}
+.reel .cap p{color:#d5d8e0;max-width:44ch;margin:14px 0 20px;font-size:17px}
+.reel .cap a{background:#fff;color:var(--ink)}
+.reel .dots{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.reel .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s,transform .3s}.reel .dots i.on{background:#fff;transform:scale(1.4)}
+.reel .load{position:absolute;left:0;top:0;height:3px;background:#B9B2FF;width:0;transition:width .3s,opacity .6s}
+.reel .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;font-size:13px;opacity:.85;transition:opacity .4s}
+header.over:not(.sc){background:transparent;color:#fff}header.over:not(.sc) .nav ul a{color:#d5d8e0}
+@media(max-width:620px){.reel .intro p{font-size:16.5px}.reel .dots{right:12px}.reel .cap p{font-size:15.5px}}
 
 /* logos strip */
 .inds{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;color:var(--mute);font-weight:500}
@@ -106,26 +130,28 @@ footer{padding:0 0 30px;font-size:14px;color:var(--mute);display:flex;justify-co
 @media(max-width:620px){.grid,.steps{grid-template-columns:1fr}.hero{padding:34px 0 30px}.hero p{font-size:17px}.acts .btn{padding:12px 16px}.nav .btn{padding:10px 14px;font-size:14px}.sect{padding:72px 0}.stats{gap:22px}.stats b{font-size:28px}.fmedia .ph{width:34%;right:-6px}.feat:nth-child(even) .fmedia .ph{left:-6px}.card .cover .p{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header id="hdr"><div class="wrap nav">
+<header id="hdr" class="over"><div class="wrap nav">
  <a class="brand" href="https://calvyrn.com"><i aria-hidden="true"></i>Calvyrn</a>
  <ul><li><a href="#featured">Featured</a></li><li><a href="#work">All work</a></li><li><a href="#process">How we work</a></li></ul>
  <a class="btn acc" href="https://calvyrn.com/contact.html">Get a free concept</a>
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap hgrid">
- <div>
-  <h1>Websites that <em>do a job</em> for the business.</h1>
-  <p>Booking, ordering, quote calculators, client portals and interactive 3D. Every project below is live: open it on your phone and try it.</p>
-  <div class="acts"><a class="btn" href="#work">Browse {{COUNT}} live sites</a><a class="btn line" href="https://calvyrn.com/contact.html">Start a project</a></div>
-  <div class="stats"><div><b>{{COUNT}}</b><span>live, working sites</span></div><div><b>{{INDCOUNT}}</b><span>industries</span></div><div><b>{{THREED}}</b><span>with interactive 3D</span></div></div>
+<section class="reel" id="reel" aria-label="A scroll walk through real 360 degree views from the portfolio sites">
+ <div class="stage">
+  <div class="rv-hero" id="hpano" role="img" aria-label="Real 360 degree photographs from portfolio sites: a museum hall, a climbing gym, a cinema, a grill house, a country house lounge, a car workshop and an indoor pool."></div>
+  <div class="shade"></div><div class="load" id="load"></div>
+  <div class="intro" id="intro"><div class="wrap">
+   <h1>Websites you can <em>walk into.</em></h1>
+   <p>Real 360° photos that move as you scroll, 3D product views, and booking, ordering and quotes that actually work. Keep scrolling: you're walking through our sites.</p>
+   <div class="acts"><a class="btn acc" href="#work">Browse {{COUNT}} live sites</a><a class="btn line" href="https://calvyrn.com/contact.html">Start a project</a></div>
+   <div class="stats"><div><b>{{COUNT}}</b><span>live, working sites</span></div><div><b>{{INDCOUNT}}</b><span>industries</span></div><div><b>{{THREED}}</b><span>with real 360° or 3D</span></div></div>
+  </div></div>
+  <div id="caps"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="hint" id="hint">Scroll to walk through</div>
  </div>
- <div class="collage" aria-hidden="true">
-  <div class="lap"><img src="sites/freight-globe/screenshots/mockup-laptop.jpg" alt=""></div>
-  <div class="ph"><img src="sites/eastern-wear-motion/screenshots/mockup-phone.jpg" alt=""></div>
-  <div class="tag"><i></i>Live: shipment tracking on a 3D globe</div>
- </div>
-</div></section>
+</section>
 
 <div class="inds" aria-hidden="true"><div class="run">{{INDSTRIP}}{{INDSTRIP}}</div></div>
 
@@ -164,7 +190,37 @@ footer{padding:0 0 30px;font-size:14px;color:var(--mute);display:flex;justify-co
 </div>
 </main>
 <script>
-const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>10),{passive:true});
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.groups.split(' ').includes(f)))});
+</script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+<script type="module">
+import {createPano,scrollDirector,stickyProgress} from './shared/realview.js';
+const $=id=>document.getElementById(id);const mob=innerWidth<680,F=mob?14:0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis=null;if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.09});(function r(t){lenis.raf(t);requestAnimationFrame(r)})(0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-70,duration:1.6}):t.scrollIntoView()}));
+const P=(slug,n)=>({src:`sites/${slug}/pano/${n}-6k.jpg`,srcMobile:`sites/${slug}/pano/${n}-3k.jpg`});
+const R=[
+ {id:'museum',slug:'natural-history-museum',pano:'hall_of_mammals',ind:'Museum',t:'Hollins Museum of Natural History',d:'Scroll from the mammal hall into a whale skeleton, then book a timed entry.',K:[[-168,-4,78],[-118,-4,66]]},
+ {id:'gym',slug:'climbing-gym',pano:'climbing_gym',ind:'Climbing gym',t:'Crux climbing and strength',d:'Look up the wall in 360°, then book a free first session.',K:[[-48,-6,80],[10,40,68]]},
+ {id:'cinema',slug:'cinema',pano:'pretville_cinema',ind:'Independent cinema',t:'The Lantern Picture House',d:'Walk into the hall, pick a showtime and choose your seat.',K:[[-150,-4,78],[-40,-6,70]]},
+ {id:'grill',slug:'grill-house',pano:'warm_restaurant',ind:'Restaurant',t:'Emberveld grill house',d:'See the room by day and by night, then book a table.',K:[[-40,-4,78],[40,-4,70]]},
+ {id:'hotel',slug:'country-house-hotel',pano:'lythwood_lounge',ind:'Country house hotel',t:'Mistbelt House',d:'Every room in 360° and a stay price worked out as you choose.',K:[[-165,-4,80],[-60,-2,72]]},
+ {id:'auto',slug:'auto-service',pano:'autoshop_01',ind:'Car workshop',t:'Kestrel Auto Works',d:'Follow a car through the workshop, then book a bay at a fixed price.',K:[[-160,-2,80],[-90,-4,70]]},
+ {id:'pool',slug:'spa-pool',pano:'indoor_pool',ind:'Bathhouse and yoga',t:'Stillwater Bathhouse',d:'Down the stairs to a warm pool, then save a mat in a class.',K:[[-40,-8,76],[30,-16,70]]}];
+const scenes={};R.forEach(r=>scenes[r.id]={...P(r.slug,r.pano),yaw:r.K[0][0]});
+const intro=.1,n=R.length,span=(1-intro)/n;
+const SEGS=R.map((r,i)=>{const a=intro*(i>0)+i*span,b=intro+(i+1)*span;return {id:r.id,until:i===n-1?undefined:b,K:[[i?a:0,r.K[0][0],r.K[0][1],r.K[0][2]+F],[b,r.K[1][0],r.K[1][1],r.K[1][2]+F]]}});
+$('caps').innerHTML=R.map((r,i)=>`<div class="cap" data-i="${i}"><div class="wrap"><small>${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')} · ${r.ind}</small><b>${r.t}</b><p>${r.d}</p><a class="btn" href="sites/${r.slug}/">Open this site</a></div></div>`).join('');
+$('dots').innerHTML=R.map(()=>'<i></i>').join('');
+const hero=createPano($('hpano'),{scenes,start:'museum',fov:78+F,auto:0,onProgress:(id,p)=>{if(id==='museum')$('load').style.width=(p*100)+'%'},onReady:()=>{$('load').style.opacity=0}});
+hero.interactive(false);const dir=scrollDirector(hero,SEGS,.06);
+const caps=[...document.querySelectorAll('.cap')],dots=[...document.querySelectorAll('.dots i')];let last=-2;
+function onScroll(){$('hdr').classList.toggle('sc',scrollY>innerHeight*6);const p=stickyProgress($('reel'));dir(p);
+ $('intro').style.opacity=Math.max(0,1-p/intro*1.6);$('intro').style.pointerEvents=p<intro*.5?'auto':'none';$('hint').style.opacity=p>.02?0:.85;
+ const k=p<intro?-1:Math.min(n-1,Math.floor((p-intro)/span)),inside=k>=0&&((p-intro)-k*span)/span>.12&&((p-intro)-k*span)/span<.9;
+ const on=inside?k:-1;if(on!==last){last=on;caps.forEach((c,i)=>c.classList.toggle('on',i===on))}dots.forEach((d,i)=>d.classList.toggle('on',i===k))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
 </body></html>

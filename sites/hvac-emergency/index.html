@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23FF8C42%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coolwater Heating &amp; Air | 24/7 AC Repair in Tampa, FL · (813) 555-0109</title>
 <meta name="description" content="24/7 AC repair, heating and new system installs across Tampa Bay. Real people answer day and night, arrival windows you choose, upfront prices before work starts. Call (813) 555-0109.">
@@ -9,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0A2342;--navy2:#0E2E55;--teal:#2CA6A4;--teal2:#1B998B;--bg:#F7F9FC;--hot:#FF8C42;--ink:#0A2342;--mut:#55657A;--line:#DCE4EE;--disp:"Archivo",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif}
+:root{--navy:#0A2342;--navy2:#0E2E55;--teal:#2CA6A4;--teal2:#137a6f;--bg:#F7F9FC;--hot:#FF8C42;--ink:#0A2342;--mut:#55657A;--line:#DCE4EE;--disp:"Archivo",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--body)}
@@ -18,7 +19,7 @@ img{max-width:100%;display:block}a{color:inherit}
 .x{font-family:var(--disp);font-stretch:125%}
 .wrap{max-width:1220px;margin:0 auto;padding:0 28px}
 @media(max-width:560px){.wrap{padding:0 18px}}
-.concept{background:#061629;color:#AFC0D4;font-size:13px;text-align:center;padding:7px 16px}.concept a{color:#7FE0DE}
+.concept{background:#061629;color:#AFC0D4;font-size:13px;text-align:center;padding:7px 16px}.concept a{color:#7FE0DE;text-decoration:underline}
 header.top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:26px;height:78px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy)}
@@ -490,7 +491,7 @@ footer .legal a{color:#fff}
     e.preventDefault(); const z = $('#zip').value.trim();
     if (!/^\d{5}$/.test(z)) { $('#zipOut').textContent = 'Enter a 5-digit ZIP code.'; return; }
     const n = +z; const ok = (n >= 33503 && n <= 33715) || (n >= 33755 && n <= 33786) || (n >= 33540 && n <= 33549);
-    $('#zipOut').innerHTML = ok ? `<b style="color:#1B998B">Yes, we serve ${z}.</b> Typical arrival: within your chosen 4-hour window.` : `${z} is outside our usual area, but call us. We may still be able to help.`;
+    $('#zipOut').innerHTML = ok ? `<b style="color:#137a6f">Yes, we serve ${z}.</b> Typical arrival: within your chosen 4-hour window.` : `${z} is outside our usual area, but call us. We may still be able to help.`;
   });
 })();
 </script>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23F2A900%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wool &amp; Wheel · Yarn shop and knitting workshops · Browse the shop in 360°</title>
 <meta name="description" content="A yarn shop with local wool, spinning and knitting workshops. Browse the real shop in 360°, tap the shelves to shop, and book a class.">
@@ -9,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
-:root{--lav:#F1EEF6;--ink:#2A1F33;--mari:#F2A900;--moss:#6C8A3C;--mute:#6E6578;--line:#DDD6E6;--rv-font:"Nunito Sans"}
+:root{--lav:#F1EEF6;--ink:#2A1F33;--mari:#F2A900;--moss:#56702f;--mute:#6E6578;--line:#DDD6E6;--rv-font:"Nunito Sans"}
 *{box-sizing:border-box;margin:0}
 html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
 body{font:400 17px/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--lav);-webkit-font-smoothing:antialiased}
@@ -18,7 +19,7 @@ img{display:block;max-width:100%}a{color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
 .y{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1}
 .ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.topbar{background:var(--ink);color:#c8bfd2;font-size:12.5px;text-align:center;padding:6px 14px;position:relative;z-index:30}.topbar a{color:#fff}
+.topbar{background:var(--ink);color:#c8bfd2;font-size:12.5px;text-align:center;padding:6px 14px;position:relative;z-index:30}.topbar a{color:#fff;text-decoration:underline}
 #pre{position:fixed;inset:0;z-index:100;background:var(--lav);display:grid;place-items:center;transition:opacity .9s .2s,visibility .9s .2s}
 #pre.done{opacity:0;visibility:hidden}#pre .y{font-size:46px;text-align:center}#pre p{font-size:14px;color:var(--mute);margin-top:6px;text-align:center}
 #pre .bar{width:200px;height:3px;border-radius:2px;background:var(--line);margin:16px auto 0}#pre .bar i{display:block;height:100%;width:0;background:var(--moss);border-radius:2px;transition:width .3s}
@@ -196,11 +197,11 @@ footer{background:var(--ink);color:#c8bfd2;padding:90px 0 36px}
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="bagT">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="bagT">
  <div class="dh"><h3 id="bagT">Your bag</h3><button class="x" id="bagX" aria-label="Close">×</button></div>
  <ul class="items" id="items"></ul>
  <div class="dfoot"><div class="tot"><span>Total</span><span id="bagTot">R0</span></div><p id="bagShip" style="font-size:14px;color:var(--mute);margin-top:4px"></p><button class="btn g" id="checkout">Checkout</button><p id="coMsg" style="font-size:14px;color:var(--mute);margin-top:8px"></p></div>
-</aside>
+</div>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
@@ -211,7 +212,7 @@ const K=boot({preLabel:'Winding the skeins'});const {$,mob}=K;
 const S=n=>({src:`pano/${n}-6k.jpg`,srcMobile:`pano/${n}-3k.jpg`});const F=mob?14:0;const fmt=n=>n.toLocaleString('en-US');
 
 /* products */
-const P=[{id:'merino',n:'Coastal Merino DK',fb:'Local merino · 100 g',d:'Soft enough for baby clothes, tough enough for socks.',p:145,c:[['#2E5E8C','Atlantic'],['#C94F4F','Protea'],['#E9C46A','Fynbos gold'],['#6C8A3C','Moss']]},
+const P=[{id:'merino',n:'Coastal Merino DK',fb:'Local merino · 100 g',d:'Soft enough for baby clothes, tough enough for socks.',p:145,c:[['#2E5E8C','Atlantic'],['#C94F4F','Protea'],['#E9C46A','Fynbos gold'],['#56702f','Moss']]},
  {id:'mohair',n:'Karoo Kid Mohair',fb:'Kid mohair and silk · 25 g',d:'A halo you can hold together with anything.',p:120,c:[['#E8D5E8','Blush'],['#9AA9C9','Mist'],['#F3EDE2','Cream']]},
  {id:'chunky',n:'Dune Chunky',fb:'Wool and alpaca · 100 g',d:'Knits up fast: a beanie in an evening.',p:165,c:[['#D99A6C','Sand'],['#57493F','Driftwood'],['#B7C4B0','Sea fog']]},
  {id:'sock',n:'Tidepool Sock',fb:'Merino and nylon · 100 g',d:'Hand-dyed speckles for socks that last.',p:175,c:[['#3E8E8E','Tidepool'],['#8E3B6A','Sea urchin'],['#F2A900','Marigold']]},

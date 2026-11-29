@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23D7262E%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Courtside Squash Club · Book a court, join the box league · Courts in 360°</title>
 <meta name="description" content="Three glass-back squash courts, a box league and a clubhouse with pool tables. Step onto the real court in 360°, book a court and join the league.">
@@ -18,7 +19,7 @@ img{display:block;max-width:100%}a{color:inherit}
 .wrap{max-width:1300px;margin:0 auto;padding:0 32px}
 .c{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.88}
 .ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.topbar{background:var(--navy);color:#a9b2c6;font-size:12.5px;text-align:center;padding:6px 14px;position:relative;z-index:30}.topbar a{color:#fff}
+.topbar{background:var(--navy);color:#a9b2c6;font-size:12.5px;text-align:center;padding:6px 14px;position:relative;z-index:30}.topbar a{color:#fff;text-decoration:underline}
 #pre{position:fixed;inset:0;z-index:100;background:var(--court);display:grid;place-items:center;transition:opacity .9s .2s,visibility .9s .2s}
 #pre.done{opacity:0;visibility:hidden}#pre .c{font-size:64px}#pre p{font-size:14px;color:var(--mute);margin-top:4px;text-align:center}
 #pre .bar{width:200px;height:3px;background:var(--line);margin:16px auto 0}#pre .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
@@ -157,7 +158,7 @@ footer{background:var(--navy);color:#a9b2c6;padding:90px 0 36px;border-top:4px s
 <section class="s" id="book"><div class="wrap">
  <div class="bhead"><div><span class="kick reveal">Book a court</span><h2 class="c h reveal">Pick a box. It's yours.</h2></div><p class="lede reveal">45-minute slots. Off-peak R90, peak R140. Members book 7 days ahead, guests 3.</p></div>
  <div class="days" id="days" role="group" aria-label="Day"></div>
- <div class="grid" id="grid" role="grid" aria-label="Court availability"></div>
+ <div class="grid" id="grid" role="group" aria-label="Court availability"></div>
  <div class="bbar"><span class="msg" id="bmsg">Tap a free slot to book it.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="bname" placeholder="Name on the booking" aria-label="Name on the booking" autocomplete="name"><button class="btn" id="bgo">Book</button></div></div>
 </div></section>
 

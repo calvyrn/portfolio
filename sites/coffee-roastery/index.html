@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23C8763A%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ember Hill Coffee Roasters | Fresh-Roasted Coffee, Café &amp; Subscriptions in East Nashville</title>
 <meta name="description" content="Small-batch coffee roasted every Tuesday and Thursday in East Nashville. Build a coffee subscription, visit the café on Woodland St, or set up wholesale for your office.">
@@ -24,7 +25,7 @@ button,input,select{font:inherit;color:inherit}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-optical-sizing:auto;font-weight:600;letter-spacing:-.02em;margin:0}
 .skip{position:absolute;left:-999px;top:0;background:var(--copper);color:#fff;padding:10px 14px;z-index:99}.skip:focus{left:10px}
 .concept{background:#0F0A08;color:#CBB9A6;text-align:center;font-size:13px;padding:7px 14px;line-height:1.4}
-.concept a{color:var(--sand)}
+.concept a{color:var(--sand);text-decoration:underline}
 .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
 
 /* header */
@@ -819,7 +820,7 @@ if (renderer) {
     // overlays
     chaps.forEach(c => {
       const o = c.classList.contains('intro') && p < .02 ? 1 : winOp(p, +c.dataset.a, +c.dataset.b);
-      c.style.opacity = o; c.style.transform = `translateY(${(1 - o) * 18}px)`; c.classList.toggle('on', o > .5); c.setAttribute('aria-hidden', o < .5);
+      c.style.opacity = o; c.style.transform = `translateY(${(1 - o) * 18}px)`; c.classList.toggle('on', o > .5); c.setAttribute('aria-hidden', o < .5); c.inert = o < .5;
     });
     const m = Math.min(1, Math.max(0, (p - .5) / .41));
     meter.classList.toggle('show', p > .48 && p < .95);
