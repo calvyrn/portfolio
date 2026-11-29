@@ -12,11 +12,14 @@ Website, web app and AI concepts for small businesses, organised by industry. Ev
 | [Skincare brand with a 3D glass bottle and shop](sites/skincare-brand/) | Beauty | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/skincare-brand/) |
 | [Natural history museum with timed tickets](sites/natural-history-museum/) | Culture | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/natural-history-museum/) |
 | [Woodworking school and maker space in real 360°](sites/woodworking-school/) | Education | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/woodworking-school/) |
+| [Music school with a recital hall and piano salon](sites/conservatory/) | Education | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/conservatory/) |
 | [Independent cinema with a seat picker](sites/cinema/) | Entertainment | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/cinema/) |
+| [Community theatre where the curtain rises as you scroll](sites/theater/) | Entertainment | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/theater/) |
 | [Expo and convention centre with 360° site visits and a layout planner](sites/event-venue/) | Events | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/event-venue/) |
 | [Occasion-wear label with a motion hero and scroll lookbook](sites/eastern-wear-motion/) | Fashion | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/eastern-wear-motion/) |
 | [Climbing and strength gym in real 360° with a free-session booking](sites/climbing-gym/) | Fitness | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/climbing-gym/) |
 | [Squash club with a live court grid and box league](sites/squash-club/) | Fitness | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/squash-club/) |
+| [Judo and wrestling club with a family membership calculator](sites/judo-club/) | Fitness | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/judo-club/) |
 | [Coffee roastery with a 3D cup and subscriptions](sites/coffee-roastery/) | Food & drink | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/coffee-roastery/) |
 | [Made-to-order sofa studio with a photoreal 3D room](sites/upholstery/) | Furniture | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/upholstery/) |
 | [Heat pump installer with an exploded 3D unit](sites/heatpump-exploded/) | HVAC | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/heatpump-exploded/) |
@@ -32,6 +35,7 @@ Website, web app and AI concepts for small businesses, organised by industry. Ev
 | [Security installer with a 3D camera coverage planner](sites/security-viewshed/) | Security | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/security-viewshed/) |
 | [Travel agency with a 3D flight globe](sites/travel-agency/) | Travel | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/travel-agency/) |
 | [Farm wedding venue: walk the whole day in 360°](sites/wedding-farm/) | Weddings | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/wedding-farm/) |
+| [Dance studio with class passes and first-dance packages](sites/dance-studio/) | Weddings | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/dance-studio/) |
 | [CPA firm with a client portal](sites/accounting-portal/) | Accounting | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/accounting-portal/) |
 | [Auto shop with repair tracking](sites/auto-repair/) | Auto repair | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/auto-repair/) |
 | [Dental practice with online booking](sites/dental-booking/) | Dental | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/dental-booking/) |

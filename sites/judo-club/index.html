@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%231E5BBF%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northside Judo &amp; Wrestling · Classes for kids and adults · First class free</title>
+<meta name="description" content="Judo and wrestling for ages 5 and up. Walk the real dojo in 360°, find a class on the timetable, price a family membership and book a free first class.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mat:#F2B632;--blue:#1E5BBF;--blue2:#16468F;--teal:#3BA8A0;--white:#F7F9F8;--ink:#10202A;--mute:#5E6E78;--line:rgba(16,32,42,.13);--rv-font:"Lexend"}
+*{box-sizing:border-box;margin:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
+body{font:400 16.5px/1.6 "Lexend",system-ui,sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--mat);outline-offset:3px}
+.wrap{max-width:1260px;margin:0 auto;padding:0 32px}
+.bb{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.88}
+.topbar{background:var(--ink);color:#b9c6cc;font-size:12.5px;text-align:center;padding:6px 14px;position:relative;z-index:30}.topbar a{color:#fff;text-decoration:underline}
+#pre{position:fixed;inset:0;z-index:100;background:var(--blue);color:#fff;display:grid;place-items:center;transition:opacity .9s .2s,visibility .9s .2s}
+#pre.done{opacity:0;visibility:hidden}#pre .bb{font-size:64px;text-align:center}#pre p{font-size:14px;opacity:.8;margin-top:4px;text-align:center}
+#pre .bar{width:200px;height:4px;background:rgba(255,255,255,.2);margin:16px auto 0}#pre .bar i{display:block;height:100%;width:0;background:var(--mat);transition:width .3s}
+header{position:fixed;left:0;right:0;top:var(--tb,31px);z-index:40;transition:top .4s,background .4s;color:#fff}
+header.solid{top:0;background:rgba(247,249,248,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.nav{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font:400 30px "Bebas Neue";white-space:nowrap;letter-spacing:.02em}.logo svg{width:30px;height:30px}
+.nav ul{display:flex;gap:26px;list-style:none;padding:0;margin-left:auto;font-weight:600;font-size:15px}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--mat)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:var(--mat);color:var(--ink);font:700 15.5px "Lexend";padding:14px 22px;border-radius:8px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 0 #b8841a}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #b8841a}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b8841a}
+.btn.b{background:var(--blue);color:#fff;box-shadow:0 4px 0 #0e3270}
+.btn svg{width:18px;height:18px}header .btn{padding:10px 16px;font-size:14px}
+.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+#hero{position:relative;height:420vh;background:#000;color:#fff}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,20,30,.7),rgba(8,20,30,0) 56%),linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 62%,rgba(0,0,0,.55))}
+.htxt{position:absolute;left:0;right:0;bottom:10vh;pointer-events:none}
+.htxt h1{font-size:clamp(4rem,7.6vw,8rem);max-width:11ch}.htxt h1 span{color:var(--mat)}
+.htxt p{max-width:38ch;font-size:18px;margin:18px 0 26px;color:#e8eef0}.htxt .btn{pointer-events:auto}
+.belt{position:absolute;right:34px;bottom:10vh;width:280px;background:#fff;color:var(--ink);padding:18px;border-radius:12px;transition:opacity .5s}
+.belt .t{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--blue)}
+.belt h3{font:400 34px/.9 "Bebas Neue";margin:6px 0}
+.belts{display:flex;gap:4px;margin-top:10px}.belts i{flex:1;height:10px;border-radius:2px}
+.belt small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+.cap{position:absolute;left:0;right:0;bottom:10vh;pointer-events:none}
+.cap .in{max-width:560px;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.cap.on .in{opacity:1;transform:none}
+.cap h2{font-size:clamp(3.6rem,8vw,8rem)}.cap p{font-size:18px;margin-top:10px;max-width:36ch;color:#e8eef0}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:13px;opacity:.85;transition:opacity .4s}
+
+section.s{padding:120px 0}
+.kick{font-weight:700;color:var(--blue);font-size:13.5px;letter-spacing:.1em;display:block;margin-bottom:10px}
+h2.h{font-size:clamp(3.6rem,8vw,8rem);max-width:13ch}
+.lede{font-size:19px;color:#3c4c56;max-width:48ch;margin-top:16px}
+/* timetable */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.filters button{border:2px solid var(--line);background:#fff;font:600 15px "Lexend";padding:10px 16px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tt{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
+.day h3{font:400 30px/1 "Bebas Neue";padding:10px 0;border-bottom:3px solid var(--ink);margin-bottom:10px}
+.cls{width:100%;text-align:left;border:0;border-left:6px solid var(--c);background:#fff;padding:12px;margin-bottom:8px;border-radius:0 8px 8px 0;cursor:pointer;font:inherit;color:inherit;box-shadow:0 1px 0 var(--line);transition:transform .2s,opacity .3s}
+.cls:hover{transform:translateX(3px)}.cls b{display:block;font-size:14.5px}.cls small{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.cls.dim{opacity:.18;pointer-events:none}.cls[aria-pressed=true]{background:var(--ink);color:#fff}.cls[aria-pressed=true] small{color:#b9c6cc}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13.5px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* membership */
+#price{background:var(--blue);color:#fff}
+#price .kick{color:var(--mat)}#price .lede{color:#dce6f7}
+.mw{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;margin-top:46px;align-items:start}
+.opt{margin-bottom:26px}.opt h3{font-size:14px;font-weight:700;letter-spacing:.06em;color:#bcd0f2;margin-bottom:10px}
+.seg{display:flex;background:var(--blue2);border-radius:10px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;color:#fff;font:600 15px "Lexend";padding:12px 8px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.people{display:grid;gap:8px}
+.person{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:var(--blue2);border-radius:10px;padding:10px 12px}
+.person select{font:500 15px "Lexend";padding:8px;border-radius:8px;border:0;background:#fff;color:var(--ink)}
+.person label{font-size:13.5px;display:flex;gap:6px;align-items:center}.person input{accent-color:var(--mat);width:16px;height:16px}
+.person .x{border:0;background:none;color:#bcd0f2;font-size:20px;cursor:pointer;width:32px}
+.add{border:2px dashed rgba(255,255,255,.4);background:none;color:#fff;font:600 15px "Lexend";padding:12px;border-radius:10px;cursor:pointer}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:26px;position:sticky;top:96px}
+.card h3{font:400 38px/.9 "Bebas Neue"}.card .sub{color:var(--mute);font-size:14.5px;margin-top:6px}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);font-size:15px}.card dd{margin:0;font-variant-numeric:tabular-nums}
+.card .save{color:#177a4a;font-weight:600}
+.card .tot{display:flex;justify-content:space-between;align-items:baseline;font:400 54px/1 "Bebas Neue"}.card .tot small{font:600 14px "Lexend";color:var(--mute)}
+/* trial */
+.tw{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;margin-top:40px;align-items:start}
+form.f{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 0 var(--line);display:grid;gap:12px}
+.f label{font-size:14px;font-weight:600;display:grid;gap:5px}
+.f input,.f select{font:400 16px "Lexend";padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
+.f input[aria-invalid=true],.f select[aria-invalid=true]{border-color:#c0261d}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{font-size:14px;min-height:1.2em;color:#c0261d}.msg.ok{color:#177a4a}
+.faq{display:grid;gap:10px}.faq details{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 2px 0 var(--line)}.faq summary{font-weight:600;cursor:pointer}.faq p{color:var(--mute);margin-top:8px;font-size:15px}
+/* tour */
+#tour{padding:110px 0 0}
+.viewer{position:relative;height:min(80vh,780px);margin-top:26px;overflow:hidden;border-radius:16px 16px 0 0;background:#000}
+.vctl{position:absolute;right:16px;bottom:16px;display:flex;gap:6px;z-index:3}.vctl button{width:46px;height:46px;border:0;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center}.vctl .ico{width:20px;height:20px}
+.info{position:absolute;left:16px;bottom:16px;z-index:3;max-width:340px;background:rgba(16,32,42,.86);color:#fff;backdrop-filter:blur(8px);padding:14px 16px;border-radius:10px;font-size:14.5px;opacity:0;transition:opacity .4s}.info.on{opacity:1}
+[data-load]{background:#000;color:#999}
+footer{background:var(--ink);color:#b9c6cc;padding:90px 0 36px}
+.fbig{font-size:clamp(4rem,13vw,13rem);color:#fff}.fbig span{color:var(--mat)}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-top:40px;font-size:15px}.fcols h4{color:#fff;font-size:14px;margin-bottom:10px}.fcols ul{list-style:none;padding:0;display:grid;gap:6px}.fcols a{text-decoration:none}
+.legal{margin-top:50px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:1060px){.nav ul{display:none}.tt{grid-template-columns:repeat(3,1fr)}.mw,.tw{grid-template-columns:1fr}.card{position:static}}
+@media(max-width:680px){body{font-size:16px}.wrap{padding:0 18px}.topbar{font-size:11px}.nav{height:62px}.logo{font-size:24px}header .btn{padding:9px 12px}
+ .htxt h1{font-size:4.6rem}.htxt p{font-size:16px}.belt{display:none}.cap h2{font-size:3.8rem}section.s{padding:84px 0}
+ .tt{grid-template-columns:repeat(2,1fr)}.person{grid-template-columns:1fr auto}.person label{grid-column:1/-1}.f .two{grid-template-columns:1fr}.viewer{height:72vh}.fcols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<style id="rvcss"></style>
+</head>
+<body>
+<div id="pre" role="status"><div><div class="bb">Northside Judo</div><p id="preTxt">Rolling out the mats · 0%</p><div class="bar"><i id="preBar"></i></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M6 19c6-3 14-3 20 0M11 26l3-7M21 26l-3-7"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+ <symbol id="i-zin" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-zout" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</svg>
+<div class="topbar">Example concept by <a href="https://calvyrn.com">Calvyrn</a>. Northside Judo &amp; Wrestling, its coaches and prices are fictional; 555 numbers are placeholders. 360° photo is real.</div>
+<header id="hdr"><div class="wrap nav">
+ <a class="logo" href="#top"><svg class="ico"><use href="#i-logo"/></svg>Northside Judo</a>
+ <ul><li><a href="#classes">Timetable</a></li><li><a href="#price">Membership</a></li><li><a href="#trial">Free class</a></li><li><a href="#tour">360° dojo</a></li></ul>
+ <a class="btn" href="#trial">First class free</a>
+</div></header>
+
+<main id="top">
+<section id="hero" aria-label="Scroll around the dojo in a real 360 degree photo">
+ <div class="stage">
+  <div class="rv-hero" id="hpano" role="img" aria-label="Real 360 degree photo of a bright sports hall with yellow and blue judo mats, wall bars, climbing ropes, punch bags and tall windows."></div>
+  <div class="shade"></div>
+  <div class="htxt" id="htxt"><div class="wrap">
+   <h1 class="bb">Fall safely. <span>Get up stronger.</span></h1>
+   <p>Judo and wrestling for ages 5 and up, in a sunlit hall with 300 m² of mats. Scroll to look around: this is a real 360° photo.</p>
+   <a class="btn" href="#trial">Book a free first class<svg><use href="#i-arrow"/></svg></a>
+  </div></div>
+  <div class="belt" id="belt"><span class="t">THIS TERM</span><h3>142 belts earned</h3><div class="belts" aria-hidden="true"><i style="background:#fff;outline:1px solid #ccd"></i><i style="background:#F2D232"></i><i style="background:#F28C28"></i><i style="background:#3FA34D"></i><i style="background:#1E5BBF"></i><i style="background:#6B3E1F"></i><i style="background:#111"></i></div><small>Grading every 12 weeks, from white to black.</small></div>
+  <div class="cap" data-c="1"><div class="wrap"><div class="in"><h2 class="bb">Ropes, bars, bags.</h2><p>Warm-ups use the whole hall. Kids climb, swing and tumble before they ever learn a throw.</p></div></div></div>
+  <div class="cap" data-c="2"><div class="wrap"><div class="in"><h2 class="bb">Then onto the mat.</h2><p>Soft 4 cm tatami across the whole floor. First lesson for everyone: how to fall without getting hurt.</p></div></div></div>
+  <div class="hint" id="hint">Scroll to look around</div>
+ </div>
+</section>
+
+<section class="s" id="classes"><div class="wrap">
+ <span class="kick reveal">TIMETABLE</span>
+ <h2 class="bb h reveal">Find your class.</h2>
+ <p class="lede reveal">Filter by age. Tap a class to pick it for your free trial.</p>
+ <div class="filters" id="filters" role="group" aria-label="Age group"></div>
+ <div class="tt" id="tt"></div>
+ <div class="legend" id="legend"></div>
+</div></section>
+
+<section class="s" id="price"><div class="wrap">
+ <span class="kick reveal">MEMBERSHIP</span>
+ <h2 class="bb h reveal">One price for the whole family.</h2>
+ <p class="lede reveal">Add everyone who'll train. The second member is 20% off and every one after that is 30% off. No joining fee.</p>
+ <div class="mw">
+  <div>
+   <div class="opt"><h3>CLASSES PER WEEK, EACH</h3><div class="seg" id="freq" role="group" aria-label="Classes per week"><button data-f="0" aria-pressed="false">1 a week</button><button data-f="1" aria-pressed="true">2 a week</button><button data-f="2" aria-pressed="false">Unlimited</button></div></div>
+   <div class="opt"><h3>WHO'S TRAINING</h3><div class="people" id="people"></div><button class="add" id="add" style="width:100%;margin-top:8px">+ Add a family member</button></div>
+  </div>
+  <aside class="card" aria-live="polite">
+   <h3 id="mTitle">Monthly plan</h3><div class="sub" id="mSub"></div>
+   <dl id="mLines"></dl>
+   <div class="tot"><small>Per month</small><span id="mTot">$0</span></div>
+   <a class="btn b" href="#trial" style="width:100%;margin-top:14px">Try a class free first<svg><use href="#i-arrow"/></svg></a>
+  </aside>
+ </div>
+</div></section>
+
+<section class="s" id="trial"><div class="wrap">
+ <span class="kick reveal">FREE FIRST CLASS</span>
+ <h2 class="bb h reveal">Just bring water.</h2>
+ <div class="tw">
+  <div class="faq reveal">
+   <details open><summary>What should they wear?</summary><p>Tracksuit bottoms and a T-shirt, no zips or jewellery. We lend a gi for the first month.</p></details>
+   <details><summary>Is it safe for small kids?</summary><p>Under-8s never throw each other. They learn to fall, roll and balance with games.</p></details>
+   <details><summary>Can I watch?</summary><p>Yes. Parents sit on the benches along the window wall, as you'll see in the 360° photo.</p></details>
+   <details><summary>I'm 50 and never trained. Too late?</summary><p>No. Our adult beginners class starts with falling practice and goes at your pace.</p></details>
+  </div>
+  <form class="f" id="form" novalidate>
+   <label>Class<select id="cl"><option value="">Pick a class (or tap one on the timetable)</option></select></label>
+   <div class="two"><label>Name of the person training<input id="nm" autocomplete="name"></label><label>Age<input id="ag" inputmode="numeric" maxlength="2"></label></div>
+   <label>Email for the confirmation<input id="em" type="email" autocomplete="email"></label>
+   <button class="btn b" type="submit">Book the free class<svg><use href="#i-arrow"/></svg></button>
+   <p class="msg" id="msg" role="alert"></p>
+  </form>
+ </div>
+</div></section>
+
+<section id="tour" aria-label="360 degree dojo tour">
+ <div class="wrap">
+  <span class="kick reveal">360° DOJO</span>
+  <h2 class="bb h reveal">Look around the hall.</h2>
+  <p class="lede reveal">A real 360° photo of our training hall. Drag to look around and tap the dots.</p>
+  <div class="viewer rv-viewer" id="viewer"><div data-pano></div><div data-spots></div><div data-load>Rolling out the mats…</div>
+   <div class="info" id="info" role="status"></div>
+   <div class="vctl"><button data-zin aria-label="Zoom in"><svg class="ico"><use href="#i-zin"/></svg></button><button data-zout aria-label="Zoom out"><svg class="ico"><use href="#i-zout"/></svg></button><button data-fs aria-label="Full screen"><svg class="ico"><use href="#i-full"/></svg></button></div></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="bb fbig">Northside <span>Judo</span></div>
+ <div class="fcols"><div><p>Judo and wrestling club for kids, teens and adults. Coaches are certified and background-checked.</p></div>
+ <div><h4>Club</h4><ul><li><a href="#classes">Timetable</a></li><li><a href="#price">Membership</a></li><li><a href="#trial">Free class</a></li></ul></div>
+ <div><h4>Front desk</h4><ul><li>(555) 016-7720</li><li>hello@northsidejudo.example</li></ul></div></div>
+ <div class="legal"><span>© 2026 Northside Judo &amp; Wrestling (fictional). 360° photo: Poly Haven, CC0 (real photograph; one wall poster removed).</span><span>Concept, design and build: <a href="https://calvyrn.com" style="color:#fff">Calvyrn</a></span></div>
+</div></footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+<script type="module">
+import {createPano,scrollDirector,panoCSS,boot,stickyProgress,wireTour} from '../../shared/realview.js';
+document.getElementById('rvcss').textContent=panoCSS;
+const K=boot({preLabel:'Rolling out the mats'});const {$,mob}=K;
+const S=n=>({src:`pano/${n}-6k.jpg`,srcMobile:`pano/${n}-3k.jpg`});const F=mob?14:0;
+
+const hero=createPano($('hpano'),{scenes:{hall:{...S('wrestling_gym'),yaw:-170}},start:'hall',fov:80+F,auto:0,onProgress:(id,p)=>K.setPre(p*.95),onReady:K.finish});
+hero.interactive(false);
+const director=scrollDirector(hero,[{id:'hall',K:[[0,-172,-7,80+F],[.36,-100,-4,74+F],[.66,-38,-9,74+F],[1,32,-5,66+F]]}]);const caps=[...document.querySelectorAll('.cap')];
+function onScroll(){const HP=stickyProgress($('hero'));$('hdr').classList.toggle('solid',$('hero').getBoundingClientRect().bottom<90);director(HP);
+ const c=HP<.12?0:HP<.55?1:2;caps.forEach(x=>x.classList.toggle('on',+x.dataset.c===c));const o=Math.max(0,1-HP*12);$('htxt').style.opacity=o;$('belt').style.opacity=o;$('hint').style.opacity=HP>.02?0:.85}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const info=$('info');let it;
+wireTour({viewer:$('viewer'),start:'hall',scenes:{hall:{...S('wrestling_gym'),yaw:-40,hotspots:[
+ {yaw:-40,pitch:-14,label:'Competition mat',text:'8 × 8 m of 4 cm tatami, yellow inside, blue safety border.'},
+ {yaw:-88,pitch:10,label:'Climbing ropes',text:'Juniors finish every warm-up with a rope climb.'},
+ {yaw:-160,pitch:0,label:'Wall bars',text:'Used for stretching and grip strength.'},
+ {yaw:40,pitch:-4,label:'Parents\' benches',text:'Watch from the window wall during every class.'},
+ {yaw:-20,pitch:2,label:'Bags and kit',text:'Punch bags and throwing dummies for the wrestling squad.'}]}},
+ onInfo:h=>{info.textContent=`${h.label}: ${h.text}`;info.classList.add('on');clearTimeout(it);it=setTimeout(()=>info.classList.remove('on'),5000)}});
+
+/* timetable (invented) */
+const G={tiny:['Little Tigers','5–7','#F2B632'],jun:['Juniors','8–12','#3BA8A0'],teen:['Teens','13–17','#1E5BBF'],adult:['Adults','18+','#10202A'],wrest:['Wrestling','12+','#C0261D']};
+const T=[['Mon','16:00','tiny','Coach Ana'],['Mon','17:00','jun','Coach Ana'],['Mon','19:00','adult','Coach Ben'],['Tue','17:00','teen','Coach Ben'],['Tue','18:30','wrest','Coach Sam'],['Wed','16:00','tiny','Coach Ana'],['Wed','17:00','jun','Coach Ana'],['Wed','19:00','adult','Coach Ben'],['Thu','17:00','teen','Coach Ben'],['Thu','18:30','wrest','Coach Sam'],['Fri','17:00','jun','Coach Ana'],['Fri','18:30','adult','Open mat'],['Sat','09:30','tiny','Coach Ana'],['Sat','10:30','jun','Coach Ana'],['Sat','12:00','teen','Coach Sam']];
+let filt='all',chosen=null;
+$('filters').innerHTML=[['all','All ages'],...Object.entries(G).map(([k,v])=>[k,`${v[0]} ${v[1]}`])].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===filt}">${n}</button>`).join('');
+$('legend').innerHTML=Object.values(G).map(g=>`<span><i style="background:${g[2]}"></i>${g[0]} (${g[1]})</span>`).join('');
+const label=i=>{const t=T[i];return `${G[t[2]][0]} (${G[t[2]][1]}) · ${t[0]} ${t[1]}`};
+$('cl').innerHTML+=T.map((t,i)=>`<option value="${i}">${label(i)}</option>`).join('');
+function tt(){$('tt').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="day"><h3>${d}</h3>${T.map((t,i)=>t[0]!==d?'':`<button class="cls ${filt!=='all'&&filt!==t[2]?'dim':''}" style="--c:${G[t[2]][2]}" data-i="${i}" aria-pressed="${chosen===i}"><b>${G[t[2]][0]}</b><small>${t[1]} · ${t[3]}</small></button>`).join('')}</div>`).join('')}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.k;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));tt()});
+$('tt').addEventListener('click',e=>{const b=e.target.closest('.cls');if(!b)return;chosen=+b.dataset.i;$('cl').value=chosen;tt();K.scrollTo('#trial')});
+$('cl').addEventListener('change',()=>{chosen=$('cl').value===''?null:+$('cl').value;tt()});
+
+/* membership */
+const PRICE=[[45,59],[65,85],[85,109]];// [child, adult] per month by frequency
+let freq=1;const people=[{kid:true,gi:true},{kid:false,gi:false}];
+function rows(){$('people').innerHTML=people.map((p,i)=>`<div class="person"><select data-i="${i}" aria-label="Member ${i+1} age group"><option value="1" ${p.kid?'selected':''}>Child or teen (5–17)</option><option value="0" ${!p.kid?'selected':''}>Adult (18+)</option></select><label><input type="checkbox" data-g="${i}" ${p.gi?'checked':''}> Buy a gi ($49 once)</label>${people.length>1?`<button class="x" data-x="${i}" aria-label="Remove member ${i+1}">×</button>`:'<span></span>'}</div>`).join('');$('add').disabled=people.length>=6;$('add').style.opacity=people.length>=6?.4:1}
+$('people').addEventListener('change',e=>{const s=e.target;if(s.dataset.i!=null)people[+s.dataset.i].kid=s.value==='1';if(s.dataset.g!=null)people[+s.dataset.g].gi=s.checked;calc()});
+$('people').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;people.splice(+b.dataset.x,1);rows();calc()});
+$('add').onclick=()=>{if(people.length<6){people.push({kid:true,gi:false});rows();calc()}};
+$('freq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;freq=+b.dataset.f;document.querySelectorAll('#freq button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+function calc(){const base=people.map(p=>PRICE[freq][p.kid?0:1]).sort((a,b)=>b-a);
+ const disc=base.map((v,i)=>i===0?0:i===1?Math.round(v*.2):Math.round(v*.3));
+ const month=base.reduce((a,b)=>a+b,0)-disc.reduce((a,b)=>a+b,0);const gis=people.filter(p=>p.gi).length*49;
+ const fq=['1 class','2 classes','Unlimited classes'][freq];
+ $('mTitle').textContent=`${people.length} member${people.length>1?'s':''}`;$('mSub').textContent=`${fq} a week each · cancel any month`;
+ const L=base.map((v,i)=>[`Member ${i+1}${i===0?' (full price)':''}`,`$${v}`]);const saved=disc.reduce((a,b)=>a+b,0);
+ if(saved)L.push(['<span class="save">Family discount</span>',`<span class="save">−$${saved}</span>`]);if(gis)L.push([`Gi${gis>49?'s':''}, one-off in month 1`,`$${gis}`]);
+ $('mLines').innerHTML=L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('mTot').textContent='$'+month}
+rows();calc();tt();
+
+$('form').addEventListener('submit',e=>{e.preventDefault();const m=$('msg');m.className='msg';['cl','nm','ag','em'].forEach(i=>$(i).removeAttribute('aria-invalid'));
+ const bad=(id,t)=>{$(id).setAttribute('aria-invalid','true');m.textContent=t;$(id).focus()};
+ if($('cl').value==='')return bad('cl','Pick a class from the list, or tap one on the timetable.');
+ if(!$('nm').value.trim())return bad('nm','Add the name of the person training.');
+ const a=+$('ag').value;if(!a||a<5||a>99)return bad('ag','Enter an age from 5 to 99. Our youngest class starts at 5.');
+ const t=T[+$('cl').value],g=t[2];const [lo,hi]=g==='tiny'?[5,7]:g==='jun'?[8,12]:g==='teen'?[13,17]:g==='wrest'?[12,99]:[18,99];
+ if(a<lo||a>hi)return bad('ag',`${G[g][0]} is for ages ${G[g][1]}. Pick a class that fits age ${a}.`);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('em').value.trim()))return bad('em','That email looks incomplete. It should be like name@example.com.');
+ m.className='msg ok';m.textContent=`Booked: ${$('nm').value.trim()}, ${label(+$('cl').value)}. Arrive 10 minutes early. Demo: nothing was sent.`});
+</script>
+</body>
+</html>

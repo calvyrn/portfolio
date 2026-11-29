@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23F3C9C2%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parquet Dance Studio · Ballroom, Latin and kids' dance · First dance lessons</title>
+<meta name="description" content="Group classes and private wedding first-dance lessons in a 400 m² ballroom with a stage. Spin around the real hall in 360°, build a class pass and plan your first dance.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0F0F10;--bk2:#18181A;--sil:#CFCFD4;--tea:#127373;--tea2:#0D5A5A;--blush:#F3C9C2;--mute:#9C9CA4;--line:rgba(207,207,212,.16);--rv-font:"Outfit"}
+*{box-sizing:border-box;margin:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
+body{font:300 17px/1.65 "Outfit",system-ui,sans-serif;color:#EDEDF0;background:var(--bk);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.it{font-family:"Italiana",Georgia,serif;font-weight:400;letter-spacing:.005em;line-height:.98}
+.topbar{background:#050506;color:var(--mute);font-size:12.5px;text-align:center;padding:6px 14px;position:relative;z-index:30}.topbar a{color:#fff;text-decoration:underline}
+#pre{position:fixed;inset:0;z-index:100;background:var(--bk);display:grid;place-items:center;transition:opacity .9s .2s,visibility .9s .2s}
+#pre.done{opacity:0;visibility:hidden}#pre .it{font-size:52px;text-align:center}#pre p{font-size:14px;color:var(--mute);margin-top:6px;text-align:center}
+#pre .bar{width:200px;height:1px;background:var(--line);margin:16px auto 0}#pre .bar i{display:block;height:100%;width:0;background:var(--blush);transition:width .3s}
+header{position:fixed;left:0;right:0;top:var(--tb,31px);z-index:40;transition:top .4s,background .4s}
+header.solid{top:0;background:rgba(15,15,16,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font:400 27px "Italiana";white-space:nowrap}.logo svg{width:28px;height:28px;color:var(--blush)}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0;margin-left:auto;font-weight:400;font-size:15px}
+.nav ul a{text-decoration:none;color:#d9d9de}.nav ul a:hover{color:var(--blush)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--blush);cursor:pointer;background:var(--blush);color:#1b1214;font:500 15.5px "Outfit";padding:14px 24px;border-radius:999px;text-decoration:none;transition:transform .2s,background .3s,color .3s}
+.btn:hover{transform:translateY(-2px);background:#f7d9d3}.btn.ln{background:none;color:var(--blush)}.btn.ln:hover{background:var(--blush);color:#1b1214}
+.btn svg{width:18px;height:18px}header .btn{padding:10px 18px;font-size:14.5px}
+.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+#hero{position:relative;height:430vh;background:#000}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,9,.7),rgba(8,8,9,0) 58%),linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 62%,rgba(0,0,0,.62))}
+.htxt{position:absolute;left:0;right:0;bottom:10vh;pointer-events:none}
+.htxt h1{font-size:clamp(3.4rem,6.4vw,6.8rem);max-width:12ch}
+.htxt p{max-width:38ch;font-size:18.5px;margin:20px 0 26px;color:#e6e6ea}.htxt .btn{pointer-events:auto}
+.count{position:absolute;right:34px;bottom:10vh;display:flex;gap:10px;transition:opacity .5s}
+.count div{width:92px;height:92px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;text-align:center;backdrop-filter:blur(6px);background:rgba(0,0,0,.2);font-size:12px;letter-spacing:.06em}
+.count b{display:block;font:400 34px/1 "Italiana"}
+.cap{position:absolute;left:0;right:0;bottom:10vh;pointer-events:none}
+.cap .in{max-width:540px;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.cap.on .in{opacity:1;transform:none}
+.cap h2{font-size:clamp(3rem,6.6vw,6.8rem)}.cap p{font-size:18px;margin-top:12px;max-width:36ch;color:#e6e6ea}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);color:#fff;font-size:13px;opacity:.85;transition:opacity .4s}
+
+section.s{padding:130px 0}
+.kick{font-weight:500;color:var(--blush);font-size:13px;letter-spacing:.24em;display:block;margin-bottom:16px}
+h2.h{font-size:clamp(3rem,6.6vw,6.8rem);max-width:13ch}
+.lede{font-size:20px;color:#c4c4cb;max-width:48ch;margin-top:18px}
+/* styles */
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:50px}
+.sty{background:var(--bk);padding:28px 26px;cursor:pointer;border:0;text-align:left;color:inherit;font:inherit;position:relative;transition:background .3s}
+.sty:hover{background:var(--bk2)}.sty[aria-pressed=true]{background:var(--tea2)}
+.sty h3{font:400 38px/1 "Italiana"}.sty p{color:#b4b4bc;font-size:15px;margin-top:8px}.sty[aria-pressed=true] p{color:#d7ecec}
+.sty .n{position:absolute;top:20px;right:22px;font-size:12px;letter-spacing:.14em;color:var(--mute)}
+.sty .tick{position:absolute;bottom:22px;right:22px;width:26px;height:26px;border-radius:50%;border:1px solid var(--mute);display:grid;place-items:center;font-size:13px}
+.sty[aria-pressed=true] .tick{background:var(--blush);border-color:var(--blush);color:#1b1214}
+.pass{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;margin-top:40px;align-items:start}
+.opt h4{font-size:13px;letter-spacing:.18em;color:var(--mute);font-weight:500;margin:0 0 12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:26px}
+.seg button{flex:1;border:0;background:none;color:#e6e6ea;font:400 15px "Outfit";padding:11px 8px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sil);color:var(--bk)}
+.sum{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--bk2);position:sticky;top:96px}
+.sum h3{font:400 34px/1 "Italiana"}.sum .sub{color:var(--mute);font-size:14.5px;margin-top:6px}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:18px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}.sum dd{margin:0;font-variant-numeric:tabular-nums}
+.sum .save{color:#8fd6c0}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;font:400 46px "Italiana"}.sum .tot small{font:400 14px "Outfit";color:var(--mute)}
+.msg{font-size:14px;margin-top:10px;min-height:1.2em;color:#ff9b8f}.msg.ok{color:#8fd6c0}
+/* first dance */
+#first{background:linear-gradient(180deg,var(--bk),#1a1013)}
+.fd{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:48px;align-items:start}
+.pk{display:grid;gap:10px}
+.pk label{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;transition:border-color .3s,background .3s}
+.pk label:has(input:checked){border-color:var(--blush);background:rgba(243,201,194,.06)}
+.pk input{accent-color:var(--blush);width:18px;height:18px}.pk b{font-weight:500;display:block}.pk small{color:var(--mute);font-size:14px}.pk em{font-style:normal;font-variant-numeric:tabular-nums}
+.date{display:grid;gap:6px;margin-top:16px;font-size:14px;color:var(--mute)}
+.date input{font:400 16px "Outfit";padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bk2);color:#fff;color-scheme:dark}
+.date input[aria-invalid=true]{border-color:#ff9b8f}
+.tl{margin-top:16px;border-left:1px solid var(--line);padding-left:18px;display:grid;gap:10px;font-size:14.5px;color:#c4c4cb}
+.tl b{color:#fff;font-weight:500}
+/* tour */
+#tour{padding:120px 0 0}
+.viewer{position:relative;height:min(80vh,780px);margin-top:26px;overflow:hidden;border-radius:26px 26px 0 0;background:#000}
+.vctl{position:absolute;right:16px;bottom:16px;display:flex;gap:6px;z-index:3}.vctl button{width:46px;height:46px;border:0;border-radius:50%;background:var(--sil);cursor:pointer;display:grid;place-items:center}.vctl .ico{width:20px;height:20px;color:var(--bk)}
+.info{position:absolute;left:16px;bottom:16px;z-index:3;max-width:340px;background:rgba(15,15,16,.82);backdrop-filter:blur(8px);padding:14px 16px;border-radius:14px;font-size:14.5px;opacity:0;transition:opacity .4s}.info.on{opacity:1}
+[data-load]{background:#000;color:#999}
+footer{background:#050506;color:var(--mute);padding:90px 0 36px}
+.fbig{font-size:clamp(3.6rem,12vw,12rem);color:#fff}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-top:40px;font-size:15px}.fcols h4{color:#fff;font-size:14px;font-weight:500;margin-bottom:10px}.fcols ul{list-style:none;padding:0;display:grid;gap:6px}.fcols a{text-decoration:none}
+.legal{margin-top:50px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:1060px){.nav ul{display:none}.styles{grid-template-columns:repeat(2,1fr)}.pass,.fd{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:680px){body{font-size:16px}.wrap{padding:0 18px}.topbar{font-size:11px}.nav{height:62px}.logo{font-size:22px}header .btn{padding:9px 13px}
+ .htxt h1{font-size:3.7rem}.htxt p{font-size:16px}.count{display:none}.cap h2{font-size:3rem}section.s{padding:90px 0}
+ .styles{grid-template-columns:1fr}.sty h3{font-size:32px}.viewer{height:72vh}.fcols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<style id="rvcss"></style>
+</head>
+<body>
+<div id="pre" role="status"><div><div class="it">Parquet</div><p id="preTxt">Polishing the floor · 0%</p><div class="bar"><i id="preBar"></i></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-logo" viewBox="0 0 32 32"><path d="M4 16 16 4l12 12-12 12z"/><path d="M10 16l6-6 6 6-6 6z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+ <symbol id="i-zin" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-zout" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</svg>
+<div class="topbar">Example concept by <a href="https://calvyrn.com">Calvyrn</a>. Parquet Dance Studio, its teachers and prices are fictional; 555 numbers are placeholders. 360° photo is real.</div>
+<header id="hdr"><div class="wrap nav">
+ <a class="logo" href="#top"><svg class="ico"><use href="#i-logo"/></svg>Parquet</a>
+ <ul><li><a href="#classes">Classes</a></li><li><a href="#first">First dance</a></li><li><a href="#tour">360° ballroom</a></li></ul>
+ <a class="btn" href="#classes">Build a class pass</a>
+</div></header>
+
+<main id="top">
+<section id="hero" aria-label="Scroll to turn a full circle around the ballroom in a real 360 degree photo">
+ <div class="stage">
+  <div class="rv-hero" id="hpano" role="img" aria-label="Real 360 degree photo of a bright ballroom with a patterned parquet floor, grey curtains over tall windows, a mezzanine balcony and a stage with teal curtains."></div>
+  <div class="shade"></div>
+  <div class="htxt" id="htxt"><div class="wrap">
+   <h1 class="it">Four hundred square metres of floor. All yours.</h1>
+   <p>Ballroom, Latin, contemporary and kids' classes, plus private first-dance lessons for couples. Scroll to turn a full circle; this is a real 360° photo.</p>
+   <a class="btn" href="#classes">Find your class<svg><use href="#i-arrow"/></svg></a>
+  </div></div>
+  <div class="count" id="count"><div><span><b>6</b>STYLES</span></div><div><span><b>38</b>CLASSES A WEEK</span></div></div>
+  <div class="cap" data-c="1"><div class="wrap"><div class="in"><h2 class="it">Light from both sides.</h2><p>Twelve floor-to-ceiling windows. Draw the curtains for evening classes and it's a ballroom.</p></div></div></div>
+  <div class="cap" data-c="2"><div class="wrap"><div class="in"><h2 class="it">And a stage at the end.</h2><p>Every term ends with a showcase. Bring the family; the balcony seats eighty.</p></div></div></div>
+  <div class="hint" id="hint">Scroll to spin around</div>
+ </div>
+</section>
+
+<section class="s" id="classes"><div class="wrap">
+ <span class="kick reveal">CLASS PASS</span>
+ <h2 class="it h reveal">Mix any styles you like.</h2>
+ <p class="lede reveal">Pick one or more styles. Your pass works in any of them, so salsa on Tuesday and ballroom on Friday is fine.</p>
+ <div class="styles" id="styles" role="group" aria-label="Dance styles"></div>
+ <div class="pass">
+  <div>
+   <div class="opt"><h4>LEVEL</h4><div class="seg" id="lvl" role="group" aria-label="Level"><button data-v="0" aria-pressed="true">Never danced</button><button data-v="1" aria-pressed="false">Some experience</button><button data-v="2" aria-pressed="false">Confident</button></div></div>
+   <div class="opt"><h4>PASS SIZE</h4><div class="seg" id="size" role="group" aria-label="Pass size"><button data-v="0" aria-pressed="false">5 classes</button><button data-v="1" aria-pressed="true">10 classes</button><button data-v="2" aria-pressed="false">20 classes</button></div></div>
+   <div class="opt"><h4>COMING AS</h4><div class="seg" id="who" role="group" aria-label="Coming as"><button data-v="1" aria-pressed="true">Just me</button><button data-v="2" aria-pressed="false">A couple</button></div></div>
+  </div>
+  <aside class="sum" aria-live="polite">
+   <h3 id="pTitle">Your pass</h3><div class="sub" id="pSub"></div>
+   <dl id="pLines"></dl>
+   <div class="tot"><small id="pEach"></small><span id="pTot">$0</span></div>
+   <button class="btn" id="buy" style="width:100%;margin-top:14px">Buy this pass<svg><use href="#i-arrow"/></svg></button><p class="msg" id="msg" role="alert"></p>
+  </aside>
+ </div>
+</div></section>
+
+<section class="s" id="first"><div class="wrap">
+ <span class="kick reveal">YOUR FIRST DANCE</span>
+ <h2 class="it h reveal">Three minutes you'll want to get right.</h2>
+ <p class="lede reveal">Private lessons for couples, on your song, with a full rehearsal on our floor under real lights.</p>
+ <div class="fd">
+  <div class="pk" id="pk">
+   <label><input type="radio" name="les" value="3"><span><b>3 private lessons</b><small>A simple, elegant routine</small></span><em>$285</em></label>
+   <label><input type="radio" name="les" value="5" checked><span><b>5 private lessons</b><small>Our most chosen: a lift-free showstopper</small></span><em>$450</em></label>
+   <label><input type="radio" name="les" value="8"><span><b>8 private lessons</b><small>Choreography with a dip, spin and a surprise</small></span><em>$680</em></label>
+   <label><input type="checkbox" id="edit"><span><b>Song edit</b><small>We cut your song to the right length, with a clean ending</small></span><em>$60</em></label>
+   <label><input type="checkbox" id="reh" checked><span><b>Rehearsal on the big floor</b><small>One hour, stage lights on, as if it's the night</small></span><em>$120</em></label>
+   <label><input type="checkbox" id="vid"><span><b>Video of your routine</b><small>Filmed in your final lesson to practise at home</small></span><em>$40</em></label>
+  </div>
+  <div>
+   <aside class="sum" aria-live="polite">
+    <h3>Your first dance plan</h3><div class="sub" id="fSub"></div>
+    <dl id="fLines"></dl>
+    <div class="tot"><small>Total</small><span id="fTot">$0</span></div>
+    <label class="date">Wedding date<input type="date" id="wd"></label>
+    <div class="tl" id="tl"></div>
+    <button class="btn ln" id="hold" style="width:100%;margin-top:16px">Hold our dates<svg><use href="#i-arrow"/></svg></button><p class="msg" id="fmsg" role="alert"></p>
+   </aside>
+  </div>
+ </div>
+</div></section>
+
+<section id="tour" aria-label="360 degree ballroom tour">
+ <div class="wrap">
+  <span class="kick reveal">360° BALLROOM</span>
+  <h2 class="it h reveal">Stand in the middle of the floor.</h2>
+  <p class="lede reveal">A real 360° photo of the studio. Drag to look around and tap the dots.</p>
+  <div class="viewer rv-viewer" id="viewer"><div data-pano></div><div data-spots></div><div data-load>Polishing the floor…</div>
+   <div class="info" id="info" role="status"></div>
+   <div class="vctl"><button data-zin aria-label="Zoom in"><svg class="ico"><use href="#i-zin"/></svg></button><button data-zout aria-label="Zoom out"><svg class="ico"><use href="#i-zout"/></svg></button><button data-fs aria-label="Full screen"><svg class="ico"><use href="#i-full"/></svg></button></div></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="it fbig">Parquet</div>
+ <div class="fcols"><div><p>Dance studio and ballroom. Classes seven days a week; private lessons by appointment.</p></div>
+ <div><h4>Studio</h4><ul><li><a href="#classes">Class pass</a></li><li><a href="#first">First dance</a></li><li><a href="#tour">360° ballroom</a></li></ul></div>
+ <div><h4>Front desk</h4><ul><li>(555) 019-3384</li><li>dance@parquetstudio.example</li></ul></div></div>
+ <div class="legal"><span>© 2026 Parquet Dance Studio (fictional). 360° photo: Poly Haven, CC0 (real photograph).</span><span>Concept, design and build: <a href="https://calvyrn.com" style="color:#fff">Calvyrn</a></span></div>
+</div></footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+<script type="module">
+import {createPano,scrollDirector,panoCSS,boot,stickyProgress,wireTour} from '../../shared/realview.js';
+document.getElementById('rvcss').textContent=panoCSS;
+const K=boot({preLabel:'Polishing the floor'});const {$,mob}=K;
+const S=n=>({src:`pano/${n}-6k.jpg`,srcMobile:`pano/${n}-3k.jpg`});const F=mob?14:0;
+
+const hero=createPano($('hpano'),{scenes:{hall:{...S('dancing_hall'),yaw:135}},start:'hall',fov:80+F,auto:0,onProgress:(id,p)=>K.setPre(p*.95),onReady:K.finish});
+hero.interactive(false);
+const director=scrollDirector(hero,[{id:'hall',K:[[0,135,-3,80+F],[.36,195,-6,76+F],[.62,300,-2,72+F],[.8,420,-6,74+F],[1,495,-4,60+F]]}]);const caps=[...document.querySelectorAll('.cap')];
+function onScroll(){const HP=stickyProgress($('hero'));$('hdr').classList.toggle('solid',$('hero').getBoundingClientRect().bottom<90);director(HP);
+ const c=HP<.12?0:HP<.7?1:2;caps.forEach(x=>x.classList.toggle('on',+x.dataset.c===c));const o=Math.max(0,1-HP*12);$('htxt').style.opacity=o;$('count').style.opacity=o;$('hint').style.opacity=HP>.02?0:.85}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const info=$('info');let it;
+wireTour({viewer:$('viewer'),start:'hall',scenes:{hall:{...S('dancing_hall'),yaw:135,hotspots:[
+ {yaw:135,pitch:2,label:'The stage',text:'Showcase nights at the end of every term.'},
+ {yaw:-40,pitch:12,label:'Mezzanine',text:'Balcony seating for eighty at showcases.'},
+ {yaw:-160,pitch:4,label:'Window wall',text:'Curtains drawn for evening classes.'},
+ {yaw:20,pitch:-30,label:'Sprung parquet',text:'A sprung floor that is kind on knees.'}]}},
+ onInfo:h=>{info.textContent=`${h.label}: ${h.text}`;info.classList.add('on');clearTimeout(it);it=setTimeout(()=>info.classList.remove('on'),5000)}});
+
+/* class pass */
+const ST=[['Ballroom','Waltz, foxtrot, quickstep','Fri, Sun'],['Latin','Cha-cha, rumba, samba','Mon, Thu'],['Salsa','Cuban style, partner work','Tue, Sat'],['Contemporary','Floor work and flow','Wed'],['Kids ballet','Ages 4 to 9','Sat morning'],['Hip-hop','Teens and adults','Mon, Wed']];
+const SIZE=[[5,18],[10,16],[20,14]];const LVL=['Never danced','Some experience','Confident'];
+let sel=new Set([0,2]),size=1,lvl=0,who=1;
+$('styles').innerHTML=ST.map((s,i)=>`<button class="sty" data-i="${i}" aria-pressed="${sel.has(i)}"><span class="n">${s[2].toUpperCase()}</span><h3>${s[0]}</h3><p>${s[1]}</p><span class="tick" aria-hidden="true">${sel.has(i)?'✓':''}</span></button>`).join('');
+$('styles').addEventListener('click',e=>{const b=e.target.closest('.sty');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute('aria-pressed',sel.has(i));b.querySelector('.tick').textContent=sel.has(i)?'✓':'';pass()});
+const seg=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pass()});
+seg('lvl',v=>lvl=v);seg('size',v=>size=v);seg('who',v=>who=v);
+function pass(){$('msg').textContent='';const [n,per]=SIZE[size];const one=n*per;const total=one*who;const full=n*18*who;
+ const names=[...sel].sort().map(i=>ST[i][0]);
+ $('pTitle').textContent=`${n}-class pass${who===2?' for two':''}`;$('pSub').textContent=names.length?`${names.join(', ')} · ${LVL[lvl].toLowerCase()} classes`:'Pick at least one style above.';
+ const L=[[`${n} classes × $${per}`,`$${one}`]];if(who===2)L.push(['× 2 dancers',`$${total}`]);if(full>total)L.push(['<span class="save">You save vs drop-in</span>',`<span class="save">$${full-total}</span>`]);L.push(['Valid for','4 months']);
+ $('pLines').innerHTML=L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('pEach').textContent=`$${per} a class`;$('pTot').textContent='$'+total}
+$('buy').onclick=()=>{const m=$('msg');m.className='msg';if(!sel.size){m.textContent='Tap at least one dance style above, so we can suggest your first class.';return}m.className='msg ok';m.textContent=`Pass ready: ${$('pTitle').textContent}, ${$('pTot').textContent}. We'll email a timetable for ${[...sel].map(i=>ST[i][0]).join(' and ')}. Demo: nothing was charged.`};
+pass();
+
+/* first dance */
+const LES={3:285,5:450,8:680};
+function fd(){$('fmsg').textContent='';$('wd').removeAttribute('aria-invalid');const n=+document.querySelector('[name=les]:checked').value;
+ const L=[[`${n} private lessons`,LES[n]]];if($('edit').checked)L.push(['Song edit',60]);if($('reh').checked)L.push(['Rehearsal on the big floor',120]);if($('vid').checked)L.push(['Video of your routine',40]);
+ $('fLines').innerHTML=L.map(([a,b])=>`<dt>${a}</dt><dd>$${b}</dd>`).join('');$('fTot').textContent='$'+L.reduce((a,l)=>a+l[1],0);
+ $('fSub').textContent=`Start ${n<=3?4:n<=5?6:9} weeks before the wedding`;
+ const v=$('wd').value;if(!v){$('tl').innerHTML='<span>Add your wedding date to see your lesson plan.</span>';return}
+ const d=new Date(v+'T12:00');const wk=n<=3?4:n<=5?6:9;const f=x=>x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+ const start=new Date(d);start.setDate(d.getDate()-wk*7);const reh=new Date(d);reh.setDate(d.getDate()-5);
+ $('tl').innerHTML=`<span><b>${f(start)}</b> · first lesson: pick your song together</span><span><b>Weekly</b> · ${n} lessons in total</span>${$('reh').checked?`<span><b>${f(reh)}</b> · full rehearsal under the stage lights</span>`:''}<span><b>${f(d)}</b> · the big night</span>`}
+$('pk').addEventListener('change',fd);$('wd').addEventListener('change',fd);
+$('hold').onclick=()=>{const m=$('fmsg');m.className='msg';const v=$('wd').value;if(!v){$('wd').setAttribute('aria-invalid','true');m.textContent='Add your wedding date first, so we can plan the lessons backwards from it.';$('wd').focus();return}
+ const n=+document.querySelector('[name=les]:checked').value;const wk=n<=3?4:n<=5?6:9;const days=(new Date(v+'T12:00')-new Date())/864e5;
+ if(days<0){$('wd').setAttribute('aria-invalid','true');m.textContent='That date has passed. Pick the upcoming wedding date.';return}
+ if(days<wk*7){m.textContent=`${n} lessons need about ${wk} weeks and your date is ${Math.ceil(days)} days away. Choose fewer lessons, or call us and we'll fit in two a week.`;return}
+ m.className='msg ok';m.textContent=`Dates held for 48 hours: ${n} lessons before ${new Date(v+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}. Demo: nothing was charged.`};
+const dflt=new Date();dflt.setMonth(dflt.getMonth()+4);$('wd').value=dflt.toISOString().slice(0,10);fd();
+</script>
+</body>
+</html>

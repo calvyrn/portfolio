@@ -367,5 +367,41 @@
   "Follow a car through a real workshop in 360°, with a job card that ticks off each stage as you scroll. Fixed service prices by car size, add-ons, a bay-by-time booking grid and a 3D photo of a brake disc.",
   "People avoid workshops because they fear the bill. Fixed prices on the homepage and a slot they can book themselves remove both reasons to call around.",
   "Big Shoulders Display with Archivo; concrete, oil black, workshop blue and amber. Real 360 photos, scroll director, price menu, bay grid."
+ ],
+ [
+  "theater",
+  "Community theatre where the curtain rises as you scroll",
+  "High-end 3D",
+  "Entertainment",
+  "Walk down the aisle of a real 480-seat theatre in 360°, past the orchestra pit, until the red curtain dissolves into the stage set. Season builder with seat zones, seats per show and live 15% and 25% season discounts.",
+  "Theatres sell single tickets one show at a time. Letting people build a whole season, with the discount shown as they add shows, turns one visit into five.",
+  "Fraunces with Work Sans; plum ink, curtain crimson and gilt. Real 360 photos of the same seat with curtain down and up, crossfaded on scroll; season builder; info hotspots."
+ ],
+ [
+  "conservatory",
+  "Music school with a recital hall and piano salon",
+  "High-end 3D",
+  "Education",
+  "Scroll from the back of a real recital hall to its pipe organ, then into a sunlit piano salon. Lesson planner (instrument, age, length) with term and 3-payment pricing, teacher card, free trial slot grid with validation and recital RSVPs.",
+  "Parents compare music schools on price and on the teacher. Showing both instantly, plus the room their child will play in, makes the free trial an easy yes.",
+  "Instrument Serif with Instrument Sans; paper, rosewood and ochre on a light page. Real 360 photos, scroll director between two rooms, live term pricing, trial slot grid."
+ ],
+ [
+  "judo-club",
+  "Judo and wrestling club with a family membership calculator",
+  "High-end 3D",
+  "Fitness",
+  "Turn around a real sunlit sports hall in 360°: wall bars, ropes, then the mats. Colour-coded timetable with age filters, a family membership builder with sibling discounts and gi purchase, and a free-class form that checks the age fits the class.",
+  "Parents with two or three kids need the family price before they visit. Showing it live, with the discount, removes the call they would otherwise make.",
+  "Bebas Neue with Lexend; mat yellow, safety blue and wall teal. Real 360 photo with a wall poster removed, scroll director, timetable filter, membership calculator."
+ ],
+ [
+  "dance-studio",
+  "Dance studio with class passes and first-dance packages",
+  "High-end 3D",
+  "Weddings",
+  "Spin a full circle around a real ballroom in 360°, from the stage past the windows and balcony. Class pass builder (styles, level, size, couple pricing) and a wedding first-dance planner that schedules lessons backwards from the date.",
+  "Couples book first-dance lessons too late. Planning backwards from the wedding date tells them, kindly, exactly when to start.",
+  "Italiana with Outfit; black, silver, theatre teal and blush. Real 360 photo, full-circle scroll, class pass and first-dance planner with date logic."
  ]
 ]

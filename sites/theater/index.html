@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23B3123C%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Harbour Playhouse · Community theatre · Scroll and the curtain goes up</title>
+<meta name="description" content="A 480-seat community theatre with a live orchestra pit. Scroll through the real house in 360°, watch the curtain rise, and build a season ticket.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#170C18;--ink2:#22122A;--crim:#B3123C;--gilt:#D9B45A;--bone:#F3ECE2;--mute:#B9A9B8;--line:rgba(243,236,226,.14);--rv-font:"Work Sans"}
+*{box-sizing:border-box;margin:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
+body{font:400 17px/1.6 "Work Sans",system-ui,sans-serif;color:var(--bone);background:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+.wrap{max-width:1260px;margin:0 auto;padding:0 32px}
+.fr{font-family:"Fraunces",Georgia,serif;font-weight:400;font-variation-settings:"opsz" 144;letter-spacing:-.02em;line-height:.96}
+.topbar{background:#0c060d;color:var(--mute);font-size:12.5px;text-align:center;padding:6px 14px;position:relative;z-index:30}.topbar a{color:#fff;text-decoration:underline}
+#pre{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;transition:opacity .9s .2s,visibility .9s .2s}
+#pre.done{opacity:0;visibility:hidden}#pre .fr{font-size:44px;text-align:center}#pre p{font-size:14px;color:var(--mute);margin-top:6px;text-align:center}
+#pre .bar{width:200px;height:2px;background:var(--line);margin:16px auto 0}#pre .bar i{display:block;height:100%;width:0;background:var(--gilt);transition:width .3s}
+header{position:fixed;left:0;right:0;top:var(--tb,31px);z-index:40;transition:top .4s,background .4s}
+header.solid{top:0;background:rgba(23,12,24,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font:600 21px "Fraunces";white-space:nowrap}.logo svg{width:30px;height:30px;color:var(--gilt)}
+.nav ul{display:flex;gap:26px;list-style:none;padding:0;margin-left:auto;font-weight:600;font-size:15px}
+.nav ul a{text-decoration:none;color:#ddd3dc}.nav ul a:hover{color:var(--gilt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:var(--crim);color:#fff;font:700 15.5px "Work Sans";padding:14px 22px;border-radius:4px;text-decoration:none;transition:transform .2s,background .3s}
+.btn:hover{transform:translateY(-2px);background:#cc1847}.btn.g{background:var(--gilt);color:#2a1a05}
+.btn svg{width:18px;height:18px}header .btn{padding:10px 16px;font-size:14.5px}
+.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+#hero{position:relative;height:440vh;background:#000}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,6,15,.72),rgba(14,6,15,0) 58%),linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 62%,rgba(0,0,0,.65))}
+.htxt{position:absolute;left:0;right:0;bottom:10vh;pointer-events:none}
+.htxt h1{font-size:clamp(3.4rem,7.4vw,7.6rem);max-width:11ch}
+.htxt p{max-width:38ch;font-size:18.5px;margin:20px 0 26px;color:#ebe1e6}.htxt .btn{pointer-events:auto}
+.bill{position:absolute;right:34px;bottom:10vh;width:290px;background:var(--bone);color:#1a1017;padding:20px 22px 18px;transition:opacity .5s;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.bill:before{content:"";position:absolute;inset:7px;border:1px solid #c9a95a;pointer-events:none}
+.bill .t{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--crim)}
+.bill h3{font:400 30px/1 "Fraunces";margin:6px 0 4px}.bill .s{font-size:14px;color:#5b4d58}
+.bill .row{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #d8cbb9;font-size:13px;color:#5b4d58}.bill .row b{display:block;color:#1a1017;font-size:17px}
+.cap{position:absolute;left:0;right:0;bottom:10vh;pointer-events:none}
+.cap .in{max-width:540px;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.cap.on .in{opacity:1;transform:none}
+.cap h2{font-size:clamp(2.8rem,6vw,6rem)}.cap p{font-size:18px;margin-top:12px;max-width:36ch;color:#ebe1e6}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);color:#fff;font-size:13px;opacity:.85;transition:opacity .4s}
+
+section.s{padding:130px 0}
+.kick{font-weight:700;color:var(--gilt);font-size:13.5px;letter-spacing:.14em;display:block;margin-bottom:14px}
+h2.h{font-size:clamp(2.8rem,6vw,6rem);max-width:14ch}
+.lede{font-size:20px;color:#d3c6d1;max-width:48ch;margin-top:18px}
+/* season */
+.shows{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px}
+.show{position:relative;border:1px solid var(--line);background:var(--ink2);padding:0;cursor:pointer;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.show:hover{transform:translateY(-3px)}
+.show .art{aspect-ratio:3/4;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.show .art span{position:relative;z-index:1;font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.85}
+.show .art h3{position:relative;z-index:1;font:400 27px/.98 "Fraunces";margin-top:6px}
+.show .meta{padding:12px 16px 16px;font-size:13.5px;color:var(--mute)}
+.show .meta b{display:block;color:var(--bone);font-size:14.5px;font-weight:600}
+.show .tick{position:absolute;top:12px;right:12px;z-index:2;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);display:grid;place-items:center;font-size:16px;font-weight:700;background:rgba(0,0,0,.25)}
+.show[aria-pressed=true]{border-color:var(--gilt)}.show[aria-pressed=true] .tick{background:var(--gilt);border-color:var(--gilt);color:#2a1a05}
+.cfg{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;margin-top:44px;align-items:start}
+.zones{display:grid;gap:10px}
+.zone{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border:1px solid var(--line);padding:16px 18px;cursor:pointer}
+.zone input{accent-color:var(--crim);width:18px;height:18px}
+.zone b{font:400 22px "Fraunces"}.zone small{display:block;color:var(--mute);font-size:14px}
+.zone em{font-style:normal;font-weight:700}
+.zone:has(input:checked){border-color:var(--gilt);background:rgba(217,180,90,.08)}
+.qty{display:flex;align-items:center;gap:14px;margin-top:22px;font-weight:600}
+.qty button{width:40px;height:40px;border:1px solid var(--line);background:none;color:var(--bone);font-size:20px;cursor:pointer}
+.qty output{font:400 28px "Fraunces";min-width:30px;text-align:center}
+.sum{background:var(--bone);color:#1a1017;padding:26px;position:sticky;top:96px}
+.sum h3{font:400 28px/1 "Fraunces"}.sum .sub{color:#6b5e68;font-size:14.5px;margin-top:6px}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0;padding:14px 0;border-top:1px solid #d8cbb9;border-bottom:1px solid #d8cbb9;font-size:15px}.sum dd{margin:0;font-variant-numeric:tabular-nums}
+.sum .save{color:#1f6b45;font-weight:600}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;font:400 38px "Fraunces"}
+.sum .btn{width:100%;margin-top:12px}
+.msg{font-size:14px;margin-top:10px;min-height:1.2em;color:#a1122f}.msg.ok{color:#1f6b45}
+.meter{height:6px;background:#e3d8c8;margin:4px 0 2px;position:relative}.meter i{position:absolute;inset:0 auto 0 0;background:var(--crim);transition:width .4s}
+.mlab{display:flex;justify-content:space-between;font-size:12px;color:#6b5e68}
+/* pit */
+.pit{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:50px;border:1px solid var(--line)}
+.pit div{background:var(--ink);padding:30px 26px}.pit b{display:block;font:400 54px/1 "Fraunces";color:var(--gilt)}.pit p{color:var(--mute);margin-top:10px;font-size:15.5px}
+/* tour */
+#tour{padding:120px 0 0}
+.rooms{display:flex;gap:6px;margin-top:30px;flex-wrap:wrap}
+.rooms button{border:1px solid var(--line);background:none;color:var(--bone);font:700 15px "Work Sans";padding:11px 18px;cursor:pointer}
+.rooms button[aria-pressed=true]{background:var(--crim);border-color:var(--crim)}
+.viewer{position:relative;height:min(80vh,780px);margin-top:16px;overflow:hidden;background:#000}
+.vctl{position:absolute;right:16px;bottom:16px;display:flex;gap:6px;z-index:3}.vctl button{width:46px;height:46px;border:0;border-radius:50%;background:var(--bone);cursor:pointer;display:grid;place-items:center}.vctl .ico{width:20px;height:20px;color:#1a1017}
+.info{position:absolute;left:16px;bottom:16px;z-index:3;max-width:340px;background:rgba(23,12,24,.86);backdrop-filter:blur(8px);padding:14px 16px;font-size:14.5px;opacity:0;transition:opacity .4s}.info.on{opacity:1}
+[data-load]{background:#000;color:#999}
+footer{background:#0c060d;color:var(--mute);padding:90px 0 36px}
+.fbig{font-size:clamp(3.2rem,10vw,10rem);color:var(--bone)}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-top:40px;font-size:15px}.fcols h4{color:#fff;font-size:14px;margin-bottom:10px}.fcols ul{list-style:none;padding:0;display:grid;gap:6px}.fcols a{text-decoration:none}
+.legal{margin-top:50px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:1100px){.nav ul{display:none}.shows{grid-template-columns:repeat(3,1fr)}.cfg{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:680px){body{font-size:16px}.wrap{padding:0 18px}.topbar{font-size:11px}.nav{height:62px;gap:12px}.logo{font-size:16px}header .btn{padding:8px 11px;font-size:13px;white-space:nowrap}
+ .htxt h1{font-size:3.1rem}.htxt p{font-size:16px}.bill{display:none}.cap h2{font-size:2.7rem}section.s{padding:90px 0}
+ .shows{grid-template-columns:repeat(2,1fr);gap:10px}.show .art h3{font-size:22px}.pit{grid-template-columns:1fr}.viewer{height:72vh}.fcols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<style id="rvcss"></style>
+</head>
+<body>
+<div id="pre" role="status"><div><div class="fr">The Harbour Playhouse</div><p id="preTxt">House lights down · 0%</p><div class="bar"><i id="preBar"></i></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-logo" viewBox="0 0 32 32"><path d="M4 7c4 2 8 3 12 3s8-1 12-3v18c-4-2-8-3-12-3S8 23 4 25z"/><path d="M10 9.4v12M16 10v12M22 9.4v12"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+ <symbol id="i-zin" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-zout" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</svg>
+<div class="topbar">Example concept by <a href="https://calvyrn.com">Calvyrn</a>. The Harbour Playhouse and its productions are fictional; dates, prices and 555 numbers are placeholders. 360° photos are real.</div>
+<header id="hdr"><div class="wrap nav">
+ <a class="logo" href="#top"><svg class="ico"><use href="#i-logo"/></svg>The Harbour Playhouse</a>
+ <ul><li><a href="#season">Season</a></li><li><a href="#pit">The pit</a></li><li><a href="#tour">360° house</a></li></ul>
+ <a class="btn" href="#season">Build a season</a>
+</div></header>
+
+<main id="top">
+<section id="hero" aria-label="Scroll through the theatre house in real 360 degree photos until the curtain rises">
+ <div class="stage">
+  <div class="rv-hero" id="hpano" role="img" aria-label="Real 360 degree photos of a theatre with red velvet seats, a balcony, an orchestra pit and a gold-fringed red curtain that opens onto a painted stage set."></div>
+  <div class="shade"></div>
+  <div class="htxt" id="htxt"><div class="wrap">
+   <h1 class="fr">Five shows. One red curtain.</h1>
+   <p>A 480-seat community theatre with a live orchestra pit. Scroll to walk down the aisle; these are real 360° photos, and the curtain really does go up.</p>
+   <a class="btn g" href="#season">Pick your season<svg><use href="#i-arrow"/></svg></a>
+  </div></div>
+  <div class="bill" id="bill"><span class="t">NOW PLAYING · MAIN STAGE</span><h3>The Lighthouse Keeper's Daughter</h3><span class="s">A new musical with full orchestra</span><div class="row"><span>Opens<b>Fri 19:30</b></span><span>Runs<b>3 weeks</b></span><span>From<b>$24</b></span></div></div>
+  <div class="cap" data-c="1"><div class="wrap"><div class="in"><h2 class="fr">Every seat faces the stage.</h2><p>Raked stalls, a dress circle and two boxes. No pillars, no bad views, and legroom we measured ourselves.</p></div></div></div>
+  <div class="cap" data-c="2"><div class="wrap"><div class="in"><h2 class="fr">Curtain up.</h2><p>Sets built by volunteers in our own workshop. Twenty players in the pit, every night of the run.</p></div></div></div>
+  <div class="hint" id="hint">Scroll to take your seat</div>
+ </div>
+</section>
+
+<section class="s" id="season"><div class="wrap">
+ <span class="kick reveal">2026–27 SEASON</span>
+ <h2 class="fr h reveal">Build your own season.</h2>
+ <p class="lede reveal">Tap the shows you want. Three or more saves 15%, all five saves 25%, and you keep the same seat for every show.</p>
+ <div class="shows" id="shows" role="group" aria-label="Productions"></div>
+ <div class="cfg">
+  <div>
+   <span class="kick" style="margin:0 0 14px">YOUR SEATS</span>
+   <div class="zones" id="zones" role="radiogroup" aria-label="Seating area">
+    <label class="zone"><input type="radio" name="z" value="stalls" checked><span><b>Stalls</b><small>Rows A–R, closest to the action</small></span><em>$38</em></label>
+    <label class="zone"><input type="radio" name="z" value="circle"><span><b>Dress circle</b><small>Upstairs, the whole stage picture</small></span><em>$28</em></label>
+    <label class="zone"><input type="radio" name="z" value="box"><span><b>Box for four</b><small>Side box with its own door, price per seat</small></span><em>$55</em></label>
+   </div>
+   <div class="qty"><span>Seats per show</span><button id="minus" aria-label="One fewer seat">−</button><output id="q" aria-live="polite">2</output><button id="plus" aria-label="One more seat">+</button></div>
+  </div>
+  <aside class="sum" aria-live="polite">
+   <h3 id="sTitle">Your season</h3><div class="sub" id="sSub">Pick at least one show.</div>
+   <dl id="sLines"><dt>No shows yet</dt><dd></dd></dl>
+   <div class="mlab"><span>Discount</span><span id="dLab">Add 3 shows to save 15%</span></div><div class="meter"><i id="dBar" style="width:0"></i></div>
+   <div class="tot" style="margin-top:14px"><span style="font:700 15px 'Work Sans'">Total</span><span id="sTot">$0</span></div>
+   <button class="btn" id="buy">Book this season<svg><use href="#i-arrow"/></svg></button><p class="msg" id="msg" role="alert"></p>
+  </aside>
+ </div>
+</div></section>
+
+<section class="s" id="pit" style="background:var(--ink2)"><div class="wrap">
+ <span class="kick reveal">THE PIT</span>
+ <h2 class="fr h reveal">The music is live. Always.</h2>
+ <p class="lede reveal">Right under the stage lip sits the orchestra pit: music stands, a conductor's desk and room for twenty. You'll see it in the 360° view below.</p>
+ <div class="pit reveal"><div><b>480</b><p>seats across stalls, dress circle and boxes</p></div><div><b>20</b><p>players in the pit for every musical</p></div><div><b>140</b><p>volunteers who build, sew, light and usher</p></div></div>
+</div></section>
+
+<section id="tour" aria-label="360 degree theatre tour">
+ <div class="wrap">
+  <span class="kick reveal">360° HOUSE</span>
+  <h2 class="fr h reveal">Check the view from your seat.</h2>
+  <p class="lede reveal">Real 360° photos from the front of the stalls. Switch between curtain down and the set for our current show. Drag to look around.</p>
+  <div class="rooms" data-rooms role="group" aria-label="Views"><button data-r="set" aria-pressed="true">Curtain up</button><button data-r="curtain" aria-pressed="false">Curtain down</button></div>
+  <div class="viewer rv-viewer" id="viewer"><div data-pano></div><div data-spots></div><div data-load>Lights down…</div>
+   <div class="info" id="info" role="status"></div>
+   <div class="vctl"><button data-zin aria-label="Zoom in"><svg class="ico"><use href="#i-zin"/></svg></button><button data-zout aria-label="Zoom out"><svg class="ico"><use href="#i-zout"/></svg></button><button data-fs aria-label="Full screen"><svg class="ico"><use href="#i-full"/></svg></button></div></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fr fbig">The Harbour Playhouse</div>
+ <div class="fcols"><div><p>Community theatre on the harbour since 1958. Box office opens two hours before every show.</p></div>
+ <div><h4>Theatre</h4><ul><li><a href="#season">Season tickets</a></li><li><a href="#pit">The pit</a></li><li><a href="#tour">360° house</a></li></ul></div>
+ <div><h4>Box office</h4><ul><li>(555) 014-2290</li><li>boxoffice@harbourplayhouse.example</li></ul></div></div>
+ <div class="legal"><span>© 2026 The Harbour Playhouse (fictional; all productions invented). 360° photos: Poly Haven, CC0 (real photographs).</span><span>Concept, design and build: <a href="https://calvyrn.com" style="color:#fff">Calvyrn</a></span></div>
+</div></footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+<script type="module">
+import {createPano,scrollDirector,panoCSS,boot,stickyProgress,wireTour} from '../../shared/realview.js';
+document.getElementById('rvcss').textContent=panoCSS;
+const K=boot({preLabel:'House lights down'});const {$,mob}=K;
+const S=n=>({src:`pano/${n}-6k.jpg`,srcMobile:`pano/${n}-3k.jpg`});const F=mob?14:0;
+
+/* hero: walk the house with the curtain down, then the same view with the set revealed */
+const hero=createPano($('hpano'),{scenes:{curtain:{...S('theater_01'),yaw:-180},set:{...S('theater_02'),yaw:-20}},start:'curtain',fov:80+F,auto:0,onProgress:(id,p)=>id==='curtain'&&K.setPre(p*.95),onReady:K.finish});
+hero.interactive(false);
+const SEGS=[{id:'curtain',until:.54,K:[[0,-178,-1,80+F],[.2,-128,1,76+F],[.38,0,-4,68+F],[.54,0,-4,66+F]]},{id:'set',K:[[.54,0,-4,66+F],[.78,0,-3,60+F],[1,0,-1,50+F]]}];
+const director=scrollDirector(hero,SEGS,.08);const caps=[...document.querySelectorAll('.cap')];
+function onScroll(){const HP=stickyProgress($('hero'));$('hdr').classList.toggle('solid',$('hero').getBoundingClientRect().bottom<90);director(HP);
+ const c=HP<.1?0:HP<.5?1:HP<.54?0:2;caps.forEach(x=>x.classList.toggle('on',+x.dataset.c===c));const o=Math.max(0,1-HP*12);$('htxt').style.opacity=o;$('bill').style.opacity=o;$('hint').style.opacity=HP>.02?0:.85}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* tour */
+const info=$('info');let it;
+wireTour({viewer:$('viewer'),start:'set',scenes:{
+ set:{...S('theater_02'),yaw:0,hotspots:[{to:'curtain',yaw:-20,pitch:14,label:'Lower the curtain',arrive:0},{yaw:0,pitch:4,label:'Set: the lighthouse kitchen',text:'Built and painted in our own scene shop over six weekends.'},{yaw:30,pitch:-16,label:'Orchestra pit',text:'Twenty music stands and the conductor\'s desk, right under the stage lip.'},{yaw:-178,pitch:6,label:'Dress circle',text:'Upstairs seats from $28, with the whole stage picture in view.'},{yaw:118,pitch:10,label:'Side box',text:'Four seats with their own door. Price is per seat.'}]},
+ curtain:{...S('theater_01'),yaw:0,hotspots:[{to:'set',yaw:0,pitch:14,label:'Raise the curtain',arrive:0},{yaw:-150,pitch:-14,label:'Row F, centre',text:'Our most booked seats: eye level with the actors.'},{yaw:-58,pitch:4,label:'Stage door steps',text:'Where the cast comes out to say hello after matinees.'}]}},
+ onInfo:h=>{info.textContent=h.text?`${h.label}: ${h.text}`:h.label;info.classList.add('on');clearTimeout(it);it=setTimeout(()=>info.classList.remove('on'),5000)}});
+
+/* season builder (all shows invented) */
+const SHOWS=[['The Lighthouse Keeper\'s Daughter','Musical','Oct 9 – Oct 31','#B3123C','#3a0614'],['A Coat for Mr Fenn','Comedy','Nov 20 – Dec 6','#D9B45A','#5a3d0a'],['Saltwater','Drama','Jan 29 – Feb 14','#2F5D7A','#0c1c2a'],['The Snow Queen','Family','Dec 11 – Jan 3','#8FB7C9','#1c3b4a'],['Twelve Bells','Musical','Apr 2 – Apr 25','#6B3FA0','#1e0d33']];
+const ZP={stalls:38,circle:28,box:55},ZN={stalls:'Stalls',circle:'Dress circle',box:'Box seat'};
+const picked=new Set([0]);let q=2;
+$('shows').innerHTML=SHOWS.map((s,i)=>`<button class="show reveal in" data-i="${i}" aria-pressed="${picked.has(i)}"><div class="art" style="background:radial-gradient(circle at 30% 25%,${s[3]},${s[4]} 78%)"><span class="tick" aria-hidden="true">${picked.has(i)?'✓':'+'}</span><span>${s[1].toUpperCase()}</span><h3>${s[0]}</h3></div><div class="meta"><b>${s[2]}</b>Main stage</div></button>`).join('');
+$('shows').addEventListener('click',e=>{const b=e.target.closest('.show');if(!b)return;const i=+b.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);b.setAttribute('aria-pressed',picked.has(i));b.querySelector('.tick').textContent=picked.has(i)?'✓':'+';calc()});
+$('zones').addEventListener('change',calc);
+$('minus').onclick=()=>{q=Math.max(1,q-1);calc()};$('plus').onclick=()=>{q=Math.min(8,q+1);calc()};
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function calc(){$('q').textContent=q;$('msg').textContent='';const z=document.querySelector('[name=z]:checked').value;const n=picked.size;
+ const sub=n*q*ZP[z];const pct=n>=5?25:n>=3?15:0;const off=Math.round(sub*pct)/100;
+ $('sTitle').textContent=n?`${n} show${n>1?'s':''}, ${q} seat${q>1?'s':''} each`:'Your season';
+ $('sSub').textContent=n?`${ZN[z]} · same seats every show`:'Pick at least one show.';
+ $('sLines').innerHTML=n?[...picked].sort().map(i=>`<dt>${SHOWS[i][0]}</dt><dd>${money(q*ZP[z])}</dd>`).join('')+(pct?`<dt class="save">Season saving (${pct}%)</dt><dd class="save">−${money(off)}</dd>`:''):'<dt>No shows yet</dt><dd></dd>';
+ $('dBar').style.width=(n>=5?100:n>=3?60:n/3*60)+'%';
+ $('dLab').textContent=n>=5?'All five: 25% off':n>=3?`15% off · add ${5-n} more for 25%`:`Add ${3-n} more to save 15%`;
+ $('sTot').textContent=money(sub-off)}
+$('buy').onclick=()=>{const m=$('msg');m.className='msg';if(!picked.size){m.textContent='Tap at least one show above to start your season.';return}m.className='msg ok';m.textContent=`Season held: ${picked.size} show${picked.size>1?'s':''}, ${q} seats each, ${$('sTot').textContent}. Demo: nothing was charged.`};
+calc();
+</script>
+</body>
+</html>

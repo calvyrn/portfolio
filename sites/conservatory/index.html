@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%236B1E1E%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linden Hall Conservatory · Music lessons in a real recital hall</title>
+<meta name="description" content="Piano, organ, strings and voice lessons for children and adults. Walk the recital hall and piano salon in real 360°, price a term and book a free trial lesson.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF4E6;--paper2:#F3E7D0;--rose:#6B1E1E;--rose2:#8A2A24;--ochre:#D9A441;--ink:#241612;--mute:#7A665C;--line:rgba(36,22,18,.14);--rv-font:"Instrument Sans"}
+*{box-sizing:border-box;margin:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
+body{font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.se{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:.95}
+.topbar{background:var(--ink);color:#cbb9ad;font-size:12.5px;text-align:center;padding:6px 14px;position:relative;z-index:30}.topbar a{color:#fff;text-decoration:underline}
+#pre{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-items:center;transition:opacity .9s .2s,visibility .9s .2s}
+#pre.done{opacity:0;visibility:hidden}#pre .se{font-size:50px;text-align:center}#pre p{font-size:14px;color:var(--mute);margin-top:6px;text-align:center}
+#pre .bar{width:200px;height:2px;background:var(--line);margin:16px auto 0}#pre .bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .3s}
+header{position:fixed;left:0;right:0;top:var(--tb,31px);z-index:40;transition:top .4s,background .4s;color:#fff}
+header.solid{top:0;background:rgba(251,244,230,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.nav{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font:400 27px "Instrument Serif";white-space:nowrap}.logo svg{width:28px;height:28px}
+.nav ul{display:flex;gap:26px;list-style:none;padding:0;margin-left:auto;font-weight:600;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.88}.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:var(--rose);color:#fff;font:600 15.5px "Instrument Sans";padding:14px 24px;border-radius:999px;text-decoration:none;transition:transform .2s,background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--rose2)}.btn.o{background:var(--ochre);color:#2b1c05}
+.btn svg{width:18px;height:18px}header .btn{padding:10px 18px;font-size:14.5px}
+.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+#hero{position:relative;height:430vh;background:#000;color:#fff}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(30,12,8,.66),rgba(30,12,8,0) 56%),linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6))}
+.htxt{position:absolute;left:0;right:0;bottom:10vh;pointer-events:none}
+.htxt h1{font-size:clamp(3.6rem,8vw,8.4rem);max-width:10ch}.htxt h1 i{font-style:italic}
+.htxt p{max-width:38ch;font-size:18.5px;margin:20px 0 26px;color:#f3e9e2}.htxt .btn{pointer-events:auto}
+.score{position:absolute;right:34px;bottom:10vh;width:286px;background:var(--paper);color:var(--ink);padding:18px 20px;border-radius:14px;transition:opacity .5s;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.score .t{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--rose)}
+.score h3{font:400 28px/1 "Instrument Serif";margin:6px 0 2px}.score .s{font-size:14px;color:var(--mute)}
+.staff{height:34px;margin:12px 0 4px;background:repeating-linear-gradient(180deg,transparent 0 6px,#c8b49a 6px 7px);position:relative}
+.staff i{position:absolute;width:9px;height:7px;border-radius:50%;background:var(--ink);transform:rotate(-20deg)}
+.cap{position:absolute;left:0;right:0;bottom:10vh;pointer-events:none}
+.cap .in{max-width:540px;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.cap.on .in{opacity:1;transform:none}
+.cap h2{font-size:clamp(3rem,6.4vw,6.4rem)}.cap p{font-size:18px;margin-top:12px;max-width:36ch;color:#f3e9e2}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:13px;opacity:.85;transition:opacity .4s}
+
+section.s{padding:130px 0}
+.kick{font-weight:700;color:var(--rose);font-size:13.5px;letter-spacing:.12em;display:block;margin-bottom:12px}
+h2.h{font-size:clamp(3rem,6.4vw,6.4rem);max-width:13ch}h2.h i{font-style:italic;color:var(--rose)}
+.lede{font-size:20px;color:#55443b;max-width:48ch;margin-top:18px}
+/* planner */
+.plan{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;margin-top:50px;align-items:start}
+.step{margin-bottom:30px}.step h3{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--mute);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 15.5px "Instrument Sans";padding:11px 18px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
+.chips button:hover{border-color:var(--rose)}.chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.teacher{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.teacher .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:400 26px "Instrument Serif";color:#fff;flex:0 0 auto}
+.teacher b{display:block}.teacher small{color:var(--mute);font-size:14.5px}
+.card{background:var(--ink);color:#f6ede4;border-radius:20px;padding:28px;position:sticky;top:96px}
+.card h3{font:400 32px/1 "Instrument Serif"}.card .sub{color:#c8b6aa;font-size:14.5px;margin-top:6px}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:18px 0;padding:16px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}.card dd{margin:0;font-variant-numeric:tabular-nums}
+.pay{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;margin-bottom:16px}
+.pay button{flex:1;border:0;background:none;color:#f6ede4;font:600 14px "Instrument Sans";padding:9px;border-radius:999px;cursor:pointer}.pay button[aria-pressed=true]{background:var(--ochre);color:#2b1c05}
+.card .tot{display:flex;justify-content:space-between;align-items:baseline;font:400 44px "Instrument Serif"}.card .tot small{font:500 14px "Instrument Sans";color:#c8b6aa}
+/* trial */
+#trial{background:var(--paper2)}
+.tw{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;margin-top:46px;align-items:start}
+.grid{display:grid;grid-template-columns:70px repeat(6,1fr);gap:6px;background:#fff;border-radius:18px;padding:18px;border:1px solid var(--line)}
+.grid .hd{font-size:13px;font-weight:700;text-align:center;color:var(--mute);padding-bottom:6px}
+.grid .tm{font-size:13.5px;color:var(--mute);display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.slot{height:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font:600 12.5px "Instrument Sans";color:var(--ink)}
+.slot:hover:not(:disabled){border-color:var(--rose)}.slot:disabled{background:repeating-linear-gradient(135deg,#f0e6d6 0 6px,#e8dcc8 6px 12px);border-color:transparent;cursor:not-allowed;color:transparent}
+.slot[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+form.f{background:#fff;border-radius:18px;padding:24px;border:1px solid var(--line);display:grid;gap:12px}
+.f label{font-size:14px;font-weight:600;display:grid;gap:5px}
+.f input{font:400 16px "Instrument Sans";padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+.f input:focus{outline:none;border-color:var(--rose)}.f input[aria-invalid=true]{border-color:#b3261e}
+.f .pick{font-size:15px;background:var(--paper);border-radius:10px;padding:12px 14px}.f .pick b{color:var(--rose)}
+.msg{font-size:14px;min-height:1.2em;color:#b3261e}.msg.ok{color:#1f6b45}
+/* recitals */
+.rec{margin-top:40px;border-top:1px solid var(--line)}
+.rec div{display:grid;grid-template-columns:140px 1fr auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:center}
+.rec .d{font:400 34px/1 "Instrument Serif";color:var(--rose)}.rec .d small{display:block;font:600 13px "Instrument Sans";color:var(--mute);margin-top:4px}
+.rec h3{font:400 30px/1.05 "Instrument Serif"}.rec p{color:var(--mute);font-size:15px;margin-top:4px}
+.rec button{border:1.5px solid var(--ink);background:none;font:600 14.5px "Instrument Sans";padding:10px 16px;border-radius:999px;cursor:pointer;color:var(--ink)}.rec button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* tour */
+#tour{padding:120px 0 0}
+.rooms{display:flex;gap:6px;margin-top:30px;flex-wrap:wrap}
+.rooms button{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 15px "Instrument Sans";padding:11px 18px;border-radius:999px;cursor:pointer}
+.rooms button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.viewer{position:relative;height:min(80vh,780px);margin-top:16px;overflow:hidden;border-radius:22px 22px 0 0;background:#000}
+.vctl{position:absolute;right:16px;bottom:16px;display:flex;gap:6px;z-index:3}.vctl button{width:46px;height:46px;border:0;border-radius:50%;background:var(--paper);cursor:pointer;display:grid;place-items:center}.vctl .ico{width:20px;height:20px}
+.info{position:absolute;left:16px;bottom:16px;z-index:3;max-width:340px;background:rgba(36,22,18,.85);color:#fff;backdrop-filter:blur(8px);padding:14px 16px;border-radius:12px;font-size:14.5px;opacity:0;transition:opacity .4s}.info.on{opacity:1}
+[data-load]{background:#000;color:#999}
+footer{background:var(--ink);color:#c8b6aa;padding:90px 0 36px}
+.fbig{font-size:clamp(3.6rem,11vw,11rem);color:var(--paper)}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-top:40px;font-size:15px}.fcols h4{color:#fff;font-size:14px;margin-bottom:10px}.fcols ul{list-style:none;padding:0;display:grid;gap:6px}.fcols a{text-decoration:none}
+.legal{margin-top:50px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:1060px){.nav ul{display:none}.plan,.tw{grid-template-columns:1fr}.card{position:static}}
+@media(max-width:680px){body{font-size:16px}.wrap{padding:0 18px}.topbar{font-size:11px}.nav{height:62px}.logo{font-size:22px}header .btn{padding:9px 13px}
+ .htxt h1{font-size:3.4rem}.htxt p{font-size:16px}.score{display:none}.cap h2{font-size:2.9rem}section.s{padding:90px 0}
+ .grid{grid-template-columns:46px repeat(6,1fr);gap:4px;padding:10px}.slot{height:38px;font-size:10px}.grid .tm{font-size:11px}
+ .rec div{grid-template-columns:1fr;gap:8px}.viewer{height:72vh}.fcols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<style id="rvcss"></style>
+</head>
+<body>
+<div id="pre" role="status"><div><div class="se">Linden Hall</div><p id="preTxt">Tuning up · 0%</p><div class="bar"><i id="preBar"></i></div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-logo" viewBox="0 0 32 32"><path d="M8 26V8M12 26V6M16 26V5M20 26V6M24 26V8"/><path d="M5 26h22"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+ <symbol id="i-zin" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-zout" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</svg>
+<div class="topbar">Example concept by <a href="https://calvyrn.com">Calvyrn</a>. Linden Hall Conservatory, its teachers and prices are fictional; 555 numbers are placeholders. 360° photos are real.</div>
+<header id="hdr"><div class="wrap nav">
+ <a class="logo" href="#top"><svg class="ico"><use href="#i-logo"/></svg>Linden Hall</a>
+ <ul><li><a href="#plan">Lessons</a></li><li><a href="#trial">Free trial</a></li><li><a href="#recitals">Recitals</a></li><li><a href="#tour">360° hall</a></li></ul>
+ <a class="btn" href="#trial">Book a free lesson</a>
+</div></header>
+
+<main id="top">
+<section id="hero" aria-label="Scroll through the recital hall and piano salon in real 360 degree photos">
+ <div class="stage">
+  <div class="rv-hero" id="hpano" role="img" aria-label="Real 360 degree photos of an ornate recital hall with coral velvet seats and a pipe organ, and a sunlit salon with a white grand piano and painted landscapes."></div>
+  <div class="shade"></div>
+  <div class="htxt" id="htxt"><div class="wrap">
+   <h1 class="se">Learn where the <i>music</i> sounds best.</h1>
+   <p>Piano, organ, strings and voice for ages 6 to 86. Every student plays the hall twice a year. Scroll to walk in: these are real 360° photos.</p>
+   <a class="btn o" href="#trial">Book a free trial lesson<svg><use href="#i-arrow"/></svg></a>
+  </div></div>
+  <div class="score" id="score"><span class="t">THIS SATURDAY · 15:00</span><h3>Students' winter recital</h3><span class="s">Recital hall · free entry, RSVP</span><div class="staff" aria-hidden="true"><i style="left:12%;top:20px"></i><i style="left:26%;top:13px"></i><i style="left:40%;top:6px"></i><i style="left:54%;top:13px"></i><i style="left:68%;top:3px"></i><i style="left:82%;top:10px"></i></div></div>
+  <div class="cap" data-c="1"><div class="wrap"><div class="in"><h2 class="se">Two hundred seats and a pipe organ.</h2><p>Our recital hall has hosted student concerts since 1911. Organ students practise on it every week.</p></div></div></div>
+  <div class="cap" data-c="2"><div class="wrap"><div class="in"><h2 class="se">Lessons happen in here.</h2><p>The piano salon: a tuned grand, tall windows and paintings by our own art students.</p></div></div></div>
+  <div class="hint" id="hint">Scroll to walk in</div>
+ </div>
+</section>
+
+<section class="s" id="plan"><div class="wrap">
+ <span class="kick reveal">PLAN YOUR LESSONS</span>
+ <h2 class="se h reveal">One term, <i>priced in seconds.</i></h2>
+ <p class="lede reveal">Pick an instrument, an age and a lesson length. A term is 12 weekly lessons, and you can pay up front or in three parts.</p>
+ <div class="plan">
+  <div>
+   <div class="step"><h3>INSTRUMENT</h3><div class="chips" id="inst" role="group" aria-label="Instrument"></div></div>
+   <div class="step"><h3>STUDENT AGE</h3><div class="chips" id="age" role="group" aria-label="Age"></div></div>
+   <div class="step"><h3>LESSON LENGTH</h3><div class="chips" id="len" role="group" aria-label="Lesson length"></div></div>
+   <div class="step"><h3>YOUR TEACHER</h3><div class="teacher" id="teacher"></div></div>
+  </div>
+  <aside class="card" aria-live="polite">
+   <h3 id="cTitle">Piano, 30 minutes</h3><div class="sub" id="cSub">Weekly, 12 lessons</div>
+   <dl id="cLines"></dl>
+   <div class="pay" role="group" aria-label="Payment"><button data-p="1" aria-pressed="true">Pay per term</button><button data-p="3" aria-pressed="false">3 payments</button></div>
+   <div class="tot"><small id="tLab">Term total</small><span id="tot">$0</span></div>
+   <a class="btn o" href="#trial" style="width:100%;margin-top:14px">Try one lesson free first<svg><use href="#i-arrow"/></svg></a>
+  </aside>
+ </div>
+</div></section>
+
+<section class="s" id="trial"><div class="wrap">
+ <span class="kick reveal">FREE TRIAL LESSON</span>
+ <h2 class="se h reveal">Pick a time that suits you.</h2>
+ <p class="lede reveal">Thirty minutes with the teacher you chose above, no charge. Striped slots are taken.</p>
+ <div class="tw">
+  <div class="grid" id="grid" role="group" aria-label="Trial lesson times next week"></div>
+  <form class="f" id="form" novalidate>
+   <div class="pick" id="pick">No time picked yet.</div>
+   <label>Student's name<input id="nm" autocomplete="name" required></label>
+   <label>Email for the confirmation<input id="em" type="email" autocomplete="email" required></label>
+   <label>Phone (optional)<input id="ph" type="tel" autocomplete="tel"></label>
+   <button class="btn" type="submit">Book the free lesson<svg><use href="#i-arrow"/></svg></button>
+   <p class="msg" id="msg" role="alert"></p>
+  </form>
+ </div>
+</div></section>
+
+<section class="s" id="recitals"><div class="wrap">
+ <span class="kick reveal">IN THE HALL</span>
+ <h2 class="se h reveal">Come and listen. It's free.</h2>
+ <div class="rec reveal" id="rec"></div>
+</div></section>
+
+<section id="tour" aria-label="360 degree tour of the hall and salon">
+ <div class="wrap">
+  <span class="kick reveal">360° TOUR</span>
+  <h2 class="se h reveal">Have a look around first.</h2>
+  <p class="lede reveal">Real 360° photos of the recital hall and the piano salon. Drag to look around; tap the circles to move between rooms.</p>
+  <div class="rooms" data-rooms role="group" aria-label="Rooms"><button data-r="hall" aria-pressed="true">Recital hall</button><button data-r="salon" aria-pressed="false">Piano salon</button></div>
+  <div class="viewer rv-viewer" id="viewer"><div data-pano></div><div data-spots></div><div data-load>Opening the doors…</div>
+   <div class="info" id="info" role="status"></div>
+   <div class="vctl"><button data-zin aria-label="Zoom in"><svg class="ico"><use href="#i-zin"/></svg></button><button data-zout aria-label="Zoom out"><svg class="ico"><use href="#i-zout"/></svg></button><button data-fs aria-label="Full screen"><svg class="ico"><use href="#i-full"/></svg></button></div></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="se fbig">Linden Hall</div>
+ <div class="fcols"><div><p>Conservatory and recital hall since 1911. Lessons Monday to Saturday, recitals most months.</p></div>
+ <div><h4>Learn</h4><ul><li><a href="#plan">Lessons and prices</a></li><li><a href="#trial">Free trial</a></li><li><a href="#recitals">Recitals</a></li></ul></div>
+ <div><h4>Office</h4><ul><li>(555) 018-4411</li><li>hello@lindenhall.example</li></ul></div></div>
+ <div class="legal"><span>© 2026 Linden Hall Conservatory (fictional; teachers and events invented). 360° photos: Poly Haven, CC0 (real photographs).</span><span>Concept, design and build: <a href="https://calvyrn.com" style="color:#fff">Calvyrn</a></span></div>
+</div></footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+<script type="module">
+import {createPano,scrollDirector,panoCSS,boot,stickyProgress,wireTour} from '../../shared/realview.js';
+document.getElementById('rvcss').textContent=panoCSS;
+const K=boot({preLabel:'Tuning up'});const {$,mob}=K;
+const S=n=>({src:`pano/${n}-6k.jpg`,srcMobile:`pano/${n}-3k.jpg`});const F=mob?14:0;
+
+const hero=createPano($('hpano'),{scenes:{hall:{...S('music_hall_01'),yaw:-178},salon:{...S('ballroom'),yaw:-150}},start:'hall',fov:80+F,auto:0,onProgress:(id,p)=>id==='hall'&&K.setPre(p*.95),onReady:K.finish});
+hero.interactive(false);
+const SEGS=[{id:'hall',until:.5,K:[[0,-178,1,80+F],[.2,-100,3,74+F],[.38,-8,4,64+F],[.5,0,5,60+F]]},{id:'salon',K:[[.5,-138,-6,74+F],[.74,-152,-9,64+F],[1,-180,-3,70+F]]}];
+const director=scrollDirector(hero,SEGS,.08);const caps=[...document.querySelectorAll('.cap')];
+function onScroll(){const HP=stickyProgress($('hero'));const solid=$('hero').getBoundingClientRect().bottom<90;$('hdr').classList.toggle('solid',solid);director(HP);
+ const c=HP<.1?0:HP<.46?1:HP<.52?0:2;caps.forEach(x=>x.classList.toggle('on',+x.dataset.c===c));const o=Math.max(0,1-HP*12);$('htxt').style.opacity=o;$('score').style.opacity=o;$('hint').style.opacity=HP>.02?0:.85}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const info=$('info');let it;
+wireTour({viewer:$('viewer'),start:'hall',scenes:{
+ hall:{...S('music_hall_01'),yaw:0,hotspots:[{to:'salon',yaw:-178,pitch:-2,label:'To the piano salon',arrive:-150},{yaw:0,pitch:12,label:'Pipe organ',text:'Two manuals and pedals. Organ students practise here every week.'},{yaw:3,pitch:-2,label:'Concert grand',text:'Used for exams and recitals; tuned before every concert.'},{yaw:-178,pitch:22,label:'Balcony',text:'Extra seats for family on recital days.'}]},
+ salon:{...S('ballroom'),yaw:-150,hotspots:[{to:'hall',yaw:-180,pitch:-2,label:'Back to the recital hall',arrive:0},{yaw:-150,pitch:-10,label:'Teaching piano',text:'A white baby grand, where most piano lessons happen.'},{yaw:60,pitch:2,label:'South windows',text:'Morning light, so Saturday lessons are the brightest.'},{yaw:130,pitch:6,label:'Student art',text:'Paintings by the art class that shares the building.'}]}},
+ onInfo:h=>{info.textContent=h.text?`${h.label}: ${h.text}`:h.label;info.classList.add('on');clearTimeout(it);it=setTimeout(()=>info.classList.remove('on'),5000)}});
+
+/* planner (teachers invented) */
+const INST=[['Piano',0,'Mira Ostrova','Concert pianist, 19 years teaching','#6B1E1E'],['Organ',8,'Tomas Reyes','Hall organist since 2009','#3D4A5C'],['Violin',0,'Ada Kwan','Former orchestra leader','#8A5A1F'],['Cello',0,'Pieter Lund','Chamber musician','#4D5E3A'],['Voice',0,'Grace Obi','Choral director and soloist','#7A2F55'],['Guitar',-4,'Leo Marsh','Classical and fingerstyle','#2E5D5B']];
+const AGE=[['Under 12',-2],['12 to 17',0],['Adult',4]];const LEN=[[30,34],[45,48],[60,62]];
+let inst=0,age=1,len=0,pay=1;
+const chip=(arr,cur,f)=>arr.map((a,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${f(a)}</button>`).join('');
+function chips(){$('inst').innerHTML=chip(INST,inst,a=>a[0]);$('age').innerHTML=chip(AGE,age,a=>a[0]);$('len').innerHTML=chip(LEN,len,a=>a[0]+' min')}
+[['inst',v=>inst=v],['age',v=>age=v],['len',v=>len=v]].forEach(([id,set])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);chips();calc();grid()}));
+document.querySelector('.pay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pay=+b.dataset.p;document.querySelectorAll('.pay button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function calc(){const I=INST[inst],L=LEN[len],A=AGE[age];const per=L[1]+I[1]+A[1];const term=per*12;
+ $('cTitle').textContent=`${I[0]}, ${L[0]} minutes`;$('cSub').textContent=`${A[0]} · weekly, 12 lessons · with ${I[2]}`;
+ const lines=[[`Lesson (${L[0]} min)`,L[1]]];if(I[1])lines.push([I[1]>0?'Organ hall time':'Guitar rate',I[1]]);if(A[1])lines.push([A[1]<0?'Junior rate':'Adult rate',A[1]]);lines.push(['Per lesson',per],['× 12 weeks',term]);
+ $('cLines').innerHTML=lines.map(([a,b],k)=>`<dt${k>=lines.length-2?' style="font-weight:600"':''}>${a}</dt><dd>${k<lines.length-2&&b>0&&k?'+':''}${b<0?'−'+money(-b):money(b)}</dd>`).join('');
+ $('tLab').textContent=pay===3?'3 payments of':'Term total';$('tot').textContent=money(pay===3?Math.round(term/3*100)/100:term);
+ $('teacher').innerHTML=`<span class="av" style="background:${I[4]}">${I[2][0]}</span><span><b>${I[2]}</b><small>${I[3]}</small></span>`}
+
+/* trial slots */
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat'];const TIMES=['10:00','11:00','15:30','16:15','17:00','17:45','18:30'];let slot=null;
+const taken=(d,t)=>{if(d<5&&t<2)return true;if(d===5&&t>4)return true;let h=0;for(const ch of INST[inst][0]+d+'-'+t)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)%10<4};
+function grid(){if(slot&&taken(...slot))slot=null;let h='<span></span>'+DAYS.map(d=>`<span class="hd">${d}</span>`).join('');TIMES.forEach((t,ti)=>{h+=`<span class="tm">${t}</span>`;DAYS.forEach((d,di)=>{const x=taken(di,ti);const on=slot&&slot[0]===di&&slot[1]===ti;h+=`<button type="button" class="slot" data-d="${di}" data-t="${ti}" ${x?'disabled':''} aria-pressed="${!!on}" aria-label="${d} ${t}${x?', taken':''}">${on?'✓':''}</button>`})});$('grid').innerHTML=h;pick()}
+function pick(){$('pick').innerHTML=slot?`<b>${DAYS[slot[0]]} at ${TIMES[slot[1]]}</b> · ${INST[inst][0]} with ${INST[inst][2]}`:'No time picked yet. Tap a free slot.'}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;slot=[+b.dataset.d,+b.dataset.t];grid()});
+$('form').addEventListener('submit',e=>{e.preventDefault();const m=$('msg');m.className='msg';['nm','em'].forEach(i=>$(i).removeAttribute('aria-invalid'));
+ if(!slot){m.textContent='Pick a free time in the grid first.';return}
+ if(!$('nm').value.trim()){$('nm').setAttribute('aria-invalid','true');m.textContent='Add the student\'s name so the teacher knows who to expect.';$('nm').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('em').value.trim())){$('em').setAttribute('aria-invalid','true');m.textContent='That email looks incomplete. It should be like name@example.com.';$('em').focus();return}
+ m.className='msg ok';m.textContent=`Booked: ${$('nm').value.trim()}, ${DAYS[slot[0]]} ${TIMES[slot[1]]}, ${INST[inst][0]} with ${INST[inst][2]}. Demo: nothing was sent.`});
+
+/* recitals (invented) */
+const REC=[['Sat','15:00','Students\' winter recital','Thirty students, piano to voice. About 90 minutes.'],['Thu','19:30','Organ at dusk','Tomas Reyes plays the hall organ by candlelight.'],['Sun','11:00','Strings for small ears','A 40-minute concert for under-8s. Wriggling welcome.']];
+$('rec').innerHTML=REC.map((r,i)=>`<div><span class="d">${r[0]}<small>${r[1]}</small></span><span><h3>${r[2]}</h3><p>${r[3]}</p></span><button aria-pressed="false" data-i="${i}">Save me a seat</button></div>`).join('');
+$('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Seat saved (demo)':'Save me a seat'});
+chips();calc();grid();
+</script>
+</body>
+</html>
