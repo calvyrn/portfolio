@@ -26,6 +26,7 @@ Website, web app and AI concepts for small businesses, organised by industry. Ev
 | [Lake lodge with a walk-through 360° room tour](sites/lodge-tour/) | Hospitality | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/lodge-tour/) |
 | [Seaview rental suite you walk through in real 360°](sites/seaview-suite/) | Hospitality | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/seaview-suite/) |
 | [Country house hotel with direct booking](sites/country-house-hotel/) | Hospitality | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/country-house-hotel/) |
+| [Holiday homes company with live dates and an owner income estimator](sites/holiday-homes/) | Hospitality | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/holiday-homes/) |
 | [Engagement ring designer in real-time 3D](sites/ring-builder/) | Jewelry | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/ring-builder/) |
 | [Freight forwarder with a live 3D shipment globe](sites/freight-globe/) | Logistics | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/freight-globe/) |
 | [Photo studio hire with a light meter that follows the 360° view](sites/photo-studio/) | Photography | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/photo-studio/) |

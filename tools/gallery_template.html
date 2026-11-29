@@ -139,7 +139,7 @@ footer{padding:0 0 30px;font-size:14px;color:var(--mute);display:flex;justify-co
 <main>
 <section class="reel" id="reel" aria-label="A scroll walk through real 360 degree views from the portfolio sites">
  <div class="stage">
-  <div class="rv-hero" id="hpano" role="img" aria-label="Real 360 degree photographs from portfolio sites: a museum hall, a climbing gym, a cinema, a grill house, a country house lounge, a car workshop and an indoor pool."></div>
+  <div class="rv-hero" id="hpano" role="img" aria-label="Real 360 degree photographs from portfolio sites: a museum hall, a glass cabin above a desert valley, a climbing gym, a cinema, a grill house, a country house lounge, a car workshop and an indoor pool."></div>
   <div class="shade"></div><div class="load" id="load"></div>
   <div class="intro" id="intro"><div class="wrap">
    <h1>Websites you can <em>walk into.</em></h1>
@@ -203,6 +203,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 const P=(slug,n)=>({src:`sites/${slug}/pano/${n}-6k.jpg`,srcMobile:`sites/${slug}/pano/${n}-3k.jpg`});
 const R=[
  {id:'museum',slug:'natural-history-museum',pano:'hall_of_mammals',ind:'Museum',t:'Hollins Museum of Natural History',d:'Scroll from the mammal hall into a whale skeleton, then book a timed entry.',K:[[-168,-4,78],[-118,-4,66]]},
+ {id:'glass',slug:'holiday-homes',pano:'glasshouse_interior',ind:'Holiday homes',t:'Dunewell Holiday Homes',d:'Four homes in real 360°, live dates and the full price with fees, plus an owner income estimator.',K:[[-58,-2,80],[30,-2,70]]},
  {id:'gym',slug:'climbing-gym',pano:'climbing_gym',ind:'Climbing gym',t:'Crux climbing and strength',d:'Look up the wall in 360°, then book a free first session.',K:[[-48,-6,80],[10,40,68]]},
  {id:'cinema',slug:'cinema',pano:'pretville_cinema',ind:'Independent cinema',t:'The Lantern Picture House',d:'Walk into the hall, pick a showtime and choose your seat.',K:[[-150,-4,78],[-40,-6,70]]},
  {id:'grill',slug:'grill-house',pano:'warm_restaurant',ind:'Restaurant',t:'Emberveld grill house',d:'See the room by day and by night, then book a table.',K:[[-40,-4,78],[40,-4,70]]},
