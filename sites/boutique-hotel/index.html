@@ -180,6 +180,7 @@ footer .legal{border-top:1px solid #ffffff1f;margin-top:46px;padding-top:20px;di
 .mbar{display:none}
 @media(max-width:700px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#FBF8F2;border-top:1px solid var(--rule);padding:10px 12px;gap:10px;transition:transform .3s}.mbar a{flex:1}.mbar.hide{transform:translateY(110%)}body{padding-bottom:70px}.sec{padding:80px 0}.head{margin-bottom:40px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.hd{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.2s}.hd.live{opacity:1}.hd canvas{display:block;width:100%!important;height:100%!important}
 </style>
 </head>
 <body>
@@ -192,7 +193,7 @@ footer .legal{border-top:1px solid #ffffff1f;margin-top:46px;padding-top:20px;di
 
 <main id="top">
 <section class="hero">
-  <img src="img/hero.jpg" alt="Sitting room of a suite with armchairs, a writing desk and tall curtained windows" fetchpriority="high">
+  <img src="img/hero.jpg" alt="Sitting room of a suite with armchairs, a writing desk and tall curtained windows" fetchpriority="high"><div class="hd" id="dHero" aria-hidden="true"></div>
   <div class="in">
     <p class="place">Jones Street, Savannah</p>
     <h1>Twenty-two rooms on a live-oak street, a short <em>walk</em> from everything.</h1>
@@ -440,6 +441,12 @@ footer .legal{border-top:1px solid #ffffff1f;margin-top:46px;padding-top:20px;di
   const io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)); mbar.classList.toggle('hide', seen.size > 0); }, { threshold: .05 });
   io.observe($('.hero')); io.observe($('#book'));
 })();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+<script type="module">
+import {createDepthPhoto} from '../../shared/realview.js';
+const h=document.getElementById('dHero');
+if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const go=()=>{const d=createDepthPhoto(h,{src:'img/hero.jpg',depth:'img/hero-depth.jpg',strength:.34,overscan:1.18,onReady:()=>setTimeout(()=>h.classList.add('live'),150)});const sec=h.parentElement;const f=()=>{const r=sec.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));d.set({z:.04+p*.42,y:-p*.06})};addEventListener('scroll',f,{passive:true});f()};document.readyState==='complete'?go():addEventListener('load',go)}
 </script>
 </body>
 </html>

@@ -184,6 +184,7 @@ footer .legal a{color:#fff}
 .mbar{display:none}
 .mbar{transition:transform .25s ease}.mbar.off{transform:translateY(140%)}
 @media(max-width:760px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--ink)}.mbar a{flex:1;text-align:center;padding:16px;text-decoration:none;font-weight:500;font-size:15px}.mbar a+a{background:var(--ink);color:var(--paper)}body{padding-bottom:56px}}
+.hd{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.2s}.hd.live{opacity:1}.hd canvas{display:block;width:100%!important;height:100%!important}
 </style>
 </head>
 <body>
@@ -196,7 +197,7 @@ footer .legal a{color:#fff}
 
 <main id="top">
 <section class="hero">
-  <img src="img/hero.jpg" alt="A couple walking hand in hand across a hillside meadow under a pale sky" fetchpriority="high" width="1800" height="1200">
+  <img src="img/hero.jpg" alt="A couple walking hand in hand across a hillside meadow under a pale sky" fetchpriority="high" width="1800" height="1200"><div class="hd" id="dHero" aria-hidden="true"></div>
   <span class="plate">Plate I · Madison County, October</span>
   <div class="wrap">
     <h1>Unposed wedding photographs from the Blue Ridge.</h1>
@@ -455,6 +456,12 @@ footer .legal a{color:#fff}
 (() => { const bar = document.getElementById('mbar'), hero = document.querySelector('.hero');
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => bar.classList.toggle('off', e.isIntersecting)), { threshold: 0.15 }).observe(hero);
   else bar.classList.remove('off'); })();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+<script type="module">
+import {createDepthPhoto} from '../../shared/realview.js';
+const h=document.getElementById('dHero');
+if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const go=()=>{const d=createDepthPhoto(h,{src:'img/hero.jpg',depth:'img/hero-depth.jpg',strength:.34,overscan:1.18,onReady:()=>setTimeout(()=>h.classList.add('live'),150)});const sec=h.parentElement;const f=()=>{const r=sec.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));d.set({z:.04+p*.42,y:-p*.06})};addEventListener('scroll',f,{passive:true});f()};document.readyState==='complete'?go():addEventListener('load',go)}
 </script>
 </body>
 </html>

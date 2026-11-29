@@ -105,6 +105,7 @@ header.nav nav{display:flex;gap:22px;font-weight:600;font-size:15px}header.nav n
 .map{border:3px solid var(--char);width:100%;min-height:320px;border-radius:14px}
 @media(max-width:860px){.visitr{grid-template-columns:1fr}}
 footer.big{background:var(--char);color:#D9CFBF;padding:40px 0}footer.big .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}footer.big a{color:#fff}
+.hd{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.2s}.hd.live{opacity:1}.hd canvas{display:block;width:100%!important;height:100%!important}
 </style>
 </head>
 <body>
@@ -114,7 +115,7 @@ footer.big{background:var(--char);color:#D9CFBF;padding:40px 0}footer.big .wrap{
   <nav aria-label="Main"><a href="#order">Menu</a><a href="#story">Our story</a><a href="#catering">Catering</a><a href="#visit">Visit</a></nav>
   <a class="obtn" href="#order">Order pickup</a>
 </div></header>
-<section class="photo-hero"><img src="img/hero.jpg" alt="Three beef tacos with onion and cilantro" fetchpriority="high"><div class="wrap">
+<section class="photo-hero"><img src="img/hero.jpg" alt="Three beef tacos with onion and cilantro" fetchpriority="high"><div class="hd" id="dHero" aria-hidden="true"></div><div class="wrap">
   <h1>Hot tortillas, straight off the comal.</h1>
   <p>Nixtamal ground every morning, tortillas pressed when you order. Order on our site and skip the line: same prices as the counter, no delivery-app fees.</p>
   <div class="acts"><a class="obtn" href="#order">Order for pickup</a><a class="ghost" href="#visit">Find us</a></div>
@@ -231,6 +232,12 @@ footer.big{background:var(--char);color:#D9CFBF;padding:40px 0}footer.big .wrap{
   };
   draw();
 })();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+<script type="module">
+import {createDepthPhoto} from '../../shared/realview.js';
+const h=document.getElementById('dHero');
+if(h&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const go=()=>{const d=createDepthPhoto(h,{src:'img/hero.jpg',depth:'img/hero-depth.jpg',strength:.34,overscan:1.18,onReady:()=>setTimeout(()=>h.classList.add('live'),150)});const sec=h.parentElement;const f=()=>{const r=sec.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));d.set({z:.04+p*.42,y:-p*.06})};addEventListener('scroll',f,{passive:true});f()};document.readyState==='complete'?go():addEventListener('load',go)}
 </script>
 </body>
 </html>
