@@ -8,7 +8,7 @@ A 22-room Savannah boutique hotel site built around booking direct: date pickers
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Every booking that comes through the hotel's own site instead of a booking platform avoids a commission, and a clear perk like late checkout gives guests a reason to book direct.
 

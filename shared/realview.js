@@ -265,3 +265,24 @@ export function wireTour({ viewer, scenes, start, names = {}, fov = 75, onScene 
   const f = q('[data-fs]'); if (f) f.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (viewer.requestFullscreen) viewer.requestFullscreen() };
   return { get tour() { return tour } };
 }
+// ---------- image-sequence scrub (the "3D scroll" video technique) ----------
+// section: tall element with a sticky child holding a <canvas>. frames: count; path(i) -> url (1-based).
+// First frame loads first, the rest in order, a few at a time. Redraws only when the index changes.
+export function frameScrub(section, { count, path, bg = '#000', fit = 'cover', prog = stickyProgress, onFrame } = {}) {
+  const cv = section.querySelector('canvas'), ctx = cv.getContext('2d', { alpha: false });
+  const imgs = new Array(count); let cur = -1, want = 0, shown = -1;
+  const load = i => new Promise(r => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => r(); im.src = path(i + 1); imgs[i] = im });
+  const nearest = i => { for (let d = 0; d < count; d++) { if (imgs[i - d] && imgs[i - d].complete && imgs[i - d].naturalWidth) return i - d; if (imgs[i + d] && imgs[i + d].complete && imgs[i + d].naturalWidth) return i + d } return -1 };
+  function draw(i) {
+    const k = nearest(i); if (k < 0 || k === shown) return; shown = k; const im = imgs[k];
+    const cw = cv.clientWidth, ch = cv.clientHeight, ir = im.naturalWidth / im.naturalHeight, cr = cw / ch;
+    let w, h; if ((fit === 'cover') === (ir > cr)) { h = ch; w = ch * ir } else { w = cw; h = cw / ir }
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch); ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h); onFrame && onFrame(k);
+  }
+  function resize() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); shown = -1; draw(Math.max(0, cur)) }
+  addEventListener('resize', resize);
+  load(0).then(() => { resize(); (async () => { const q = [...Array(count - 1).keys()].map(i => i + 1); while (q.length) await Promise.all(q.splice(0, 6).map(load)) })() });
+  let vis = false; new IntersectionObserver(e => vis = e[0].isIntersecting, { rootMargin: '200px' }).observe(section);
+  (function tick() { if (vis) { want = Math.round(prog(section) * (count - 1)); if (want !== cur) { cur = want; } draw(cur) } requestAnimationFrame(tick) })();
+  return { get index() { return cur } };
+}

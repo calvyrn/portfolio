@@ -8,7 +8,7 @@ Four-step booking with stylist choice, studio days only, open times, details and
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Phorest's data found 46% of salon and spa appointments are booked while the salon is closed.
 

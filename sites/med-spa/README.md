@@ -8,7 +8,7 @@ Consultation-first site for a med spa: visitors pick a concern (fine lines, skin
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Most people arrive at a med spa site knowing what bothers them, not which treatment it needs. Starting from the concern, and showing time and starting price up front, turns browsing into a booked consultation without pressure.
 

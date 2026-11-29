@@ -8,7 +8,7 @@ Sticky category tabs, add-to-order, quantity steppers, tax, live pickup time slo
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** NCR Voyix's 2025 report found 58% of customers prefer ordering through a restaurant's own app or website.
 

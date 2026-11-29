@@ -13,7 +13,7 @@ GROUPS = {
  'pro': ('Professional', {'Accounting','Legal','Insurance','Real estate','Architecture','Logistics','Events','Weddings','Education'}),
  'shops': ('Shops & brands', {'Fashion','Jewelry','Photography','Beauty','Furniture','Retail'}),
 }
-FEATURED = ['seaview-suite-360','grill-house-360','event-venue-360','climbing-gym-360']
+FEATURED = ['seaview-suite','grill-house','event-venue','climbing-gym']
 e = html.escape
 def groups(r):
     g = [k for k,(_,inds) in GROUPS.items() if r[3] in inds]

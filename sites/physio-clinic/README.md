@@ -8,7 +8,7 @@ An interactive front/back body map (inline SVG) lets patients tap the neck, shou
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Patients describe pain by where it hurts, not by diagnosis. Letting them point to it, and telling them which visit to book and how they can pay, removes the two questions that usually stop people from booking online.
 

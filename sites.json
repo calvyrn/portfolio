@@ -90,7 +90,7 @@
   ""
  ],
  [
-  "travel-agency-3d",
+  "travel-agency",
   "Travel agency with a 3D flight globe",
   "High-end 3D",
   "Travel",
@@ -126,7 +126,7 @@
   ""
  ],
  [
-  "architecture-studio-3d",
+  "architecture-studio",
   "Architecture studio with a scroll-built 3D house",
   "High-end 3D",
   "Architecture",
@@ -153,7 +153,7 @@
   ""
  ],
  [
-  "skincare-brand-3d",
+  "skincare-brand",
   "Skincare brand with a 3D glass bottle and shop",
   "High-end 3D",
   "Beauty",
@@ -162,7 +162,7 @@
   ""
  ],
  [
-  "coffee-roastery-3d",
+  "coffee-roastery",
   "Coffee roastery with a 3D cup and subscriptions",
   "High-end 3D",
   "Food & drink",
@@ -171,7 +171,7 @@
   ""
  ],
  [
-  "lodge-360-tour",
+  "lodge-tour",
   "Lake lodge with a walk-through 360° room tour",
   "High-end 3D",
   "Hospitality",
@@ -180,7 +180,7 @@
   "Young Serif + Hanken Grotesk; lake ink, fog, moss, brass · Three.js panorama viewer"
  ],
  [
-  "freight-globe-3d",
+  "freight-globe",
   "Freight forwarder with a live 3D shipment globe",
   "High-end 3D",
   "Logistics",
@@ -198,7 +198,7 @@
   "Bodoni Moda + Jost; plum, dusty rose, blush, gold · WebGL shader + GSAP ScrollTrigger"
  ],
  [
-  "ring-builder-3d",
+  "ring-builder",
   "Engagement ring designer in real-time 3D",
   "High-end 3D",
   "Jewelry",
@@ -207,7 +207,7 @@
   "Marcellus + Manrope; porcelain, ink, champagne · Three.js physical diamond material"
  ],
  [
-  "security-viewshed-3d",
+  "security-viewshed",
   "Security installer with a 3D camera coverage planner",
   "High-end 3D",
   "Security",
@@ -216,7 +216,7 @@
   "Barlow Condensed + Barlow; concrete, coverage green, blind-spot red · Three.js line-of-sight grid"
  ],
  [
-  "heatpump-exploded-3d",
+  "heatpump-exploded",
   "Heat pump installer with an exploded 3D unit",
   "High-end 3D",
   "HVAC",
@@ -225,7 +225,7 @@
   "Unbounded + Rubik; frost, graphite, heat orange · Three.js scroll-staged explode"
  ],
  [
-  "detailing-studio-3d",
+  "detailing-studio",
   "Paint protection studio with a photoreal 3D car",
   "High-end 3D",
   "Automotive",
@@ -234,7 +234,7 @@
   "Archivo expanded; cyclorama grey with a live paint accent. Three.js, Meshopt model, HDRI studio light, soft shadows, Lenis, 4K srcset photos, custom icons."
  ],
  [
-  "upholstery-3d",
+  "upholstery",
   "Made-to-order sofa studio with a photoreal 3D room",
   "High-end 3D",
   "Furniture",
@@ -243,7 +243,7 @@
   "Libre Caslon Display with Karla; plaster, paper and a live fabric accent. Three.js, KHR sheen velvet, PBR floor and wall, HDRI light, Lenis, 4K srcset photos, custom icons."
  ],
  [
-  "seaview-suite-360",
+  "seaview-suite",
   "Seaview rental suite you walk through in real 360°",
   "High-end 3D",
   "Hospitality",
@@ -252,7 +252,7 @@
   "Bricolage Grotesque; sea-glass, kelp and sun. Real equirectangular 360 photos in Three.js, scroll-driven camera with crossfades between rooms, depth-estimated 3D photos, Lenis, srcset 4K images, custom icons."
  ],
  [
-  "grill-house-360",
+  "grill-house",
   "Grill house you can see by day and by night in 360°",
   "High-end 3D",
   "Restaurant",
@@ -261,7 +261,7 @@
   "Big Shoulders Display with Figtree; coal and ember. Real day and night 360 photos of the same room, scroll director with crossfades, depth-3D photos, Lenis, custom icons."
  ],
  [
-  "event-venue-360",
+  "event-venue",
   "Expo and convention centre with 360° site visits and a layout planner",
   "High-end 3D",
   "Events",
@@ -270,7 +270,7 @@
   "Syne with Hanken Grotesk; concrete and safety yellow. Real 360 photos, scroll director, SVG floor-plan generator, depth-3D photos, quote calculator."
  ],
  [
-  "climbing-gym-360",
+  "climbing-gym",
   "Climbing and strength gym in real 360° with a free-session booking",
   "High-end 3D",
   "Fitness",
@@ -279,7 +279,7 @@
   "Anybody (narrow) with Manrope; chalk, electric blue, hold pink and lime. Real 360 photos, scroll director with pitch moves, depth-3D photos, timetable filters."
  ],
  [
-  "wedding-farm-360",
+  "wedding-farm",
   "Farm wedding venue: walk the whole day in 360°",
   "High-end 3D",
   "Weddings",
@@ -288,7 +288,7 @@
   "Gloock with Albert Sans; sage, ink and olive, arched frames. Real 360 photos, scroll director with a wedding-day clock, depth-3D photos, calendar and price builder."
  ],
  [
-  "photo-studio-360",
+  "photo-studio",
   "Photo studio hire with a light meter that follows the 360° view",
   "High-end 3D",
   "Photography",
@@ -297,7 +297,7 @@
   "Red Hat Display and Text on 18% grey card; real 360 photos, scroll director, live 'light meter', depth-3D photos, timeline booking with clash detection."
  ],
  [
-  "woodworking-school-360",
+  "woodworking-school",
   "Woodworking school and maker space in real 360°",
   "High-end 3D",
   "Education",
@@ -306,7 +306,7 @@
   "Zilla Slab with IBM Plex Sans; birch, machine green and safety-tape yellow. Real 360 photos, depth-3D photos, filterable courses."
  ],
  [
-  "yarn-shop-360",
+  "yarn-shop",
   "Yarn shop where the 360° shelves are shoppable",
   "High-end 3D",
   "Retail",
@@ -315,7 +315,7 @@
   "Young Serif with Nunito Sans; lavender, aubergine, marigold and moss. Real 360 photo with product hotspots, depth-3D photos, cart drawer."
  ],
  [
-  "squash-club-360",
+  "squash-club",
   "Squash club with a live court grid and box league",
   "High-end 3D",
   "Fitness",
@@ -324,7 +324,7 @@
   "Barlow Condensed with Barlow; court white, navy and line red. Real 360 photos, scroll director, booking grid, sortable league."
  ],
  [
-  "natural-history-museum-360",
+  "natural-history-museum",
   "Natural history museum with timed tickets",
   "High-end 3D",
   "Culture",
@@ -333,7 +333,7 @@
   "Libre Bodoni with Source Sans 3; celadon, ink and label red. Real 360 photos, scroll director, info hotspots, timed ticketing."
  ],
  [
-  "cinema-360",
+  "cinema",
   "Independent cinema with a seat picker",
   "High-end 3D",
   "Entertainment",
@@ -342,7 +342,7 @@
   "DM Serif Display with DM Sans; teal, velvet red and corn. Real 360 photos, scroll director, seat map, snack cart."
  ],
  [
-  "country-house-hotel-360",
+  "country-house-hotel",
   "Country house hotel with direct booking",
   "High-end 3D",
   "Hospitality",
@@ -351,7 +351,7 @@
   "EB Garamond with Mulish; mist grey, ink and brass. Real 360 photos, scroll director, room tour, stay calculator."
  ],
  [
-  "spa-pool-360",
+  "spa-pool",
   "Bathhouse and yoga studio with class booking",
   "High-end 3D",
   "Salon & spa",
@@ -360,7 +360,7 @@
   "Marcellus with Karla; pool teal, birch and stone. Real 360 photos, scroll director, class timetable, treatment builder."
  ],
  [
-  "auto-service-360",
+  "auto-service",
   "Car workshop with fixed prices and bay booking",
   "High-end 3D",
   "Auto repair",

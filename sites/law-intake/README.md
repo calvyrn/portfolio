@@ -8,7 +8,7 @@ Four-step case review (type, date, story, contact) with progress, validation and
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Clio's 2024 Legal Trends Report found only 40% of law firms answered calls from prospective clients.
 

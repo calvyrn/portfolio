@@ -8,7 +8,7 @@ A fast, image-led one-page site for a Charlotte landscaper: arch-framed hero, fo
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Most landscaping leads start with "how much?". A short form that asks only what the crew needs to quote (service, yard size, address, a photo) gets more requests than a phone number alone, and gives the crew lead what they need before the call.
 

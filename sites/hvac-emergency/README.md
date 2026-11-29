@@ -8,7 +8,7 @@ Call-first site for an emergency heating and air company: a giant tap-to-call nu
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** People with a broken AC want a phone number and an arrival time, fast. Safe self-checks solve the simple cases (and earn goodwill), while real problems become booked jobs instead of missed calls.
 

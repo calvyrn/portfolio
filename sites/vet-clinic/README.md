@@ -8,7 +8,7 @@ A warm, friendly animal hospital site with a four-step booking flow (pet type an
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Pet owners book when they're worried, often in the evening. Online booking catches them then, and a plain emergency checklist keeps urgent cases on the phone instead of waiting for an online slot.
 

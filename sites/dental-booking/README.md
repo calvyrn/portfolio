@@ -8,7 +8,7 @@ Booking-first site: reason, day and live time slots, details and confirmation in
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Zocdoc's data shows 48% of dental patients prefer to book between 5 p.m. and 9 a.m., when the office is closed.
 

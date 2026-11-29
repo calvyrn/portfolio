@@ -8,7 +8,7 @@ Search by place, price and beds, filter chips, saved homes and a showing request
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** NAR's 2025 Profile found 52% of buyers found the home they bought online.
 

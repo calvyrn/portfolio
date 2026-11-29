@@ -8,7 +8,7 @@ A calm, grid-based CPA site with a working client-portal demo: a 2026 tax docume
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Tax clients still email W-2s and drop off shoeboxes because their accountant gives them no better option. A portal with a clear checklist and a visible status cuts the "did you get my forms?" calls and makes a small firm look as organized as a big one.
 

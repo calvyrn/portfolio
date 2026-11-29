@@ -8,7 +8,7 @@ Quote-first site for an Atlanta cleaning company: bedrooms, bathrooms, clean typ
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** "How much will it cost?" is the first question every cleaning customer has. Answering it instantly, with the exact price and an open time, removes the call-back and the walkthrough that make people put off booking.
 

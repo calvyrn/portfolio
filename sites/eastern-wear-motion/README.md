@@ -8,7 +8,7 @@ A premium "motion site" for a South Asian occasion-wear studio. The hero backgro
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** For occasion wear, buyers want to see the handwork before they spend. Motion and close-ups show the craft the way a reel does, and the try-on reservation turns browsers into store visits.
 

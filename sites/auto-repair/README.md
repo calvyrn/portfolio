@@ -8,7 +8,7 @@ Garage-modern site for an independent shop: drivers book a drop-off (vehicle, se
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** "What's wrong, what will it cost and when is it ready?" are the three calls every shop answers all day. Letting customers see status and approve repairs line by line cuts those calls and builds trust before the invoice.
 

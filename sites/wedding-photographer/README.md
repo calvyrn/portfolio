@@ -8,7 +8,7 @@ An editorial, photography-first site for an Asheville wedding studio: full-scree
 
 | Desktop | Phone |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Phone](screenshots/mobile.png) |
+| ![Desktop](screenshots/desktop.jpg) | ![Phone](screenshots/mobile.jpg) |
 
 **Why it matters:** Couples shortlist photographers by their work and their price range. Showing both up front, then asking for the date first, means the inquiries that arrive are from couples who already fit, and the studio can answer availability in one reply.
 
