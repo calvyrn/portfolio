@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>m</title><body>ok<script>
+addEventListener('message',async e=>{const d=e.data||{};if(!d.want)return;const out=[];for(const u of d.want){const r=await fetch(u);const b=await r.blob();out.push({name:u.split('/').pop(),type:b.type,blob:b})}e.source.postMessage({files:out,id:d.id},'*')});
+if(opener)opener.postMessage({ready:1},'*');
+</script>
