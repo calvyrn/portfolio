@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Garra Spa – Online booking demo by Calvyrn</title>
+<meta name="description" content="A private demo of online booking for Garra Spa, Columbus MS. Made by Calvyrn. Not a live booking system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#2f4a3a; --leaf-2:#3d5f4b; --moss:#e7efe6; --sand:#f7f2ea; --paper:#fffdf9;
+  --clay:#b8643c; --ink:#1f2a24; --muted:#5d6b62; --line:#dfe3dc; --ok:#2f7a4f;
+  --r:16px; --r-sm:10px; --shadow:0 10px 30px rgba(31,42,36,.08);
+  --f-display:"Fraunces",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f-body);font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s5)}
+.demo-bar{background:var(--ink);color:#f3f1ec;font-size:13px;text-align:center;padding:var(--s2) var(--s4)}
+.demo-bar b{color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(255,253,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:var(--f-display);font-size:24px;font-weight:600;letter-spacing:.2px;text-decoration:none;color:var(--leaf)}
+.brand span{color:var(--clay)}
+.nav-r{display:flex;gap:var(--s4);align-items:center}
+.nav-r a.tel{font-size:15px;text-decoration:none;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:46px;padding:0 var(--s5);border-radius:999px;border:0;font:600 15px var(--f-body);cursor:pointer;text-decoration:none;transition:transform .2s ease,background .2s ease,opacity .2s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--leaf);color:#fff}
+.btn-primary:hover{background:var(--leaf-2)}
+.btn-ghost{background:transparent;color:var(--leaf);border:1.5px solid var(--leaf)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#dbe8da 0%,transparent 60%),var(--sand);padding:var(--s8) 0 var(--s7)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s7);align-items:center}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(38px,5.2vw,62px);line-height:1.05;margin:var(--s3) 0 var(--s4);color:var(--leaf)}
+.lede{font-size:18px;color:var(--muted);max-width:52ch;margin:0 0 var(--s5)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.hero-note{font-size:14px;color:var(--muted);margin-top:var(--s4)}
+.leafcard{position:relative;aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,#3d5f4b,#2f4a3a 60%,#25392d);overflow:hidden;box-shadow:var(--shadow)}
+.leafcard svg{position:absolute;inset:0;width:100%;height:100%}
+.leafcard .card-txt{position:absolute;left:var(--s5);right:var(--s5);bottom:var(--s5);background:rgba(255,253,249,.94);border-radius:var(--r);padding:var(--s4) var(--s5)}
+.card-txt b{display:block;font-family:var(--f-display);font-size:20px;color:var(--leaf)}
+.card-txt span{font-size:14px;color:var(--muted)}
+section{padding:var(--s8) 0}
+h2{font-family:var(--f-display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.15;color:var(--leaf);margin:0 0 var(--s3)}
+.sub{color:var(--muted);margin:0 0 var(--s6);max-width:60ch}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4)}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
+.svc .ico{width:44px;height:44px;border-radius:12px;background:var(--moss);display:grid;place-items:center;color:var(--leaf)}
+.svc h3{font-size:17px;margin:var(--s2) 0 0}
+.svc p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.svc button{align-self:flex-start;margin-top:var(--s3)}
+.book{background:var(--moss)}
+.book-shell{display:grid;grid-template-columns:280px 1fr;background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden;min-height:520px}
+.steps{background:var(--leaf);color:#e8efe8;padding:var(--s6) var(--s5);margin:0;list-style:none;display:flex;flex-direction:column;gap:var(--s4)}
+.steps li:not(.sum){display:flex;gap:var(--s3);align-items:center;font-size:15px;opacity:.65}
+.steps li .n{width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.steps li:not(.sum).on{opacity:1;font-weight:600}
+.steps li.done{opacity:.9}
+.steps li.done .n{background:#e8efe8;color:var(--leaf);border-color:#e8efe8}
+.steps .sum{margin-top:auto;font-size:14px;line-height:1.5;border-top:1px solid rgba(255,255,255,.2);padding-top:var(--s4);opacity:.95}
+.panel{padding:var(--s6);display:flex;flex-direction:column}
+.panel h3{font-family:var(--f-display);font-size:24px;color:var(--leaf);margin:0 0 var(--s2)}
+.panel .hint{color:var(--muted);margin:0 0 var(--s5);font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:var(--r-sm);padding:var(--s4);text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px;transition:border-color .15s ease,background .15s ease}
+.opt:hover{border-color:var(--leaf-2)}
+.opt[aria-pressed="true"]{border-color:var(--leaf);background:var(--moss)}
+.opt b{display:block;font-size:16px}
+.opt small{color:var(--muted);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s2)}
+.day{border:1.5px solid var(--line);background:#fff;border-radius:var(--r-sm);padding:var(--s3) var(--s1);text-align:center;cursor:pointer;font:inherit;min-height:64px}
+.day small{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.day b{font-size:18px}
+.day[disabled]{opacity:.35;cursor:not-allowed;background:#f6f6f3}
+.day[aria-pressed="true"]{border-color:var(--leaf);background:var(--moss)}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin-top:var(--s5)}
+.time{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:var(--s2);font:500 15px var(--f-body);cursor:pointer;min-height:44px}
+.time[disabled]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.time[aria-pressed="true"]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.field{display:flex;flex-direction:column;gap:var(--s1);margin-bottom:var(--s4)}
+.field label{font-weight:500;font-size:15px}
+.field input,.field textarea{font:inherit;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:var(--s3) var(--s4);min-height:46px;background:#fff;color:var(--ink)}
+.field input:focus,.field textarea:focus{border-color:var(--leaf);outline:none;box-shadow:0 0 0 3px rgba(47,74,58,.15)}
+.err{color:#a3321f;font-size:14px;min-height:20px}
+.actions{display:flex;justify-content:space-between;gap:var(--s3);margin-top:auto;padding-top:var(--s5)}
+.success{text-align:center;margin:auto;max-width:460px}
+.tick{width:72px;height:72px;border-radius:50%;background:var(--moss);color:var(--ok);display:grid;place-items:center;margin:0 auto var(--s4)}
+.demo-note{background:var(--sand);border:1px dashed var(--clay);border-radius:var(--r-sm);padding:var(--s3) var(--s4);font-size:14px;color:var(--muted);margin-top:var(--s5);text-align:left}
+.visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:var(--s5)}
+.vcard h3{margin:0 0 var(--s2);font-size:17px}
+.vcard p{margin:0;color:var(--muted)}
+.vcard a{color:var(--leaf);font-weight:600}
+.hours{list-style:none;padding:0;margin:0;color:var(--muted)}
+.hours li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:var(--s1) 0}
+footer{background:var(--ink);color:#cfd6d1;padding:var(--s6) 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+footer a{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .leafcard{aspect-ratio:16/10}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .book-shell{grid-template-columns:1fr}
+  .steps{flex-direction:row;justify-content:space-between;padding:var(--s4)}
+  .steps li .lbl,.steps .sum{display:none}
+  .visit-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .wrap{padding:0 var(--s4)}
+  .nav-r a.tel{display:none}
+  .svc-grid{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .times{grid-template-columns:repeat(3,1fr)}
+  .days{grid-template-columns:repeat(4,1fr)}
+  .panel{padding:var(--s5)}
+  section{padding:var(--s7) 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Private demo for Garra Spa</b>, made by Calvyrn. Bookings here are not real and nothing is sent.</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Garra <span>Spa</span></a>
+    <div class="nav-r">
+      <a class="tel" href="tel:+16623642309">(662) 364-2309</a>
+      <a class="btn btn-primary" href="#book">Book online</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Columbus, MS · Family owned</div>
+        <h1>Nature-inspired care for tired feet.</h1>
+        <p class="lede">Ionic foot detox, Garra fish pedicures and soothing foot massages. Choose your treatment and a time that suits you, day or night. It takes under a minute.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#book">Book your visit</a>
+          <a class="btn btn-ghost" href="#services">See treatments</a>
+        </div>
+        <p class="hero-note">Open Tuesday to Saturday, 9:00 AM – 6:00 PM. Online booking stays open after hours.</p>
+      </div>
+      <div class="leafcard" aria-hidden="true">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fa38a" stop-opacity=".55"/><stop offset="1" stop-color="#cfe0cf" stop-opacity=".15"/></linearGradient></defs>
+          <g fill="url(#g)">
+            <path d="M60 470 C 40 330, 140 220, 300 160 C 250 300, 170 400, 60 470 Z"/>
+            <path d="M330 470 C 360 360, 300 270, 180 230 C 210 340, 260 420, 330 470 Z" opacity=".7"/>
+            <path d="M120 120 C 170 40, 280 30, 360 60 C 290 120, 200 150, 120 120 Z" opacity=".55"/>
+          </g>
+          <g fill="none" stroke="#e8efe8" stroke-opacity=".35" stroke-width="1.5">
+            <path d="M60 470 C 140 380, 220 270, 300 160"/>
+            <path d="M330 470 C 290 390, 240 300, 180 230"/>
+            <circle cx="300" cy="300" r="70"/><circle cx="300" cy="300" r="110" stroke-opacity=".18"/>
+          </g>
+        </svg>
+        <div class="card-txt"><b>Family Owned, Nature-Inspired, Pure Relaxation.</b><span>2003 Hwy 45, Suite 1, Columbus, MS 39705</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Treatments</h2>
+      <p class="sub">The treatments listed on your current website. In the live version you set the duration, price and description for each one.</p>
+      <div class="svc-grid" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <h2>Book your visit</h2>
+      <p class="sub">Clients pick a treatment, a day and a free time, then leave their name and phone. You get the booking at once; they get a confirmation and a reminder the day before.</p>
+      <div class="book-shell">
+        <ol class="steps" id="steps">
+          <li class="on"><span class="n">1</span><span class="lbl">Treatment</span></li>
+          <li><span class="n">2</span><span class="lbl">Day &amp; time</span></li>
+          <li><span class="n">3</span><span class="lbl">Your details</span></li>
+          <li><span class="n">4</span><span class="lbl">Confirmed</span></li>
+          <li class="sum" id="sum" aria-live="polite">Your booking will appear here.</li>
+        </ol>
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <h2>Visit us</h2>
+      <p class="sub">Everything a new client needs, in one place.</p>
+      <div class="visit-grid">
+        <div class="vcard"><h3>Address</h3><p>2003 Hwy 45, Suite 1<br>Columbus, MS 39705</p><p style="margin-top:12px"><a href="https://www.google.com/maps/search/?api=1&amp;query=2003+Hwy+45+Suite+1+Columbus+MS+39705" target="_blank" rel="noopener">Get directions</a></p></div>
+        <div class="vcard"><h3>Opening hours</h3>
+          <ul class="hours"><li><span>Tue – Sat</span><span>9:00 AM – 6:00 PM</span></li><li><span>Sun – Mon</span><span>Closed</span></li></ul>
+          <p style="margin-top:8px;font-size:14px">Holiday hours may vary.</p></div>
+        <div class="vcard"><h3>Contact</h3><p><a href="tel:+16623642309">(662) 364-2309</a><br><a href="mailto:columbus.ms@garra-spa.com">columbus.ms@garra-spa.com</a></p>
+          <p style="margin-top:12px"><a href="https://www.facebook.com/GarraSpaMS/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/garraspascolumbusms" target="_blank" rel="noopener">Instagram</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Demo prepared for Garra Spa by <a href="https://calvyrn.com" target="_blank" rel="noopener">Calvyrn</a>. Not affiliated with any booking provider. No booking is made on this page.</span>
+    <span>Questions: <a href="mailto:intisar@calvyrn.com">intisar@calvyrn.com</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const SERVICES=[
+    {id:'detox',name:'Ionic Cleansing Foot Detox',text:'A relaxing ionic foot bath session.',icon:'M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z'},
+    {id:'fish',name:'Garra Fish Pedicure',text:'Our signature revitalizing fish pedicure.',icon:'M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z'},
+    {id:'massage',name:'Foot Massage',text:'A soothing massage for tired feet.',icon:'M7 4c2 0 3 2 3 4v8a3 3 0 0 1-6 0V8c0-2 1-4 3-4zm8 3a2 2 0 0 1 2 2v6a2 2 0 0 1-4 0V9a2 2 0 0 1 2-2z'},
+    {id:'private',name:'Private Booking',text:'Book the spa for friends, family or an occasion.',icon:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M12 20c0-3 2-5 4-5s6 2 6 5'}
+  ];
+  const svg=d=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+  const state={step:1,service:null,day:null,time:null,name:'',phone:'',note:''};
+  const grid=document.getElementById('svcGrid');
+  grid.innerHTML=SERVICES.map(s=>'<div class="svc"><div class="ico">'+svg(s.icon)+'</div><h3>'+s.name+'</h3><p>'+s.text+'</p><button class="btn btn-ghost" type="button" data-pick="'+s.id+'">Book this</button></div>').join('');
+  grid.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;state.service=b.dataset.pick;state.step=2;render();document.getElementById('book').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+
+  const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function days(){const out=[];const d=new Date();d.setHours(0,0,0,0);for(let i=1;i<=14;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push(x);}return out;}
+  function open(d){const w=d.getDay();return w>=2&&w<=6;}
+  function slots(d){const out=[];for(let m=9*60;m<=17*60+30;m+=30){const h=Math.floor(m/60),mi=m%60;const label=((h+11)%12+1)+':'+(mi?'30':'00')+' '+(h<12?'AM':'PM');const seed=(d.getDate()*31+m)%7;out.push({label,taken:seed===0||seed===3});}return out;}
+  const fmt=d=>DOW[d.getDay()]+' '+MON[d.getMonth()]+' '+d.getDate();
+  const svcName=()=>{const s=SERVICES.find(x=>x.id===state.service);return s?s.name:'';};
+  const panel=document.getElementById('panel'),steps=[...document.querySelectorAll('#steps li:not(.sum)')],sum=document.getElementById('sum');
+
+  function render(){
+    steps.forEach((li,i)=>{li.classList.toggle('on',i+1===state.step);li.classList.toggle('done',i+1<state.step);li.setAttribute('aria-current',i+1===state.step?'step':'false');});
+    sum.innerHTML=state.service?('<b>'+svcName()+'</b>'+(state.day?'<br>'+fmt(state.day):'')+(state.time?' · '+state.time:'')):'Your booking will appear here.';
+    if(state.step===1){
+      panel.innerHTML='<h3>Choose a treatment</h3><p class="hint">Durations and prices are set by Garra Spa in the live version.</p><div class="opts">'+SERVICES.map(s=>'<button type="button" class="opt" data-s="'+s.id+'" aria-pressed="'+(state.service===s.id)+'"><b>'+s.name+'</b><small>'+s.text+'</small></button>').join('')+'</div><div class="actions"><span></span><button class="btn btn-primary" type="button" id="next"'+(state.service?'':' disabled')+'>Continue</button></div>';
+      panel.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{state.service=b.dataset.s;render();});
+      panel.querySelector('#next').onclick=()=>{state.step=2;render();};
+    } else if(state.step===2){
+      const ds=days();
+      let html='<h3>Pick a day and time</h3><p class="hint">Only open days and free times are shown. Times here are examples.</p><div class="days" role="group" aria-label="Day">'+ds.map((d,i)=>'<button type="button" class="day" data-d="'+i+'" '+(open(d)?'':'disabled')+' aria-pressed="'+(state.day&&+state.day===+d)+'"><small>'+DOW[d.getDay()]+'</small><b>'+d.getDate()+'</b></button>').join('')+'</div>';
+      if(state.day){html+='<div class="times" role="group" aria-label="Time">'+slots(state.day).map(t=>'<button type="button" class="time" data-t="'+t.label+'" '+(t.taken?'disabled aria-label="'+t.label+' taken"':'')+' aria-pressed="'+(state.time===t.label)+'">'+t.label+'</button>').join('')+'</div>';}
+      else html+='<p class="hint" style="margin-top:24px">Choose a day to see free times.</p>';
+      html+='<div class="actions"><button class="btn btn-ghost" type="button" id="back">Back</button><button class="btn btn-primary" type="button" id="next"'+(state.time?'':' disabled')+'>Continue</button></div>';
+      panel.innerHTML=html;
+      panel.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{state.day=ds[+b.dataset.d];state.time=null;render();});
+      panel.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{state.time=b.dataset.t;render();});
+      panel.querySelector('#back').onclick=()=>{state.step=1;render();};
+      panel.querySelector('#next').onclick=()=>{state.step=3;render();};
+    } else if(state.step===3){
+      panel.innerHTML='<h3>Your details</h3><p class="hint">'+svcName()+' · '+fmt(state.day)+' at '+state.time+'</p><form id="f" novalidate><div class="field"><label for="nm">Full name</label><input id="nm" autocomplete="name" value="'+state.name.replace(/"/g,'&quot;')+'"><div class="err" id="e1"></div></div><div class="field"><label for="ph">Mobile number</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123" value="'+state.phone.replace(/"/g,'&quot;')+'"><div class="err" id="e2"></div></div><div class="field"><label for="nt">Anything we should know? (optional)</label><textarea id="nt" rows="3">'+state.note.replace(/</g,'&lt;')+'</textarea></div><div class="actions"><button class="btn btn-ghost" type="button" id="back">Back</button><button class="btn btn-primary" type="submit">Confirm booking</button></div></form>';
+      const f=panel.querySelector('#f'),nm=f.querySelector('#nm'),ph=f.querySelector('#ph'),nt=f.querySelector('#nt');
+      const check=()=>{let ok=true;const e1=f.querySelector('#e1'),e2=f.querySelector('#e2');state.name=nm.value.trim();state.phone=ph.value.trim();state.note=nt.value;
+        e1.textContent=state.name.length<2?'Please enter your name.':'';if(e1.textContent)ok=false;
+        e2.textContent=state.phone.replace(/\D/g,'').length<10?'Please enter a 10-digit phone number.':'';if(e2.textContent)ok=false;return ok;};
+      nm.onblur=ph.onblur=check;
+      panel.querySelector('#back').onclick=()=>{state.name=nm.value;state.phone=ph.value;state.note=nt.value;state.step=2;render();};
+      f.onsubmit=e=>{e.preventDefault();if(check()){state.step=4;render();}else{(f.querySelector('#e1').textContent?nm:ph).focus();}};
+      nm.focus({preventScroll:true});
+    } else {
+      panel.innerHTML='<div class="success"><div class="tick">'+svg('M5 12l5 5 9-10')+'</div><h3>You\'re booked, '+(state.name.split(' ')[0]||'')+'!</h3><p class="hint">'+svcName()+'<br>'+fmt(state.day)+' at '+state.time+'<br>Garra Spa, 2003 Hwy 45, Suite 1, Columbus</p><div class="demo-note"><b>Demo:</b> no booking was made and no message was sent. In the live version the client gets a text and email confirmation at once and a reminder the day before, and the booking lands in your calendar.</div><div class="actions" style="justify-content:center"><button class="btn btn-ghost" type="button" id="again">Try another booking</button></div></div>';
+      panel.querySelector('#again').onclick=()=>{Object.assign(state,{step:1,service:null,day:null,time:null,name:'',phone:'',note:''});render();};
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
