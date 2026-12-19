@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI front desk for a dental clinic | Demo by Calvyrn</title>
+<meta name="description" content="A working demo of an AI front desk assistant: answers from a knowledge base, books appointments and logs leads, with every step visible.">
+<script>
+/* Set the theme before first paint to avoid a flash. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('afd.theme'); } catch (e) {}
+  if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --t-xs: 0.75rem;    /* 12 */
+  --t-sm: 0.875rem;   /* 14 */
+  --t-base: 1rem;     /* 16 */
+  --t-md: 1.1875rem;  /* 19 */
+  --t-lg: 1.4375rem;  /* 23 */
+  --t-xl: 1.75rem;    /* 28 */
+  --t-2xl: 2.125rem;  /* 34 */
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 18px; --r-pill: 999px;
+  --tap: 44px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --bar-h: 34px;
+
+  /* Light: cool enamel and harbor water */
+  --bg: #E9F0EF;
+  --surface: #FFFFFF;
+  --surface-2: #F3F7F6;
+  --ink: #0E2A30;
+  --ink-2: #47626A;
+  --line: #D2DEDC;
+  --brand: #0F6E78;
+  --brand-strong: #0A4F57;
+  --on-brand: #FFFFFF;
+  --danger: #B93A1E;
+  --ok: #1B7449;
+  --focus: #0A4F57;
+
+  /* Back-office panel keeps its own darker set in both themes */
+  --d-bg: #0C2A31;
+  --d-surface: #12383F;
+  --d-raise: #184650;
+  --d-line: #245560;
+  --d-ink: #E9F2F0;
+  --d-ink-2: #A3BFC1;
+  --d-accent: #74D3D9;
+  --mark: #FFD95A;
+  --mark-ink: #221C00;
+
+  /* Messaging-app skin */
+  --wa-head: #0B5D52;
+  --wa-bg: #E4ECE6;
+  --wa-in: #FFFFFF;
+  --wa-out: #D6F3C6;
+  --wa-ink: #10261F;
+}
+:root[data-theme="dark"] {
+  --bg: #06181C;
+  --surface: #0D262C;
+  --surface-2: #123038;
+  --ink: #E6F0EE;
+  --ink-2: #9DB8BA;
+  --line: #214349;
+  --brand: #63C9D0;
+  --brand-strong: #8ADDE2;
+  --on-brand: #04262B;
+  --danger: #FF9B80;
+  --ok: #7FD6A6;
+  --focus: #8ADDE2;
+
+  --d-bg: #0F2E35;
+  --d-surface: #153C44;
+  --d-raise: #1B4A54;
+  --d-line: #2A5B66;
+
+  --wa-head: #0D3A34;
+  --wa-bg: #0A1D20;
+  --wa-in: #16323A;
+  --wa-out: #0F5247;
+  --wa-ink: #E6F0EE;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; padding-top: var(--bar-h);
+  background: var(--bg); color: var(--ink);
+  font: 400 var(--t-base)/1.5 var(--f-body);
+  overflow-x: hidden;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.desk :focus-visible { outline-color: var(--mark); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* ---------- Disclosure bar ---------- */
+.notice {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  background: #0E2A30; color: #E9F0EF; border-bottom: 1px solid var(--d-line);
+  font-size: var(--t-xs); line-height: 1.45;
+  padding: 7px var(--s-4); text-align: center;
+}
+.notice strong { font-weight: 600; }
+.notice-more-btn {
+  display: none; background: none; border: 0; padding: 0 0 0 6px;
+  color: inherit; text-decoration: underline; text-underline-offset: 2px; font-size: inherit;
+}
+
+/* ---------- App frame ---------- */
+.app {
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr);
+  height: calc(100dvh - var(--bar-h)); min-height: 620px;
+}
+.masthead {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-3) var(--s-5);
+}
+.masthead h1 { font: 700 var(--t-lg)/1.1 var(--f-display); letter-spacing: -0.01em; }
+.masthead p { font-size: var(--t-sm); color: var(--ink-2); margin-top: 2px; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-width: var(--tap); min-height: var(--tap); padding: 0 var(--s-3);
+  background: transparent; border: 1px solid var(--line); border-radius: var(--r-pill);
+  font-size: var(--t-sm); font-weight: 500;
+}
+.icon-btn:hover { background: var(--surface); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+.viewswitch { display: none; }
+
+.split {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: var(--s-4); padding: 0 var(--s-5) var(--s-5); min-height: 0;
+}
+.front, .desk { min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+.col-title { font: 600 var(--t-sm)/1.2 var(--f-body); color: var(--ink-2); }
+
+/* ---------- Controls ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3) var(--s-4); margin-bottom: var(--s-3); }
+.seg legend { font-size: var(--t-xs); color: var(--ink-2); margin-bottom: 4px; padding: 0; }
+.seg-row { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 3px; }
+.seg-row label { position: relative; display: block; }
+.seg-row input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.seg-row span {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 0 var(--s-4); border-radius: var(--r-pill);
+  font-size: var(--t-sm); font-weight: 500; color: var(--ink-2); white-space: nowrap;
+}
+.seg-row input:checked + span { background: var(--ink); color: var(--bg); }
+.seg-row input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Stage: website slice ---------- */
+.stage { flex: 1; min-height: 0; position: relative; }
+.browser, .phone-wrap { height: 100%; }
+.stage[data-channel="web"] .phone-wrap, .stage[data-channel="wa"] .browser { display: none; }
+
+.browser {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+}
+.browser-bar { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-4); border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.browser-dots { display: flex; gap: 6px; }
+.browser-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.browser-url { flex: 1; min-width: 0; font-size: var(--t-xs); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 3px var(--s-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.site { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-5); }
+.wordmark { display: flex; align-items: center; gap: var(--s-2); font: 700 var(--t-md)/1 var(--f-display); letter-spacing: -0.01em; white-space: nowrap; }
+.wordmark svg { width: 26px; height: 26px; flex: none; }
+.site-links { display: flex; gap: var(--s-5); font-size: var(--t-sm); color: var(--ink-2); }
+.site-body { padding: var(--s-5) var(--s-5) 0; max-width: calc(100% - 372px); }
+.site-body h2 { font: 700 var(--t-2xl)/1.05 var(--f-display); letter-spacing: -0.025em; max-width: 13ch; }
+.site-body > p { margin-top: var(--s-4); color: var(--ink-2); max-width: 38ch; }
+.site-cta {
+  margin-top: var(--s-5); min-height: var(--tap); padding: 0 var(--s-5);
+  background: var(--brand); color: var(--on-brand); border: 0; border-radius: var(--r-pill); font-weight: 600;
+}
+.site-cta:hover { background: var(--brand-strong); }
+.site-facts { margin-top: var(--s-6); border-top: 1px solid var(--line); font-size: var(--t-sm); }
+.site-facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.site-facts dt { color: var(--ink-2); }
+.site-facts dd { font-weight: 500; }
+.tide { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56px; color: var(--brand); opacity: .22; pointer-events: none; }
+
+/* ---------- Chat widget (website skin) ---------- */
+.widget {
+  position: absolute; right: var(--s-4); bottom: var(--s-4); top: var(--s-4);
+  width: 348px; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: 0 18px 40px -18px rgba(8, 40, 46, .45);
+}
+.widget-head { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); background: var(--brand); color: var(--on-brand); }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--on-brand); color: var(--brand); display: grid; place-items: center; flex: none; }
+.avatar svg { width: 22px; height: 22px; }
+.widget-head b, .wa-head b { display: block; font: 600 var(--t-sm)/1.2 var(--f-body); }
+.widget-head small, .wa-head small { display: block; font-size: var(--t-xs); opacity: .9; }
+.slot { flex: 1; min-height: 0; display: flex; }
+
+/* ---------- Phone (messaging skin) ---------- */
+.phone-wrap { display: grid; place-items: center; }
+.phone {
+  width: min(380px, 100%); height: 100%; max-height: 720px; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--wa-bg); border: 8px solid var(--ink); border-radius: 34px;
+}
+.wa-head { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); background: var(--wa-head); color: #fff; }
+.wa-head .avatar { background: #fff; color: var(--wa-head); }
+
+/* ---------- Chat (shared) ---------- */
+.chat { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.log { flex: 1; min-height: 0; overflow-y: auto; padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); overscroll-behavior: contain; }
+.msg { display: flex; flex-direction: column; max-width: 92%; }
+.msg.user { align-self: flex-end; align-items: flex-end; }
+.msg.bot { align-self: flex-start; align-items: flex-start; }
+.bubble { padding: 10px 14px; border-radius: 16px; font-size: var(--t-sm); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.msg.user .bubble { background: var(--brand); color: var(--on-brand); border-bottom-right-radius: 4px; }
+.msg.bot .bubble { background: var(--surface-2); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.enter { animation: rise .28s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.why {
+  margin-top: 2px; min-height: var(--tap); padding: 0 var(--s-1); background: none; border: 0;
+  font-size: var(--t-xs); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px;
+}
+.why:hover { color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+.chip {
+  min-height: var(--tap); padding: 0 14px; text-align: left;
+  background: var(--surface); color: var(--brand-strong); border: 1px solid var(--brand); border-radius: var(--r-pill);
+  font-size: var(--t-sm); font-weight: 500; line-height: 1.2;
+}
+.chip:hover:not(:disabled) { background: var(--brand); color: var(--on-brand); }
+.chip:disabled { opacity: .45; cursor: default; border-color: var(--line); color: var(--ink-2); }
+.typing { display: inline-flex; gap: 5px; padding: 14px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-2); animation: blink 1.1s infinite both; }
+.typing i:nth-child(2) { animation-delay: .18s; } .typing i:nth-child(3) { animation-delay: .36s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+.card { margin-top: var(--s-2); width: 100%; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); font-size: var(--t-sm); }
+.card.cancelled { border-left-color: var(--danger); }
+.card div { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--s-2); padding: 2px 0; }
+.card dt { color: var(--ink-2); }
+.card dd { font-weight: 500; overflow-wrap: anywhere; }
+
+.cform { margin-top: var(--s-2); width: 100%; min-width: min(280px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); display: grid; gap: var(--s-3); }
+.field label { display: block; font-size: var(--t-xs); font-weight: 600; margin-bottom: 4px; }
+.field .opt { font-weight: 400; color: var(--ink-2); }
+.field input, .field textarea {
+  width: 100%; min-height: var(--tap); padding: 8px 12px;
+  background: var(--surface); border: 1px solid var(--ink-2); border-radius: var(--r-sm); font-size: var(--t-base);
+}
+.field textarea { min-height: 72px; resize: vertical; }
+.field [aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
+.err { margin-top: 4px; font-size: var(--t-xs); color: var(--danger); font-weight: 500; }
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.btn { min-height: var(--tap); padding: 0 var(--s-4); border-radius: var(--r-pill); font-size: var(--t-sm); font-weight: 600; border: 1px solid transparent; }
+.btn.primary { background: var(--brand); color: var(--on-brand); }
+.btn.primary:hover { background: var(--brand-strong); }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.form-note { font-size: var(--t-xs); color: var(--ink-2); }
+.cform.done { opacity: .6; }
+
+.composer { display: flex; gap: var(--s-2); padding: var(--s-3); border-top: 1px solid var(--line); background: var(--surface); }
+.composer input { flex: 1; min-width: 0; min-height: var(--tap); padding: 0 var(--s-4); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-pill); font-size: var(--t-base); }
+.send { flex: none; width: var(--tap); height: var(--tap); border-radius: 50%; border: 0; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; }
+.send:disabled { opacity: .5; cursor: default; }
+.send svg { width: 20px; height: 20px; }
+.chat-foot { font-size: var(--t-xs); color: var(--ink-2); text-align: center; padding: 0 var(--s-3) var(--s-2); background: var(--surface); }
+
+/* messaging skin overrides */
+.phone .log { background: var(--wa-bg); }
+.phone .msg.bot .bubble { background: var(--wa-in); border-color: transparent; color: var(--wa-ink); }
+.phone .msg.user .bubble { background: var(--wa-out); color: var(--wa-ink); }
+.phone .msg.user .bubble::after { content: " \2713\2713"; font-size: 11px; opacity: .6; letter-spacing: -3px; padding-left: 6px; }
+.phone .composer, .phone .chat-foot { background: var(--wa-bg); border-top-color: transparent; }
+.phone .composer input { background: var(--wa-in); border-color: transparent; }
+.phone .send { background: var(--wa-head); color: #fff; }
+.phone .why { color: var(--ink-2); }
+
+/* ---------- Back office panel ---------- */
+.desk { background: var(--d-bg); color: var(--d-ink); border-radius: var(--r-lg); overflow: hidden; }
+.desk-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-4) var(--s-5) var(--s-2); }
+.desk-head h2 { font: 700 var(--t-md)/1.15 var(--f-display); letter-spacing: -0.01em; }
+.desk-head p { font-size: var(--t-xs); color: var(--d-ink-2); margin-top: 2px; }
+.desk .icon-btn { border-color: var(--d-line); color: var(--d-ink); flex: none; }
+.desk .icon-btn:hover { background: var(--d-surface); }
+.tabs { display: flex; gap: var(--s-1); padding: 0 var(--s-4); border-bottom: 1px solid var(--d-line); }
+.tab { position: relative; min-height: var(--tap); padding: 0 var(--s-3); background: none; border: 0; color: var(--d-ink-2); font-size: var(--t-sm); font-weight: 500; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--d-ink); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -1px; height: 3px; background: var(--mark); border-radius: 3px 3px 0 0; }
+.tab .count { margin-left: 6px; font-size: var(--t-xs); background: var(--d-raise); color: var(--d-ink); padding: 1px 7px; border-radius: var(--r-pill); }
+.panel { flex: 1; min-height: 0; overflow-y: auto; padding: var(--s-4) var(--s-5) var(--s-5); overscroll-behavior: contain; }
+.panel:focus-visible { outline-offset: -3px; }
+
+.empty { color: var(--d-ink-2); font-size: var(--t-sm); max-width: 44ch; }
+.empty b { display: block; color: var(--d-ink); font: 600 var(--t-md)/1.25 var(--f-display); margin-bottom: var(--s-2); }
+.empty ol { margin-top: var(--s-4); display: grid; gap: var(--s-2); counter-reset: s; }
+.empty li { counter-increment: s; display: grid; grid-template-columns: 26px 1fr; gap: var(--s-3); align-items: baseline; }
+.empty li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--d-line); display: grid; place-items: center; font-size: var(--t-xs); }
+
+.turnbar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-4); }
+.turnbar q { quotes: "\201C" "\201D"; font: 600 var(--t-md)/1.25 var(--f-display); overflow-wrap: anywhere; }
+.turnbar small { display: block; font-size: var(--t-xs); color: var(--d-ink-2); margin-bottom: 2px; }
+.turn-nav { display: flex; gap: var(--s-1); flex: none; }
+.turn-nav button { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--d-line); background: transparent; color: var(--d-ink); display: grid; place-items: center; }
+.turn-nav button:disabled { opacity: .35; cursor: default; }
+.turn-nav svg { width: 16px; height: 16px; }
+
+.steps { position: relative; display: grid; gap: var(--s-4); }
+.step { position: relative; padding-left: 40px; }
+.step::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--d-accent); color: #04262B; display: grid; place-items: center; font-size: var(--t-xs); font-weight: 600; }
+.step::after { content: ""; position: absolute; left: 12.5px; top: 30px; bottom: calc(-1 * var(--s-4) + 4px); width: 1px; background: var(--d-line); }
+.step:last-child::after { display: none; }
+.step.idle::before { background: transparent; border: 1px solid var(--d-line); color: var(--d-ink-2); }
+.step h3 { font: 600 var(--t-sm)/26px var(--f-body); }
+.step h3 span { font-weight: 400; color: var(--d-ink-2); }
+.step-body { margin-top: var(--s-2); font-size: var(--t-sm); display: grid; gap: var(--s-2); }
+.steps.animate .step { animation: rise .32s var(--ease) both; }
+.steps.animate .step:nth-child(2) { animation-delay: .07s; } .steps.animate .step:nth-child(3) { animation-delay: .14s; } .steps.animate .step:nth-child(4) { animation-delay: .21s; }
+.muted { color: var(--d-ink-2); }
+
+.intent-name { font: 700 var(--t-lg)/1.15 var(--f-display); letter-spacing: -0.01em; }
+.bars { display: grid; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: 8.5rem 1fr 2.6rem; gap: var(--s-2); align-items: center; font-size: var(--t-xs); color: var(--d-ink-2); }
+.bar-row.top { color: var(--d-ink); }
+.bar { height: 6px; border-radius: 3px; background: var(--d-surface); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--d-accent); transform-origin: left; transform: scaleX(var(--v, 0)); border-radius: 3px; }
+.steps.animate .bar i { animation: grow .5s var(--ease) both .15s; }
+@keyframes grow { from { transform: scaleX(0); } }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: var(--t-xs); padding: 3px 9px; border-radius: var(--r-pill); background: var(--d-surface); border: 1px solid var(--d-line); }
+.tag b { font-weight: 600; }
+.tag.syn { border-style: dashed; color: var(--d-ink-2); }
+.tag.drop { text-decoration: line-through; color: var(--d-ink-2); background: transparent; }
+
+.passage { background: var(--d-surface); border: 1px solid var(--d-line); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); }
+.passage.used { border-color: var(--mark); background: var(--d-raise); }
+.passage header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.passage h4 { font: 600 var(--t-sm)/1.3 var(--f-body); margin: 0; }
+.passage .flag { font-size: var(--t-xs); color: var(--mark); font-weight: 600; white-space: nowrap; }
+.passage .flag.off { color: var(--d-ink-2); font-weight: 400; }
+.passage p { margin-top: 6px; color: var(--d-ink-2); font-size: var(--t-sm); line-height: 1.55; }
+.passage.used p { color: var(--d-ink); }
+.passage .bar-row { grid-template-columns: 1fr 3.2rem; margin-top: var(--s-2); }
+mark { background: var(--mark); color: var(--mark-ink); padding: 0 2px; border-radius: 2px; }
+.verdict { font-size: var(--t-xs); color: var(--d-ink-2); }
+.verdict b { color: var(--d-ink); }
+.verdict.no b { color: var(--mark); }
+
+.call { background: var(--d-surface); border: 1px solid var(--d-line); border-radius: var(--r-md); overflow: hidden; }
+.call-name { padding: var(--s-2) var(--s-4); font-weight: 600; font-size: var(--t-sm); border-bottom: 1px solid var(--d-line); display: flex; justify-content: space-between; gap: var(--s-3); }
+.call-name span { color: var(--d-accent); font-weight: 500; font-size: var(--t-xs); }
+.kv { padding: var(--s-2) var(--s-4); display: grid; gap: 3px; font-size: var(--t-xs); }
+.kv div { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--s-2); }
+.kv dt { color: var(--d-ink-2); }
+.kv dd { overflow-wrap: anywhere; }
+.call-result { padding: var(--s-2) var(--s-4); border-top: 1px dashed var(--d-line); font-size: var(--t-xs); }
+.call-result b { color: var(--d-accent); font-weight: 600; }
+.linkish { background: none; border: 0; padding: 0; min-height: var(--tap); color: var(--d-accent); text-decoration: underline; text-underline-offset: 3px; font-size: var(--t-xs); }
+
+/* calendar */
+.cal-wrap { overflow-x: auto; }
+.cal { border-collapse: separate; border-spacing: 3px; width: 100%; font-size: var(--t-xs); table-layout: fixed; }
+.cal th { font-weight: 500; color: var(--d-ink-2); padding: 2px 0; }
+.cal thead th b { display: block; color: var(--d-ink); font-weight: 600; }
+.cal tbody th { text-align: right; padding-right: 6px; width: 3.4rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cal td { height: 15px; border-radius: 3px; background: transparent; }
+.cal td.open { background: transparent; box-shadow: inset 0 0 0 1px var(--d-accent); }
+.cal td.taken { background: var(--d-raise); }
+.cal td.mine { background: var(--mark); }
+.cal td.shut { background: repeating-linear-gradient(135deg, transparent 0 3px, var(--d-surface) 3px 4px); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: var(--s-3) 0; font-size: var(--t-xs); color: var(--d-ink-2); }
+.legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend .open { box-shadow: inset 0 0 0 1px var(--d-accent); } .legend .taken { background: var(--d-raise); } .legend .mine { background: var(--mark); }
+.legend .shut { background: repeating-linear-gradient(135deg, transparent 0 3px, var(--d-line) 3px 4px); }
+.panel-lede { font-size: var(--t-sm); color: var(--d-ink-2); max-width: 60ch; margin-bottom: var(--s-3); }
+
+/* CRM */
+.crm { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.crm th { text-align: left; font-weight: 500; font-size: var(--t-xs); color: var(--d-ink-2); padding: var(--s-2) var(--s-2) var(--s-2) 0; border-bottom: 1px solid var(--d-line); }
+.crm td { padding: var(--s-3) var(--s-2) var(--s-3) 0; border-bottom: 1px solid var(--d-line); vertical-align: top; overflow-wrap: anywhere; }
+.crm td small { display: block; color: var(--d-ink-2); font-size: var(--t-xs); }
+.crm tr.fresh td { animation: flash 1.6s var(--ease) both; }
+@keyframes flash { from { opacity: .2; } to { opacity: 1; } }
+.status { display: inline-block; font-size: var(--t-xs); font-weight: 600; padding: 2px 9px; border-radius: var(--r-pill); border: 1px solid var(--d-line); white-space: nowrap; }
+.status.s-booked, .status.s-rescheduled { border-color: var(--d-accent); color: var(--d-accent); }
+.status.s-new, .status.s-urgent { border-color: var(--mark); color: var(--mark); }
+.status.s-cancelled { color: var(--d-ink-2); text-decoration: line-through; }
+.crm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
+.desk .btn.ghost { border-color: var(--d-line); color: var(--d-ink); }
+.desk .btn.ghost:hover { background: var(--d-surface); }
+.export { margin-top: var(--s-3); }
+.export label { display: block; font-size: var(--t-xs); color: var(--d-ink-2); margin-bottom: 4px; }
+.export textarea { width: 100%; min-height: 130px; background: var(--d-surface); color: var(--d-ink); border: 1px solid var(--d-line); border-radius: var(--r-md); padding: var(--s-3); font-size: var(--t-xs); line-height: 1.5; white-space: pre; overflow: auto; resize: vertical; }
+.copied { font-size: var(--t-xs); color: var(--mark); }
+
+/* KB list */
+.kb-search { margin-bottom: var(--s-3); }
+.kb-search label { display: block; font-size: var(--t-xs); color: var(--d-ink-2); margin-bottom: 4px; }
+.kb-search input { width: 100%; min-height: var(--tap); padding: 0 var(--s-4); background: var(--d-surface); border: 1px solid var(--d-line); border-radius: var(--r-pill); color: var(--d-ink); font-size: var(--t-base); }
+.kb-list { display: grid; gap: var(--s-2); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .site-links { display: none; }
+  .site-body h2 { font-size: var(--t-xl); }
+}
+@media (max-width: 900px) {
+  .app { height: auto; min-height: 0; display: block; }
+  .masthead { padding: var(--s-2) var(--s-4); }
+  .masthead p { display: none; }
+  .viewswitch { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin: 0 var(--s-4) var(--s-2); padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); }
+  .viewswitch button { min-height: var(--tap); border: 0; background: transparent; border-radius: var(--r-pill); font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
+  .viewswitch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .viewswitch .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--mark); margin-left: 6px; box-shadow: 0 0 0 1px var(--ink); }
+  .split { display: block; padding: 0 var(--s-4) var(--s-3); }
+  .app[data-view="front"] .desk, .app[data-view="desk"] .front { display: none; }
+  .col-title { display: none; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); margin-bottom: var(--s-2); }
+  .controls .seg:first-child { grid-column: 1 / -1; }
+  .seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .seg-row { display: flex; }
+  .seg-row label { flex: 1; }
+  .seg-row span { min-height: var(--tap); padding: 0 var(--s-2); }
+  .stage { height: calc(100dvh - var(--bar-h) - 262px); min-height: 400px; }
+  .browser-bar, .site-nav { display: none; }
+  .browser { border-radius: var(--r-md); }
+  .site { display: flex; flex-direction: column; }
+  .site-body, .tide { display: none; }
+  .widget { position: static; width: auto; flex: 1; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .phone { border-width: 6px; border-radius: 28px; max-height: none; }
+  .desk { min-height: 70dvh; }
+  .desk-head { padding: var(--s-4) var(--s-4) var(--s-2); }
+  .tabs { padding: 0 var(--s-2); overflow-x: auto; }
+  .panel { padding: var(--s-4); overflow: visible; }
+  .bar-row { grid-template-columns: 7rem 1fr 2.6rem; }
+  .crm thead { display: none; }
+  .crm, .crm tbody, .crm tr, .crm td { display: block; width: 100%; }
+  .crm tr { border-bottom: 1px solid var(--d-line); padding: var(--s-3) 0; }
+  .crm td { border: 0; padding: 2px 0; }
+  .notice { text-align: left; padding: 7px var(--s-4); }
+  .notice:not(.open) .notice-more { display: none; }
+  .notice-more-btn { display: inline; min-height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="notice" id="notice" role="note">
+  <span><strong>Demo by Calvyrn.</strong> Harbor Street Dental is fictional.</span>
+  <span class="notice-more" id="noticeMore"> This demo answers from a sample knowledge base in your browser; the production version connects the same flow to OpenAI or Claude, WhatsApp Business and your CRM.</span>
+  <button type="button" class="notice-more-btn" id="noticeBtn" aria-expanded="false" aria-controls="noticeMore">About this demo</button>
+</div>
+
+<div class="app" id="app" data-view="front">
+  <header class="masthead">
+    <div>
+      <h1>AI front desk</h1>
+      <p>Talk to the clinic's assistant on the left. Every step it takes shows up on the right.</p>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <span id="themeLabel">Dark</span>
+    </button>
+  </header>
+
+  <div class="viewswitch" role="group" aria-label="Choose view">
+    <button type="button" data-view="front" aria-pressed="true">Conversation</button>
+    <button type="button" data-view="desk" aria-pressed="false">Behind the desk<span class="dot" id="deskDot" hidden></span></button>
+  </div>
+
+  <main class="split">
+    <section class="front" aria-labelledby="frontTitle">
+      <div class="controls">
+        <fieldset class="seg">
+          <legend>Channel</legend>
+          <div class="seg-row">
+            <label><input type="radio" name="channel" value="web" checked><span>Website chat</span></label>
+            <label><input type="radio" name="channel" value="wa"><span>WhatsApp</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Clinic status</legend>
+          <div class="seg-row">
+            <label><input type="radio" name="hours" value="open" checked><span>Open</span></label>
+            <label><input type="radio" name="hours" value="closed"><span>After hours</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Reply language</legend>
+          <div class="seg-row">
+            <label><input type="radio" name="lang" value="en" checked><span>English</span></label>
+            <label><input type="radio" name="lang" value="es"><span>Español</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <h2 class="sr" id="frontTitle">What the patient sees</h2>
+
+      <div class="stage" id="stage" data-channel="web">
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true">
+            <span class="browser-dots"><i></i><i></i><i></i></span>
+            <span class="browser-url">harborstreetdental.example</span>
+          </div>
+          <div class="site">
+            <div class="site-nav">
+              <span class="wordmark">
+                <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1.6"/><path d="M5 16c3-3 6 3 9 0s6 3 9 0" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"/><path d="M8 11c2-2 4 2 6 0s4 2 6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                Harbor Street Dental
+              </span>
+              <span class="site-links" aria-hidden="true"><span>Services</span><span>New patients</span><span>Fees</span><span>Contact</span></span>
+            </div>
+            <div class="site-body">
+              <h2>Unhurried dentistry, a short walk from the quay.</h2>
+              <p>Family and general dentistry in Port Alder. New patients welcome, same-day emergency visits held every weekday.</p>
+              <button type="button" class="site-cta" id="siteCta">Book a visit</button>
+              <dl class="site-facts">
+                <div><dt>Hours</dt><dd>Mon to Thu 8 to 6, Fri 8 to 4, Sat 9 to 1</dd></div>
+                <div><dt>Find us</dt><dd>214 Harbor Street, Port Alder</dd></div>
+                <div><dt>Call</dt><dd>555-0142</dd></div>
+              </dl>
+            </div>
+            <svg class="tide" viewBox="0 0 800 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M0 30c50-18 100 18 150 0s100 18 150 0 100 18 150 0 100 18 150 0 100 18 150 0 100 18 150 0"/>
+              <path d="M0 52c50-18 100 18 150 0s100 18 150 0 100 18 150 0 100 18 150 0 100 18 150 0 100 18 150 0" opacity=".7"/>
+              <path d="M0 74c50-18 100 18 150 0s100 18 150 0 100 18 150 0 100 18 150 0 100 18 150 0 100 18 150 0" opacity=".4"/>
+            </svg>
+            <div class="widget">
+              <div class="widget-head">
+                <span class="avatar" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M5 16c3-3 6 3 9 0s6 3 9 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8 10.5c2-2 4 2 6 0s4 2 6 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span><b>Harbor Street Dental</b><small data-status>Front desk assistant, open now</small></span>
+              </div>
+              <div class="slot" id="slotWeb"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="wa-head">
+              <span class="avatar" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M5 16c3-3 6 3 9 0s6 3 9 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8 10.5c2-2 4 2 6 0s4 2 6 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span><b>Harbor Street Dental</b><small data-status>Front desk assistant, open now</small></span>
+            </div>
+            <div class="slot" id="slotWa"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk" aria-labelledby="deskTitle">
+      <div class="desk-head">
+        <div>
+          <h2 id="deskTitle">Behind the desk</h2>
+          <p>What the assistant understood, read, did and saved.</p>
+        </div>
+        <button type="button" class="icon-btn" id="resetBtn">Reset demo</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Assistant activity">
+        <button class="tab" role="tab" id="tab-trace" aria-controls="panel-trace" aria-selected="true">Steps</button>
+        <button class="tab" role="tab" id="tab-cal" aria-controls="panel-cal" aria-selected="false" tabindex="-1">Calendar</button>
+        <button class="tab" role="tab" id="tab-crm" aria-controls="panel-crm" aria-selected="false" tabindex="-1">CRM<span class="count" id="crmCount">0</span></button>
+        <button class="tab" role="tab" id="tab-kb" aria-controls="panel-kb" aria-selected="false" tabindex="-1">Knowledge</button>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-trace" aria-labelledby="tab-trace" tabindex="0"></div>
+      <div class="panel" role="tabpanel" id="panel-cal" aria-labelledby="tab-cal" tabindex="0" hidden></div>
+      <div class="panel" role="tabpanel" id="panel-crm" aria-labelledby="tab-crm" tabindex="0" hidden></div>
+      <div class="panel" role="tabpanel" id="panel-kb" aria-labelledby="tab-kb" tabindex="0" hidden></div>
+    </section>
+  </main>
+</div>
+
+<!-- The single chat instance; it is moved between the website widget and the phone. -->
+<div class="chat" id="chat" data-busy="false">
+  <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation with the front desk assistant"></div>
+  <form class="composer" id="composer" autocomplete="off">
+    <label class="sr" for="msgInput">Message the front desk</label>
+    <input id="msgInput" type="text" placeholder="Ask a question or book a visit" maxlength="300" enterkeyhint="send">
+    <button class="send" type="submit" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+  <p class="chat-foot">Automated assistant. In an emergency call 555-0142.</p>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   1. Clinic configuration and knowledge base
+   ===================================================================== */
+var CLINIC = { phone: '555-0142', afterHours: '555-0199' };
+
+/* Opening hours by weekday (0 = Sunday), in minutes from midnight. */
+var HOURS = [null, [480, 1080], [480, 1080], [480, 1080], [480, 1080], [480, 960], [540, 780]];
+var LUNCH = [750, 810];           /* 12:30 to 1:30, weekdays */
+var SLOT = 30;
+
+var SERVICES = [
+  { id: 'checkup',   dur: 60, name: { en: 'Check-up and clean', es: 'Revisión y limpieza' } },
+  { id: 'newpatient',dur: 60, name: { en: 'New patient exam', es: 'Primera visita' } },
+  { id: 'emergency', dur: 30, name: { en: 'Emergency visit', es: 'Visita de urgencia' } },
+  { id: 'whitening', dur: 30, name: { en: 'Whitening consultation', es: 'Consulta de blanqueamiento' } },
+  { id: 'aligner',   dur: 30, name: { en: 'Aligner consultation', es: 'Consulta de alineadores' } },
+  { id: 'child',     dur: 30, name: { en: "Child's visit", es: 'Visita infantil' } }
+];
+var SVC = {}; SERVICES.forEach(function (s) { SVC[s.id] = s; });
+
+var KB = [
+  { id: 'hours', title: { en: 'Opening hours', es: 'Horario' }, tags: 'open opening close closing hours time weekend saturday sunday monday friday evening late abierto abren cierran horario sabado domingo',
+    text: { en: 'We are open Monday to Thursday 8:00 am to 6:00 pm, Friday 8:00 am to 4:00 pm and Saturday 9:00 am to 1:00 pm. We are closed on Sunday and on public holidays.',
+            es: 'Abrimos de lunes a jueves de 8:00 a 18:00, los viernes de 8:00 a 16:00 y los sábados de 9:00 a 13:00. Cerramos los domingos y festivos.' } },
+  { id: 'location', title: { en: 'Address and directions', es: 'Dirección' }, tags: 'address location directions find where located street map direccion ubicacion donde',
+    text: { en: 'We are at 214 Harbor Street, Port Alder, on the ground floor at the corner of Harbor Street and Quay Lane. The entrance is step-free.',
+            es: 'Estamos en 214 Harbor Street, Port Alder, en la planta baja, esquina de Harbor Street con Quay Lane. La entrada no tiene escalones.' } },
+  { id: 'parking', title: { en: 'Parking', es: 'Estacionamiento' }, tags: 'park parking car garage lot meter bike estacionamiento aparcar coche',
+    text: { en: 'Patients can park free for two hours in the lot behind the building; enter from Quay Lane. There is metered street parking on Harbor Street and a bike rack by the door.',
+            es: 'Los pacientes pueden estacionar gratis durante dos horas en el aparcamiento detrás del edificio; la entrada es por Quay Lane. También hay parquímetros en Harbor Street y un soporte para bicicletas junto a la puerta.' } },
+  { id: 'transit', title: { en: 'Public transport and access', es: 'Transporte y accesibilidad' }, tags: 'bus transit train wheelchair accessible accessibility disabled autobus silla ruedas',
+    text: { en: 'Bus line 7 stops at Harbor and Quay, one minute from the door. The clinic is wheelchair accessible, including the treatment rooms and the restroom.',
+            es: 'La línea 7 de autobús para en Harbor y Quay, a un minuto de la puerta. La clínica es accesible en silla de ruedas, incluidos los consultorios y el baño.' } },
+  { id: 'newpatients', title: { en: 'New patients', es: 'Pacientes nuevos' }, tags: 'new patient first visit accepting register join bring nuevo primera',
+    text: { en: 'We are accepting new patients. A first visit takes about 60 minutes and includes an exam and X-rays. Please arrive 10 minutes early and bring photo ID, your insurance card and a list of your medications.',
+            es: 'Aceptamos pacientes nuevos. La primera visita dura unos 60 minutos e incluye examen y radiografías. Llegue 10 minutos antes y traiga un documento con foto, su tarjeta del seguro y la lista de sus medicamentos.' } },
+  { id: 'services', title: { en: 'Services we offer', es: 'Servicios' }, tags: 'services treatments offer do provide list servicios tratamientos',
+    text: { en: 'We offer check-ups and cleanings, fillings, crowns, root canals, simple extractions, whitening, clear aligners, implants, night guards and dentistry for children.',
+            es: 'Ofrecemos revisiones y limpiezas, empastes, coronas, endodoncias, extracciones simples, blanqueamiento, alineadores transparentes, implantes, férulas de descarga y odontología infantil.' } },
+  { id: 'cleaning', title: { en: 'Check-ups and cleanings', es: 'Revisiones y limpiezas' }, tags: 'cleaning clean hygiene hygienist checkup check-up scale polish long often limpieza revision higiene',
+    text: { en: 'A check-up and clean takes about 60 minutes with a hygienist and a dentist. For most adults we recommend one every six months.',
+            es: 'Una revisión con limpieza dura unos 60 minutos con una higienista y un dentista. A la mayoría de los adultos les recomendamos una cada seis meses.' } },
+  { id: 'whitening', title: { en: 'Teeth whitening', es: 'Blanqueamiento dental' }, tags: 'whitening whiten white bleach bleaching brighter stain blanqueamiento blanquear',
+    text: { en: 'We offer in-chair whitening, which takes about 75 minutes, and take-home trays. A dentist checks your teeth and gums first to confirm whitening is suitable for you.',
+            es: 'Ofrecemos blanqueamiento en la clínica, que dura unos 75 minutos, y férulas para casa. Antes, un dentista revisa sus dientes y encías para confirmar que el blanqueamiento es adecuado para usted.' } },
+  { id: 'aligners', title: { en: 'Clear aligners and braces', es: 'Alineadores y ortodoncia' }, tags: 'aligner aligners braces orthodontic orthodontics straighten crooked alineadores ortodoncia brackets',
+    text: { en: 'We provide clear aligners for teens and adults, starting with a 20-minute consultation. We do not fit fixed metal braces; for those we refer you to a local orthodontist.',
+            es: 'Ofrecemos alineadores transparentes para adolescentes y adultos, empezando con una consulta de 20 minutos. No colocamos brackets metálicos; para eso le remitimos a un ortodoncista local.' } },
+  { id: 'implants', title: { en: 'Dental implants', es: 'Implantes dentales' }, tags: 'implant implants missing tooth replace replacement implante',
+    text: { en: 'We place and restore dental implants. It starts with a consultation and a 3D scan, and the dentist explains the timeline, which varies from person to person.',
+            es: 'Colocamos y restauramos implantes dentales. Se empieza con una consulta y un escáner 3D, y el dentista le explica los plazos, que varían en cada persona.' } },
+  { id: 'children', title: { en: "Children's dentistry", es: 'Odontología infantil' }, tags: 'child children kid kids toddler baby son daughter pediatric age ninos hijo hija infantil',
+    text: { en: 'We see children from their first birthday. First visits are short and gentle, and a parent is welcome to stay in the room.',
+            es: 'Atendemos a niños desde su primer cumpleaños. Las primeras visitas son cortas y tranquilas, y uno de los padres puede quedarse en el consultorio.' } },
+  { id: 'emergency', title: { en: 'Dental emergencies', es: 'Urgencias dentales' }, tags: 'emergency urgent pain toothache ache hurt broken chipped cracked knocked swelling bleeding abscess same-day urgencia emergencia dolor roto',
+    text: { en: 'We hold same-day emergency visits every weekday. Call ' + CLINIC.phone + ' as early as you can; outside opening hours the after-hours line is ' + CLINIC.afterHours + '. If you have swelling that affects breathing or swallowing, or bleeding that will not stop, call 911 or go to the nearest emergency room.',
+            es: 'Reservamos visitas de urgencia para el mismo día todos los días laborables. Llame al ' + CLINIC.phone + ' lo antes posible; fuera del horario, la línea de guardia es ' + CLINIC.afterHours + '. Si tiene una hinchazón que le dificulta respirar o tragar, o un sangrado que no se detiene, llame al 911 o acuda a urgencias.' } },
+  { id: 'sedation', title: { en: 'Nervous patients and sedation', es: 'Pacientes nerviosos y sedación' }, tags: 'nervous anxious anxiety scared afraid fear phobia sedation sedate gas relax miedo nervioso sedacion ansiedad',
+    text: { en: 'Many of our patients are nervous. We offer nitrous oxide and oral sedation, and we can book a longer, slower appointment. Tell us when you book so the team can plan for it.',
+            es: 'Muchos de nuestros pacientes se ponen nerviosos. Ofrecemos óxido nitroso y sedación oral, y podemos reservar una cita más larga y pausada. Avísenos al reservar para que el equipo lo prepare.' } },
+  { id: 'insurance', title: { en: 'Insurance we work with', es: 'Seguros' }, tags: 'insurance insurer plan ppo hmo coverage covered cover network claim benefits accept take seguro cobertura aseguradora',
+    text: { en: 'We work with most PPO dental plans and file the claim for you. We are not in network with HMO plans. Send us your insurance details and we verify your benefits before your visit.',
+            es: 'Trabajamos con la mayoría de los planes dentales PPO y tramitamos la reclamación por usted. No estamos en la red de planes HMO. Envíenos los datos de su seguro y verificamos su cobertura antes de la visita.' } },
+  { id: 'noinsurance', title: { en: 'No insurance: membership plan', es: 'Sin seguro: plan de socios' }, tags: 'uninsured no insurance without membership member plan discount self-pay sin seguro socio descuento',
+    text: { en: 'If you do not have insurance, our in-house membership plan covers two check-ups and cleanings a year plus routine X-rays, with a discount on other treatment. The front desk can share the current annual fee.',
+            es: 'Si no tiene seguro, nuestro plan de socios cubre dos revisiones con limpieza al año y las radiografías de rutina, con descuento en otros tratamientos. La recepción le informa de la cuota anual vigente.' } },
+  { id: 'pricing', title: { en: 'Fees and estimates', es: 'Precios y presupuestos' }, tags: 'price prices pricing cost costs fee fees quote estimate charge expensive how much precio cuesta costo presupuesto cuanto',
+    text: { en: 'We quote after an exam, because the right treatment and its cost depend on what the dentist finds. You get a written estimate before any treatment starts, and nothing is charged without your agreement. We do not give prices over chat.',
+            es: 'Damos el presupuesto después de un examen, porque el tratamiento adecuado y su coste dependen de lo que encuentre el dentista. Recibe un presupuesto por escrito antes de empezar cualquier tratamiento y no se cobra nada sin su acuerdo. No damos precios por chat.' } },
+  { id: 'payment', title: { en: 'Payment options', es: 'Formas de pago' }, tags: 'pay payment card credit debit cash hsa fsa finance financing instalment installment monthly plan pago pagar tarjeta efectivo plazos',
+    text: { en: 'We accept credit and debit cards, HSA and FSA cards, and cash. For larger treatment plans we offer monthly payments, subject to approval.',
+            es: 'Aceptamos tarjetas de crédito y débito, tarjetas HSA y FSA, y efectivo. Para tratamientos más amplios ofrecemos pagos mensuales, sujetos a aprobación.' } },
+  { id: 'cancellation', title: { en: 'Cancelling and rescheduling', es: 'Cancelaciones y cambios' }, tags: 'cancel cancellation reschedule policy notice no-show missed fee change move cancelar cambiar politica aviso',
+    text: { en: 'Please give us at least 24 hours notice to cancel or reschedule. A fee may apply to late cancellations and missed appointments. You can change a booking in this chat or by phone.',
+            es: 'Avísenos con al menos 24 horas de antelación para cancelar o cambiar una cita. Las cancelaciones tardías y las citas perdidas pueden tener un cargo. Puede cambiar su cita en este chat o por teléfono.' } },
+  { id: 'late', title: { en: 'Running late', es: 'Si llega tarde' }, tags: 'late running delay delayed traffic minutes tarde retraso',
+    text: { en: 'If you are running late, call us. If you arrive more than 15 minutes after your appointment time we may need to rebook you so other patients are not kept waiting.',
+            es: 'Si va a llegar tarde, llámenos. Si llega más de 15 minutos después de la hora de su cita, puede que tengamos que darle otra para no hacer esperar a otros pacientes.' } },
+  { id: 'xrays', title: { en: 'X-rays', es: 'Radiografías' }, tags: 'xray x-ray xrays radiograph radiation scan safe radiografia rayos',
+    text: { en: 'We use low-dose digital X-rays. They are usually taken at your first visit and about once a year after that. If you had X-rays recently, we can request them from your previous dentist.',
+            es: 'Usamos radiografías digitales de baja dosis. Normalmente se hacen en la primera visita y después una vez al año. Si se hizo radiografías hace poco, podemos pedirlas a su dentista anterior.' } },
+  { id: 'records', title: { en: 'Transferring your records', es: 'Traslado de historial' }, tags: 'records transfer previous dentist history file send historial trasladar expediente',
+    text: { en: 'To transfer your records, ask your previous dentist to email them to records@harborstreetdental.example, or sign our release form and we request them for you.',
+            es: 'Para trasladar su historial, pida a su dentista anterior que lo envíe a records@harborstreetdental.example, o firme nuestro formulario de autorización y lo solicitamos por usted.' } },
+  { id: 'languages', title: { en: 'Languages spoken', es: 'Idiomas' }, tags: 'language languages speak spanish english interpreter translator idioma espanol ingles habla interprete',
+    text: { en: 'Our team speaks English and Spanish. For other languages we can arrange an interpreter with a few days notice.',
+            es: 'Nuestro equipo habla inglés y español. Para otros idiomas podemos organizar un intérprete si nos avisa con unos días de antelación.' } },
+  { id: 'reminders', title: { en: 'Appointment reminders', es: 'Recordatorios' }, tags: 'reminder reminders remind confirm confirmation text sms email notification recordatorio confirmar mensaje',
+    text: { en: 'We send a reminder by text and email 48 hours before your appointment and again 2 hours before. You can confirm by replying to the text.',
+            es: 'Enviamos un recordatorio por mensaje y correo 48 horas antes de la cita y otro 2 horas antes. Puede confirmar respondiendo al mensaje.' } },
+  { id: 'privacy', title: { en: 'Privacy in this chat', es: 'Privacidad en este chat' }, tags: 'privacy private data personal information confidential secure share privacidad datos confidencial',
+    text: { en: 'This chat only asks for the details needed to book or to call you back: your name, phone and email. Please do not share medical details here; the dentist will ask about your health history in person.',
+            es: 'Este chat solo pide los datos necesarios para reservar o devolverle la llamada: nombre, teléfono y correo. No comparta datos médicos aquí; el dentista le preguntará por su historial en persona.' } },
+  { id: 'team', title: { en: 'The dental team', es: 'El equipo' }, tags: 'dentist dentists doctor doctors team staff who hygienist female male dentista doctora equipo quien',
+    text: { en: 'The clinic has two dentists, Dr. Mara Ellison and Dr. Tomas Reyes, and three hygienists. You can ask for a particular dentist when you book.',
+            es: 'La clínica tiene dos dentistas, la Dra. Mara Ellison y el Dr. Tomas Reyes, y tres higienistas. Puede pedir un dentista concreto al reservar.' } },
+  { id: 'fillings', title: { en: 'Fillings and crowns', es: 'Empastes y coronas' }, tags: 'filling fillings crown crowns cavity cavities decay cap ceramic empaste corona caries',
+    text: { en: 'We use tooth-coloured fillings. Many ceramic crowns can be made and fitted in a single visit; the dentist confirms what is possible after looking at the tooth.',
+            es: 'Usamos empastes del color del diente. Muchas coronas de cerámica se pueden hacer y colocar en una sola visita; el dentista confirma qué es posible después de ver el diente.' } },
+  { id: 'extractions', title: { en: 'Extractions and wisdom teeth', es: 'Extracciones y muelas del juicio' }, tags: 'extraction extractions extract pull remove removal wisdom tooth teeth surgeon extraccion muela juicio sacar',
+    text: { en: 'We carry out simple extractions at the clinic. Complex wisdom teeth are referred to an oral surgeon nearby, and we arrange the referral for you.',
+            es: 'Hacemos extracciones simples en la clínica. Las muelas del juicio complejas se remiten a un cirujano oral cercano, y nosotros gestionamos la derivación.' } }
+];
+
+/* =====================================================================
+   2. Text processing and retrieval (BM25 with a synonym map)
+   ===================================================================== */
+function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function words(s) { return norm(s).match(/[a-z0-9]+/g) || []; }
+
+var STOP = new Set(('a an the and or but if is are was were be been am do does did have has had i you we they he she it my your our their me us ' +
+  'this that these those to of in on at for with from by as about into can could would should will shall may might not no yes so than then there here ' +
+  'what which who whom how when why where also just very much many more most some any all please get got need want like know tell there s t re ll ve d m ' +
+  'clinic office dental el la los las un una unos unas y o de del en con por para que es son mi tu su se lo le al como cuando puedo tienen tiene hay ' +
+  'ustedes usted yo me nos esta este esto estan ser muy mas somewhere anywhere old year years take takes taking').split(' '));
+
+/* Query-side expansions. Each key maps to words that appear in the knowledge base. */
+var SYN = {
+  where: ['address', 'location'], located: ['address', 'location'], directions: ['address'], find: ['address'], donde: ['direccion', 'address'],
+  much: ['price', 'cost'], cost: ['price', 'fee'], costs: ['price', 'fee'], price: ['cost', 'fee'], prices: ['cost', 'fee'], expensive: ['price', 'cost'], charge: ['fee', 'price'], quote: ['estimate', 'price'], cuanto: ['precio', 'price'], cuesta: ['precio', 'price'], costo: ['precio'], vale: ['precio'],
+  open: ['hours'], close: ['hours'], closed: ['hours'], weekend: ['saturday', 'sunday', 'hours'], weekends: ['saturday', 'sunday', 'hours'], abren: ['horario'], cierran: ['horario'], abierto: ['horario'],
+  car: ['parking'], drive: ['parking'], driving: ['parking'], aparcar: ['estacionamiento'], estacionar: ['estacionamiento'], coche: ['estacionamiento'],
+  kid: ['child', 'children'], kids: ['child', 'children'], son: ['child', 'children'], daughter: ['child', 'children'], toddler: ['children'], baby: ['children'], children: ['child'], hijo: ['ninos'], hija: ['ninos'], nino: ['ninos'],
+  scared: ['nervous', 'sedation'], afraid: ['nervous', 'sedation'], anxious: ['nervous', 'sedation'], fear: ['nervous', 'sedation'], terrified: ['nervous', 'sedation'], phobia: ['nervous'],
+  whiter: ['whitening'], bleach: ['whitening'], brighter: ['whitening'], stains: ['whitening'],
+  invisalign: ['aligner'], straighten: ['aligner', 'braces'], crooked: ['aligner'], braces: ['aligner'],
+  teeth: ['tooth'], hurts: ['pain', 'emergency'], hurt: ['pain', 'emergency'], toothache: ['pain', 'emergency'], ache: ['pain'], chipped: ['emergency', 'broken'], cracked: ['emergency', 'broken'], broke: ['broken', 'emergency'],
+  uninsured: ['insurance', 'membership'], covered: ['insurance', 'coverage'], coverage: ['insurance'], insurer: ['insurance'], aseguradora: ['seguro'],
+  card: ['payment'], cards: ['payment'], cash: ['payment'], financing: ['payment', 'monthly'], instalments: ['payment', 'monthly'], installments: ['payment', 'monthly'], tarjeta: ['pago'], pagar: ['pago'],
+  spanish: ['languages'], espanol: ['idiomas'], habla: ['idiomas'], hablan: ['idiomas'], speak: ['languages'],
+  wheelchair: ['accessible'], bus: ['transit'], dentist: ['dentists'], doctor: ['dentist', 'dentists'],
+  cavity: ['filling'], pull: ['extraction'], pulled: ['extraction'], removed: ['extraction'], wisdom: ['extraction'],
+  missed: ['cancellation'], reschedule: ['cancellation'], cancel: ['cancellation'],
+  remind: ['reminder'], sms: ['reminder'], data: ['privacy'], private: ['privacy'],
+  first: ['new'], register: ['new'], xray: ['xrays'], radiation: ['xrays']
+};
+
+function stem(w) {
+  if (w.length <= 3) return w;
+  if (w.length > 4 && w.slice(-3) === 'ies') w = w.slice(0, -3) + 'y';
+  else if (w.length > 4 && w.slice(-2) === 'es' && !/(ss|sh|ch|x)es$/.test(w)) w = w.slice(0, -1);
+  else if (/(ss|sh|ch|x)es$/.test(w)) w = w.slice(0, -2);
+  if (w.length > 3 && w.slice(-1) === 's' && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
+  if (w.length > 5 && w.slice(-3) === 'ing') w = w.slice(0, -3);
+  else if (w.length > 4 && w.slice(-2) === 'ed') w = w.slice(0, -2);
+  if (w.length > 4 && /([b-df-hj-np-tv-z])\1$/.test(w) && !/(ll|ss)$/.test(w)) w = w.slice(0, -1);
+  if (w.length > 4 && w.slice(-1) === 'e') w = w.slice(0, -1);
+  return w;
+}
+function contentStems(s) {
+  return words(s).filter(function (w) { return !STOP.has(w); }).map(stem);
+}
+
+/* Build the index once: per-document term frequencies, document frequencies, lengths. */
+var INDEX = (function () {
+  var docs = KB.map(function (d) {
+    var toks = [].concat(
+      contentStems(d.title.en), contentStems(d.title.en), contentStems(d.title.es),
+      contentStems(d.tags), contentStems(d.tags),
+      contentStems(d.text.en), contentStems(d.text.es));
+    var tf = {};
+    toks.forEach(function (t) { tf[t] = (tf[t] || 0) + 1; });
+    return { doc: d, tf: tf, len: toks.length };
+  });
+  var df = {};
+  docs.forEach(function (x) { Object.keys(x.tf).forEach(function (t) { df[t] = (df[t] || 0) + 1; }); });
+  var avg = docs.reduce(function (a, x) { return a + x.len; }, 0) / docs.length;
+  return { docs: docs, df: df, avg: avg, N: docs.length };
+})();
+
+var K1 = 1.4, B = 0.75, MIN_SCORE = 2.4, MIN_COVERAGE = 0.3;
+
+function analyse(text) {
+  var raw = words(text), terms = [], dropped = [], expanded = [];
+  raw.forEach(function (w) {
+    var syn = SYN[w] || SYN[stem(w)];
+    var isStop = STOP.has(w);
+    if ((isStop && !syn) || /^\d+$/.test(w)) { dropped.push(w); return; }
+    var alts = (syn || []).map(stem);
+    if (syn) expanded.push({ from: w, to: syn });
+    var st = stem(w);
+    if (!terms.some(function (t) { return t.stem === st; })) terms.push({ word: w, stem: st, weak: isStop, alts: alts });
+  });
+  return { terms: terms, dropped: dropped, expanded: expanded };
+}
+
+function idf(t) {
+  var n = INDEX.df[t] || 0;
+  return Math.log(1 + (INDEX.N - n + 0.5) / (n + 0.5));
+}
+function bm25(entry, t) {
+  var f = entry.tf[t] || 0;
+  if (!f) return 0;
+  return idf(t) * (f * (K1 + 1)) / (f + K1 * (1 - B + B * entry.len / INDEX.avg));
+}
+
+function retrieve(text) {
+  var t0 = performance.now();
+  var q = analyse(text);
+  var ranked = INDEX.docs.map(function (entry) {
+    var score = 0, hit = new Set(), covered = 0;
+    q.terms.forEach(function (term, i) {
+      var own = term.weak ? 0 : bm25(entry, term.stem);
+      var alt = 0;
+      term.alts.forEach(function (a) { var s = bm25(entry, a) * 0.6; if (s > 0) { hit.add(a); alt = Math.max(alt, s); } });
+      if (own > 0) hit.add(term.stem);
+      if (own > 0 || alt > 0) covered += 1;
+      score += Math.max(own, alt) + (own > 0 && alt > 0 ? Math.min(own, alt) * 0.3 : 0);
+    });
+    return { doc: entry.doc, score: score, hit: hit, covered: covered, coverage: q.terms.length ? covered / q.terms.length : 0,
+      coveredIdx: q.terms.map(function (term) { return entry.tf[term.stem] && !term.weak || term.alts.some(function (a) { return entry.tf[a]; }); }) };
+  }).filter(function (r) { return r.score > 0; }).sort(function (a, b) { return b.score - a.score; });
+
+  var top = ranked[0];
+  var accepted = !!top && top.score >= MIN_SCORE && top.coverage >= MIN_COVERAGE;
+  var used = [];
+  if (accepted) {
+    used.push(top);
+    /* Add one complementary passage when it answers a part of the question the best passage does not. */
+    var have = top.coveredIdx.slice();
+    for (var i = 1; i < Math.min(ranked.length, 4) && used.length < 2; i++) {
+      var r = ranked[i];
+      var adds = r.coveredIdx.some(function (c, j) { return c && !have[j]; });
+      if (adds && r.score >= MIN_SCORE && r.score >= top.score * 0.6) { used.push(r); }
+    }
+  }
+  return {
+    query: q, ranked: ranked.slice(0, 4), used: used, accepted: accepted,
+    topScore: top ? top.score : 0, coverage: top ? top.coverage : 0,
+    ms: performance.now() - t0, scanned: INDEX.N
+  };
+}
+
+/* =====================================================================
+   3. Intent scoring and entity extraction
+   ===================================================================== */
+var INTENT_RULES = [
+  { id: 'emergency', rules: [[/\b(emergenc\w*|urgent\w*|urgenc\w*)\b/, 2.5], [/\b(knocked|bleeding|swelling|swollen|abscess|unbearable|severe|hinchazon|sangra\w*)\b/, 2.5], [/\b(chipped|cracked|broke|broken|roto|rompi\w*)\b/, 2], [/\b(toothache|pain|hurts?|aching|dolor|duele)\b/, 1.8]] },
+  { id: 'handover', rules: [[/\b(human|real person|person|someone|somebody|receptionist|staff member|agent|representative|persona|humano|recepcionista|alguien)\b/, 1.6], [/\b(speak|talk|hablar)\b/, 1], [/\b(call me|call back|callback|ring me|llam\w+)\b/, 2.2]] },
+  { id: 'reschedule', rules: [[/\b(reschedul\w*|reprogram\w*|rebook\w*)\b/, 3], [/\b(move|change|cambiar|mover)\b.*\b(appointment|booking|visit|cita)\b/, 2.8], [/\b(policy|fee|notice|politica)\b/, -3]] },
+  { id: 'cancel', rules: [[/\bcancel\w*\b/, 2.2], [/\bcancel\w*\b.*\b(appointment|booking|visit|cita)\b/, 1.5], [/\b(policy|fee|notice|politica|charge|cargo)\b/, -3.5]] },
+  { id: 'book', rules: [[/\b(book|booking|schedul\w*|reserv\w*|agendar)\b/, 2], [/\b(appointment|visit|cita|slot)\b/, 0.9], [/\b(i want|i need|i would like|i'd like|can i get|quiero|necesito|me gustaria)\b/, 0.7], [/\b(come in|see (a|the) dentist|get in)\b/, 1.6], [/\b(policy|politica|reminder\w*|recordatorio\w*|how long|bring)\b/, -2]] },
+  { id: 'availability', rules: [[/\b(availab\w*|openings?|disponib\w*)\b/, 2], [/\b(soonest|earliest|next (free|open)|any(thing)? (free|open))\b/, 2], [/\bdo you have (anything|any time|time|a slot)\b/, 2]] },
+  { id: 'thanks', rules: [[/\b(thanks?|thank you|gracias|cheers|bye|goodbye|adios)\b/, 1.7]] },
+  { id: 'greeting', rules: [[/^\W*(hi|hello|hey|hola|buenas|buenos dias|good (morning|afternoon|evening))\b/, 1.6]] }
+];
+var INTENT_LABEL = {
+  faq: 'Question for the knowledge base', book: 'Book an appointment', availability: 'Check availability',
+  reschedule: 'Reschedule an appointment', cancel: 'Cancel an appointment', emergency: 'Dental emergency',
+  handover: 'Talk to a person', lead: 'Leave contact details', thanks: 'Thanks or goodbye', greeting: 'Greeting', unknown: 'Not understood'
+};
+var ACTION_MIN = 1.5;
+
+function classify(text) {
+  var n = norm(text);
+  var scores = INTENT_RULES.map(function (it) {
+    var s = 0;
+    it.rules.forEach(function (r) { if (r[0].test(n)) s += r[1]; });
+    return { id: it.id, score: Math.max(0, s) };
+  });
+  var wc = words(text).length;
+  scores.forEach(function (s) { if ((s.id === 'greeting' || s.id === 'thanks') && wc > 5) s.score *= 0.4; });
+  scores.sort(function (a, b) { return b.score - a.score; });
+  var top = scores[0].score >= ACTION_MIN ? scores[0].id : 'faq';
+  return { top: top, scores: scores.filter(function (s) { return s.score > 0; }).slice(0, 3) };
+}
+
+var WEEKDAYS = [['sunday', 'domingo'], ['monday', 'lunes'], ['tuesday', 'martes'], ['wednesday', 'miercoles'], ['thursday', 'jueves'], ['friday', 'viernes'], ['saturday', 'sabado']];
+var SERVICE_RULES = [
+  ['emergency', /\b(emergenc\w*|urgent|urgencia|toothache|chipped|cracked|broken|pain)\b/],
+  ['newpatient', /\b(new patient|first (visit|appointment|time)|primera (visita|cita)|paciente nuevo)\b/],
+  ['whitening', /\b(whiten\w*|blanque\w*)\b/],
+  ['aligner', /\b(aligners?|braces|invisalign|alineador\w*|ortodoncia)\b/],
+  ['child', /\b(child\w*|kids?|son|daughter|nin[oa]s?|hij[oa])\b/],
+  ['checkup', /\b(clean\w*|check-?ups?|hygien\w*|exam|limpieza|revision)\b/]
+];
+
+function extract(text) {
+  var n = norm(text), e = {};
+  SERVICE_RULES.some(function (r) { if (r[1].test(n)) { e.service = r[0]; return true; } return false; });
+
+  var m = n.match(/\bhsd[\s-]?(\d{4})\b/);
+  if (m) e.code = 'HSD-' + m[1];
+
+  /* Spanish "mañana" means both tomorrow and morning; "por la mañana" is the morning. */
+  var rest = n;
+  if (/\b(morning|(por|en|de) la manana)\b/.test(n) || /\b\d{1,2}(:\d{2})?\s*am\b/.test(n)) { e.period = 'am'; rest = rest.replace(/(por|en|de) la manana/g, ' '); }
+  if (/\b(afternoon|evening|tarde)\b/.test(n)) e.period = 'pm';
+
+  if (/\b(today|hoy|right now|ahora)\b/.test(rest)) e.day = 'today';
+  else if (/\b(day after tomorrow|pasado manana)\b/.test(rest)) e.day = dayKey(addDays(today(), 2));
+  else if (/\b(tomorrow|manana)\b/.test(rest)) e.day = dayKey(addDays(today(), 1));
+  else {
+    WEEKDAYS.some(function (names, idx) {
+      if (new RegExp('\\b(' + names.join('|') + ')s?\\b').test(rest)) {
+        for (var i = 1; i <= 7; i++) { var d = addDays(today(), i); if (d.getDay() === idx) { e.day = dayKey(d); break; } }
+        return true;
+      }
+      return false;
+    });
+  }
+
+  var tm = n.match(/\b(\d{1,2})(?::(\d{2}))\s*(am|pm)?\b/) || n.match(/\b(\d{1,2})()\s*(am|pm)\b/) || n.match(/\b(?:at|a las|a la)\s+(\d{1,2})()()\b/);
+  if (tm) {
+    var h = parseInt(tm[1], 10), mi = tm[2] ? parseInt(tm[2], 10) : 0;
+    if (tm[3] === 'pm' && h < 12) h += 12;
+    if (tm[3] === 'am' && h === 12) h = 0;
+    if (!tm[3] && h < 8) h += 12;
+    if (h < 24 && mi < 60) { e.time = h * 60 + Math.round(mi / SLOT) * SLOT; if (!e.period) e.period = null; }
+  }
+  if (e.period === null) delete e.period;
+  return e;
+}
+
+/* =====================================================================
+   4. Calendar: slot generation, availability, bookings
+   ===================================================================== */
+function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function dayKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function dateOf(key) { var p = key.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function fmtDay(key, lang, long) {
+  var s = new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-US', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'short' }).format(dateOf(key));
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function fmtTime(min, lang) {
+  var h = Math.floor(min / 60), m = min % 60;
+  if (lang === 'es') return h + ':' + pad(m);
+  var ap = h >= 12 ? 'pm' : 'am', h12 = h % 12 || 12;
+  return h12 + ':' + pad(m) + ' ' + ap;
+}
+
+/* The next seven days, starting tomorrow. Same-day visits are handled by phone. */
+function bookableDays() {
+  var out = [];
+  for (var i = 1; i <= 7; i++) { var d = addDays(today(), i); out.push({ key: dayKey(d), dow: d.getDay() }); }
+  return out;
+}
+function daySlots(key) {
+  var dow = dateOf(key).getDay(), h = HOURS[dow], out = [];
+  if (!h) return out;
+  for (var t = h[0]; t + SLOT <= h[1]; t += SLOT) {
+    if (dow !== 6 && t >= LUNCH[0] && t < LUNCH[1]) continue;
+    out.push(t);
+  }
+  return out;
+}
+/* Sample bookings from other patients: a stable hash so the diary looks lived-in and stays the same on reload. */
+function seedTaken(key, t) {
+  var s = key + ':' + t, h = 2166136261;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) % 100) < 42;
+}
+function bookedBy(key, t) {
+  for (var i = 0; i < S.bookings.length; i++) {
+    var b = S.bookings[i];
+    if (b.status === 'booked' && b.day === key && t >= b.start && t < b.start + b.dur) return b;
+  }
+  return null;
+}
+function isFree(key, t) { return !seedTaken(key, t) && !bookedBy(key, t); }
+function openSlots(key, dur, period) {
+  var slots = daySlots(key), set = new Set(slots), need = dur / SLOT;
+  return slots.filter(function (t) {
+    if (period === 'am' && t >= 720) return false;
+    if (period === 'pm' && t < 720) return false;
+    for (var i = 0; i < need; i++) { var x = t + i * SLOT; if (!set.has(x) || !isFree(key, x)) return false; }
+    return true;
+  });
+}
+function inWindow(key) { return bookableDays().some(function (d) { return d.key === key; }); }
+
+/* =====================================================================
+   5. State and persistence
+   ===================================================================== */
+var S = { lang: 'en', hours: 'open', channel: 'web', flow: null, contact: null, bookings: [], crm: [], seq: 1001 };
+var turns = [], viewTurn = -1, cur = null;
+
+function load() {
+  try {
+    var raw = localStorage.getItem('afd.data');
+    if (!raw) return;
+    var d = JSON.parse(raw);
+    var valid = bookableDays().map(function (x) { return x.key; });
+    S.crm = Array.isArray(d.crm) ? d.crm : [];
+    S.bookings = (Array.isArray(d.bookings) ? d.bookings : []).filter(function (b) { return b.status !== 'booked' || valid.indexOf(b.day) > -1; });
+    S.seq = d.seq || 1001;
+  } catch (e) { /* storage unavailable: the demo still works in memory */ }
+}
+function save() {
+  try { localStorage.setItem('afd.data', JSON.stringify({ crm: S.crm, bookings: S.bookings, seq: S.seq })); } catch (e) {}
+}
+
+/* =====================================================================
+   6. Assistant copy (English and Spanish)
+   ===================================================================== */
+var STR = {
+  greet_open: { en: "Hi, I'm the front desk assistant at Harbor Street Dental. I can answer questions, check openings, and book, move or cancel a visit. What do you need?",
+                es: 'Hola, soy el asistente de recepción de Harbor Street Dental. Puedo responder preguntas, consultar huecos y reservar, cambiar o cancelar una cita. ¿Qué necesita?' },
+  greet_closed: { en: "Hi, the clinic is closed right now, but I can still answer questions and book a visit for you. If it can't wait, the after-hours line is " + CLINIC.afterHours + '.',
+                  es: 'Hola, la clínica está cerrada ahora, pero puedo responder preguntas y reservarle una cita. Si no puede esperar, la línea de guardia es ' + CLINIC.afterHours + '.' },
+  thanks: { en: "You're welcome. I'm here if you need anything else.", es: 'De nada. Aquí estoy si necesita algo más.' },
+  unknown: { en: "I don't have that in the clinic's information, so I won't guess. I can pass your question to the team and they will get back to you.",
+             es: 'No tengo eso en la información de la clínica, así que prefiero no adivinar. Puedo pasar su pregunta al equipo para que le respondan.' },
+  ask_service: { en: 'What kind of visit do you need?', es: '¿Qué tipo de visita necesita?' },
+  ask_day: { en: 'Which day suits you for a {service}? These days have openings.', es: '¿Qué día le viene bien para {service}? Estos días tienen huecos.' },
+  ask_day_time: { en: 'These days have a {service} opening at {time}. Which one?', es: 'Estos días tienen hueco para {service} a las {time}. ¿Cuál prefiere?' },
+  ask_time: { en: 'Here are the open times on {day}.', es: 'Estos son los huecos del {day}.' },
+  ask_time_period: { en: 'Here are the open times on {day} in the {period}.', es: 'Estos son los huecos del {day} por la {period}.' },
+  none_period: { en: 'There is nothing open on {day} in the {period}, so here is the rest of the day.', es: 'No queda nada el {day} por la {period}; le muestro el resto del día.' },
+  none_day: { en: '{day} is fully booked for this kind of visit.', es: 'El {day} está completo para este tipo de visita.' },
+  closed_day: { en: 'The clinic is closed on {day}.', es: 'La clínica está cerrada el {day}.' },
+  same_day: { en: 'Same-day visits are arranged by phone on ' + CLINIC.phone + ', so the team can fit you in properly. Online booking starts from tomorrow.',
+              es: 'Las citas para el mismo día se gestionan por teléfono en el ' + CLINIC.phone + ', para que el equipo pueda encajarle bien. La reserva en línea empieza a partir de mañana.' },
+  time_taken: { en: '{time} on {day} is not available. These are the closest open times.', es: 'Las {time} del {day} no están disponibles. Estos son los huecos más cercanos.' },
+  ask_details: { en: 'I can hold {service} on {day} at {time}. Who is the visit for?', es: 'Puedo reservarle {service} el {day} a las {time}. ¿A nombre de quién?' },
+  booked: { en: "Booked. You're in for {service} on {day} at {time}. Your reference is {code}.\n\nDemo: no text or email was sent. In production a confirmation goes out straight away.",
+            es: 'Reservado. Tiene {service} el {day} a las {time}. Su referencia es {code}.\n\nDemo: no se envió ningún mensaje ni correo. En producción la confirmación sale al momento.' },
+  slot_gone: { en: 'That time was taken a moment ago, so nothing was booked.', es: 'Ese hueco se acaba de ocupar, así que no se reservó nada.' },
+  no_booking: { en: "I can't find an active booking in this demo session. Book a visit first and you can then move or cancel it.",
+                es: 'No encuentro ninguna cita activa en esta sesión de demostración. Reserve una primero y luego podrá cambiarla o cancelarla.' },
+  no_code: { en: "I can't find a booking with reference {code}.", es: 'No encuentro ninguna cita con la referencia {code}.' },
+  which_booking: { en: 'Which booking do you mean?', es: '¿A qué cita se refiere?' },
+  resched_intro: { en: 'Your {service} is on {day} at {time} ({code}). Pick a new day.', es: 'Su {service} es el {day} a las {time} ({code}). Elija un nuevo día.' },
+  rescheduled: { en: 'Done. {code} has moved to {day} at {time}. Your old time is free again.\n\nDemo: no message was sent.',
+                 es: 'Hecho. {code} pasa al {day} a las {time}. Su hueco anterior vuelve a estar libre.\n\nDemo: no se envió ningún mensaje.' },
+  cancel_confirm: { en: 'Cancel {service} on {day} at {time} ({code})?', es: '¿Cancelar {service} del {day} a las {time} ({code})?' },
+  cancelled: { en: '{code} is cancelled and the time is open again. You can book a new visit whenever you like.', es: '{code} queda cancelada y el hueco vuelve a estar libre. Puede reservar otra cita cuando quiera.' },
+  kept: { en: 'No changes made. Your booking {code} stands.', es: 'Sin cambios. Su cita {code} se mantiene.' },
+  aborted: { en: "No problem, I've stopped that. Nothing was booked or changed.", es: 'Sin problema, lo dejo aquí. No se reservó ni se cambió nada.' },
+  back_to: { en: 'Back to your booking.', es: 'Volvamos a su reserva.' },
+  didnt_catch: { en: "I didn't catch that.", es: 'No le he entendido.' },
+  form_open: { en: 'The form above is still open. Fill it in, or say "stop" to leave it.', es: 'El formulario de arriba sigue abierto. Rellénelo o escriba "parar" para dejarlo.' },
+  handover_open: { en: 'I can hand this to a person at the front desk. Leave your details and someone will get back to you today.',
+                   es: 'Puedo pasar esto a una persona de recepción. Deje sus datos y alguien le contactará hoy.' },
+  handover_closed: { en: 'The front desk is closed right now. Leave your details and the team will call you when the clinic opens.',
+                     es: 'La recepción está cerrada ahora. Deje sus datos y el equipo le llamará cuando abra la clínica.' },
+  lead_intro: { en: 'Leave your details and the team will call you back.', es: 'Deje sus datos y el equipo le devolverá la llamada.' },
+  handover_done_open: { en: 'Thanks, {name}. Your request is with the front desk and marked {priority}.\n\nDemo: nothing was sent. In production this alerts the team in their inbox or WhatsApp.',
+                        es: 'Gracias, {name}. Su solicitud está en recepción con prioridad {priority}.\n\nDemo: no se envió nada. En producción esto avisa al equipo en su bandeja o WhatsApp.' },
+  handover_done_closed: { en: 'Thanks, {name}. Your request is first in the queue for when the clinic opens, marked {priority}.\n\nDemo: nothing was sent.',
+                          es: 'Gracias, {name}. Su solicitud queda la primera para cuando abra la clínica, con prioridad {priority}.\n\nDemo: no se envió nada.' },
+  lead_done: { en: 'Thanks, {name}. Your details are saved and the team will call you back.\n\nDemo: nothing was sent.', es: 'Gracias, {name}. Sus datos están guardados y el equipo le llamará.\n\nDemo: no se envió nada.' },
+  emergency_slot: { en: 'The earliest emergency visit I can book online is {day} at {time}. For anything today, call {phone}.',
+                    es: 'La primera visita de urgencia que puedo reservar en línea es el {day} a las {time}. Para hoy mismo, llame al {phone}.' },
+  help: { en: 'Here are some things you can ask me.', es: 'Estas son algunas cosas que puede preguntarme.' },
+  morning: { en: 'morning', es: 'mañana' }, afternoon: { en: 'afternoon', es: 'tarde' },
+  normal: { en: 'normal', es: 'normal' }, urgent: { en: 'urgent', es: 'urgente' },
+  /* chips */
+  c_book: { en: 'Book a visit', es: 'Reservar una cita' }, c_callback: { en: 'Ask the team to call me', es: 'Que me llame el equipo' },
+  c_followup: { en: 'Ask the team to follow up', es: 'Que el equipo me responda' }, c_help: { en: 'What can you help with?', es: '¿En qué puede ayudarme?' },
+  c_resched: { en: 'Reschedule', es: 'Cambiar la cita' }, c_cancel: { en: 'Cancel this visit', es: 'Cancelar esta cita' },
+  c_yes_cancel: { en: 'Yes, cancel it', es: 'Sí, cancelar' }, c_keep: { en: 'Keep it', es: 'Mantenerla' },
+  c_more: { en: 'More times', es: 'Más horas' }, c_other_day: { en: 'Pick another day', es: 'Elegir otro día' },
+  c_book_exam: { en: 'Book an exam', es: 'Reservar un examen' }, c_book_slot: { en: 'Book {day}, {time}', es: 'Reservar {day}, {time}' },
+  c_open: { en: '{n} open', es: '{n} libres' },
+  /* form */
+  f_name: { en: 'Full name', es: 'Nombre completo' }, f_phone: { en: 'Mobile number', es: 'Teléfono móvil' }, f_email: { en: 'Email', es: 'Correo electrónico' },
+  f_optional: { en: '(optional)', es: '(opcional)' }, f_note: { en: 'What do you need help with?', es: '¿En qué necesita ayuda?' },
+  f_book: { en: 'Book this visit', es: 'Reservar esta cita' }, f_send: { en: 'Send to the team', es: 'Enviar al equipo' }, f_later: { en: 'Not now', es: 'Ahora no' },
+  f_demo: { en: 'Demo: nothing is sent. Details stay in this browser.', es: 'Demo: no se envía nada. Los datos se quedan en este navegador.' },
+  e_name: { en: 'Enter your first and last name.', es: 'Escriba su nombre y apellido.' },
+  e_phone: { en: 'Enter a phone number with 7 to 15 digits.', es: 'Escriba un teléfono de 7 a 15 dígitos.' },
+  e_email: { en: 'Enter an email address like name@example.com.', es: 'Escriba un correo como nombre@example.com.' },
+  e_note: { en: 'Tell the team briefly what you need.', es: 'Cuente brevemente al equipo qué necesita.' },
+  k_service: { en: 'Visit', es: 'Visita' }, k_when: { en: 'When', es: 'Cuándo' }, k_name: { en: 'Name', es: 'Nombre' }, k_ref: { en: 'Reference', es: 'Referencia' }, k_status: { en: 'Status', es: 'Estado' },
+  v_cancelled: { en: 'Cancelled', es: 'Cancelada' }, v_booked: { en: 'Booked', es: 'Reservada' },
+  why: { en: 'How this was answered', es: 'Cómo se respondió' },
+  status_open: { en: 'Front desk assistant, open now', es: 'Asistente de recepción, abierto' },
+  status_closed: { en: 'Front desk assistant, clinic closed', es: 'Asistente de recepción, clínica cerrada' },
+  placeholder: { en: 'Ask a question or book a visit', es: 'Pregunte o reserve una cita' },
+  submitted: { en: 'Details submitted', es: 'Datos enviados' }
+};
+function T(key, vars) {
+  var s = (STR[key] || {})[S.lang] || (STR[key] || {}).en || key;
+  if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+  return s;
+}
+var PROMPTS = {
+  en: ['What are your hours?', 'Do you take my insurance?', 'Book a cleaning tomorrow morning', 'I chipped a tooth', 'How much is whitening?', 'Where can I park?'],
+  es: ['¿Cuál es su horario?', '¿Aceptan mi seguro?', 'Reservar una limpieza mañana por la mañana', 'Se me rompió un diente', '¿Cuánto cuesta el blanqueamiento?', '¿Dónde puedo estacionar?']
+};
+
+/* =====================================================================
+   7. Tools. Each call is recorded on the current turn for the inspector.
+   ===================================================================== */
+function tool(name, args, run, describe) {
+  var result = run();
+  cur.tools.push({ name: name, args: args, result: describe ? describe(result) : String(result) });
+  return result;
+}
+function newCrm(type, data, detail, status) {
+  var rec = { id: 'C-' + (S.seq++), type: type, name: data.name, phone: data.phone, email: data.email || '', detail: detail, status: status,
+    channel: S.channel === 'wa' ? 'WhatsApp' : 'Website chat', created: new Date().toISOString() };
+  S.crm.unshift(rec);
+  return rec;
+}
+function svcName(id) { return SVC[id].name[S.lang]; }
+function describeBooking(b) { return SVC[b.service].name.en + ', ' + fmtDay(b.day, 'en') + ' ' + fmtTime(b.start, 'en') + ' (' + b.code + ')'; }
+
+/* =====================================================================
+   8. Dialogue manager
+   ===================================================================== */
+function chip(label, action) { return { label: label, action: action }; }
+function say(text) { return { t: 'say', text: text }; }
+
+function respond(inp) {
+  cur = { n: turns.length + 1, user: inp.text || inp.label || '', lang: S.lang, hours: S.hours, channel: S.channel,
+    intent: 'faq', scores: [], ents: {}, via: inp.action ? 'chip' : inp.form ? 'form' : 'text', retrieval: null, tools: [], records: [], note: '' };
+  var r = inp.action ? onAction(inp.action) : inp.form ? onForm(inp.form, inp.data) : onText(inp.text);
+  cur.flow = S.flow ? S.flow.type : null;
+  turns.push(cur);
+  return r;
+}
+
+function onText(text) {
+  var cls = classify(text), ents = extract(text);
+  cur.scores = cls.scores; cur.ents = ents; cur.intent = cls.top;
+  if (S.flow) { var r = inFlow(text, cls, ents); if (r) return r; }
+  return route(cls.top, text, ents);
+}
+
+function route(intent, text, ents) {
+  cur.intent = intent;
+  switch (intent) {
+    case 'greeting': return greeting();
+    case 'thanks': return { text: T('thanks') };
+    case 'emergency': return emergency(text);
+    case 'handover': return startContact('handover', text);
+    case 'reschedule': return startManage('reschedule', ents);
+    case 'cancel': return startManage('cancel', ents);
+    case 'book': case 'availability': return startBook(ents);
+    default: return answerFaq(text);
+  }
+}
+
+function greeting() {
+  return { text: T(S.hours === 'open' ? 'greet_open' : 'greet_closed'), chips: PROMPTS[S.lang].map(function (p) { return chip(p, say(p)); }) };
+}
+
+function answerFaq(text, tail) {
+  var ret = retrieve(text);
+  cur.retrieval = ret;
+  if (!ret.accepted) {
+    cur.intent = 'unknown';
+    if (tail) return null;
+    return { text: T('unknown'), chips: [chip(T('c_followup'), { t: 'start', flow: 'handover', note: text }), chip(T('c_help'), { t: 'help' })] };
+  }
+  var body = ret.used.map(function (u) { return u.doc.text[S.lang]; }).join('\n\n');
+  var ids = ret.used.map(function (u) { return u.doc.id; });
+  var chips = [];
+  if (!tail) {
+    if (ids.indexOf('pricing') > -1) { chips.push(chip(T('c_book_exam'), { t: 'start', flow: 'book', preset: { service: 'newpatient' } }), chip(T('c_callback'), { t: 'start', flow: 'lead', note: text })); }
+    else if (ids.indexOf('emergency') > -1) { chips.push(chip(T('c_book'), { t: 'start', flow: 'book', preset: { service: 'emergency' } }), chip(T('c_callback'), { t: 'start', flow: 'handover', note: text, urgent: true })); }
+    else { chips.push(chip(T('c_book'), { t: 'start', flow: 'book', preset: presetFor(ids) })); }
+  }
+  return { text: body, chips: chips };
+}
+function presetFor(ids) {
+  var map = { whitening: 'whitening', aligners: 'aligner', children: 'child', newpatients: 'newpatient', cleaning: 'checkup' };
+  for (var i = 0; i < ids.length; i++) if (map[ids[i]]) return { service: map[ids[i]] };
+  return {};
+}
+
+function emergency(text) {
+  var ret = retrieve(text + ' emergency');
+  var em = INDEX.docs.filter(function (x) { return x.doc.id === 'emergency'; })[0].doc;
+  var found = ret.ranked.filter(function (r) { return r.doc.id === 'emergency'; })[0];
+  ret.used = found ? [found] : []; ret.accepted = true; ret.forced = true;
+  cur.retrieval = ret;
+  var first = tool('check_availability', { service: 'emergency', window: 'next 7 days', want: 'earliest' }, function () {
+    var days = bookableDays();
+    for (var i = 0; i < days.length; i++) { var o = openSlots(days[i].key, 30); if (o.length) return { day: days[i].key, time: o[0] }; }
+    return null;
+  }, function (r) { return r ? 'Earliest: ' + fmtDay(r.day, 'en') + ' at ' + fmtTime(r.time, 'en') : 'No openings in the next 7 days'; });
+  var parts = [em.text[S.lang]], chips = [];
+  if (first) {
+    var v = { day: fmtDay(first.day, S.lang), time: fmtTime(first.time, S.lang), phone: S.hours === 'open' ? CLINIC.phone : CLINIC.afterHours };
+    parts.push(T('emergency_slot', v));
+    chips.push(chip(T('c_book_slot', v), { t: 'start', flow: 'book', preset: { service: 'emergency', day: first.day, time: first.time } }));
+  }
+  chips.push(chip(T('c_callback'), { t: 'start', flow: 'handover', note: text, urgent: true }));
+  return { text: parts.join('\n\n'), chips: chips };
+}
+
+/* ----- booking ----- */
+function applyEnts(f, e) {
+  var changed = false;
+  if (e.service && f.type === 'book') { f.service = e.service; changed = true; }
+  if (e.day) { if (e.day === 'today') f.sameDay = true; else { if (f.day !== e.day) f.time = null; f.day = e.day; } changed = true; }
+  if (e.period) { f.period = e.period; changed = true; }
+  if (e.time != null) { f.time = e.time; changed = true; }
+  if (changed) { f.step = null; f.showAll = false; }
+  return changed;
+}
+function startBook(ents) {
+  S.flow = { type: 'book', service: null, day: null, time: null, period: null };
+  applyEnts(S.flow, ents || {});
+  return promptBook();
+}
+function timeChips(list, all) {
+  var show = all ? list : list.slice(0, 8);
+  var chips = show.map(function (t) { return chip(fmtTime(t, S.lang), { t: 'pick', field: 'time', value: t }); });
+  if (!all && list.length > show.length) chips.push(chip(T('c_more'), { t: 'more' }));
+  chips.push(chip(T('c_other_day'), { t: 'pick', field: 'day', value: null }));
+  return chips;
+}
+function promptBook(prefix) {
+  var f = S.flow, lead = prefix ? [prefix] : [];
+  cur.intent = f.type === 'reschedule' ? 'reschedule' : 'book';
+  if (f.sameDay) { lead.push(T('same_day')); f.sameDay = false; }
+  if (!f.service) {
+    return { text: lead.concat(T('ask_service')).join('\n\n'), chips: SERVICES.map(function (s) { return chip(s.name[S.lang], { t: 'pick', field: 'service', value: s.id }); }) };
+  }
+  var svc = SVC[f.service], name = svc.name[S.lang];
+
+  if (f.day && !inWindow(f.day)) f.day = null;
+  if (f.day && !daySlots(f.day).length) { lead.push(T('closed_day', { day: fmtDay(f.day, S.lang, true) })); f.day = null; f.time = null; }
+
+  if (!f.day) {
+    var days = tool('check_availability', { service: svc.id, duration: svc.dur + ' min', window: 'next 7 days', period: f.period || 'any', time: f.time != null ? fmtTime(f.time, 'en') : 'any' }, function () {
+      return bookableDays().map(function (d) {
+        var o = openSlots(d.key, svc.dur, f.period);
+        if (f.time != null) o = o.filter(function (t) { return t === f.time; });
+        return { key: d.key, n: o.length };
+      }).filter(function (d) { return d.n > 0; });
+    }, function (r) { return r.length + ' days with openings: ' + r.map(function (d) { return fmtDay(d.key, 'en') + ' (' + d.n + ')'; }).join(', '); });
+    if (!days.length && (f.period || f.time != null)) { f.period = null; f.time = null; return promptBook(lead.join('\n\n')); }
+    var q = f.time != null ? T('ask_day_time', { service: name, time: fmtTime(f.time, S.lang) }) : T('ask_day', { service: name });
+    return { text: lead.concat(q).join('\n\n'), chips: days.map(function (d) {
+      return chip(fmtDay(d.key, S.lang) + (f.time != null ? '' : ' (' + T('c_open', { n: d.n }) + ')'), { t: 'pick', field: 'day', value: d.key });
+    }) };
+  }
+
+  var dayLabel = fmtDay(f.day, S.lang, true);
+  var open = tool('check_availability', { service: svc.id, duration: svc.dur + ' min', date: f.day, period: f.period || 'any' }, function () {
+    return openSlots(f.day, svc.dur, f.period);
+  }, function (r) { return r.length ? r.length + ' open: ' + r.map(function (t) { return fmtTime(t, 'en'); }).join(', ') : 'No open times'; });
+  var all = f.period ? openSlots(f.day, svc.dur, null) : open;
+
+  if (f.time == null) {
+    if (!all.length) { lead.push(T('none_day', { day: dayLabel })); f.day = null; f.period = null; return promptBook(lead.join('\n\n')); }
+    if (!open.length) { lead.push(T('none_period', { day: dayLabel, period: T(f.period === 'am' ? 'morning' : 'afternoon') })); f.period = null; open = all; }
+    var ask = f.period ? T('ask_time_period', { day: dayLabel, period: T(f.period === 'am' ? 'morning' : 'afternoon') }) : T('ask_time', { day: dayLabel });
+    return { text: lead.concat(ask).join('\n\n'), chips: timeChips(open, f.showAll) };
+  }
+  if (all.indexOf(f.time) === -1) {
+    var want = f.time; f.time = null;
+    if (!all.length) { lead.push(T('none_day', { day: dayLabel })); f.day = null; return promptBook(lead.join('\n\n')); }
+    var near = all.slice().sort(function (a, b) { return Math.abs(a - want) - Math.abs(b - want); }).slice(0, 4).sort(function (a, b) { return a - b; });
+    return { text: lead.concat(T('time_taken', { time: fmtTime(want, S.lang), day: dayLabel })).join('\n\n'), chips: timeChips(near, true) };
+  }
+  if (f.type === 'reschedule') return doReschedule(lead);
+  f.step = 'details';
+  return { text: lead.concat(T('ask_details', { service: name, day: dayLabel, time: fmtTime(f.time, S.lang) })).join('\n\n'), form: { kind: 'book' } };
+}
+
+function bookingCard(b, cancelled) {
+  return { cancelled: !!cancelled, rows: [
+    [T('k_service'), svcName(b.service)], [T('k_when'), fmtDay(b.day, S.lang, true) + ', ' + fmtTime(b.start, S.lang)],
+    [T('k_name'), b.name], [T('k_ref'), b.code], [T('k_status'), T(cancelled ? 'v_cancelled' : 'v_booked')]] };
+}
+
+function doBook(data) {
+  var f = S.flow, svc = SVC[f.service];
+  cur.intent = 'book';
+  if (openSlots(f.day, svc.dur, null).indexOf(f.time) === -1) { f.time = null; f.step = null; return promptBook(T('slot_gone')); }
+  var b = tool('book_appointment', { service: svc.id, date: f.day, time: fmtTime(f.time, 'en'), duration: svc.dur + ' min', name: data.name, phone: data.phone, email: data.email }, function () {
+    var code; do { code = 'HSD-' + (1000 + Math.floor(Math.random() * 9000)); } while (S.bookings.some(function (x) { return x.code === code; }));
+    var bk = { code: code, service: svc.id, day: f.day, start: f.time, dur: svc.dur, name: data.name, phone: data.phone, email: data.email, status: 'booked' };
+    S.bookings.push(bk); return bk;
+  }, function (r) { return 'Confirmed ' + r.code; });
+  var rec = newCrm('Appointment', data, describeBooking(b), 'Booked');
+  b.crm = rec.id;
+  cur.records.push({ kind: 'crm', change: 'Created', rec: Object.assign({}, rec) }, { kind: 'slot', change: 'Reserved', day: b.day, start: b.start, dur: b.dur });
+  S.contact = data; S.flow = null; save();
+  return { text: T('booked', { service: svcName(b.service), day: fmtDay(b.day, S.lang, true), time: fmtTime(b.start, S.lang), code: b.code }),
+    card: bookingCard(b), chips: [chip(T('c_resched'), { t: 'choose', kind: 'reschedule', code: b.code }), chip(T('c_cancel'), { t: 'choose', kind: 'cancel', code: b.code })] };
+}
+
+/* ----- reschedule and cancel ----- */
+function activeBookings() { return S.bookings.filter(function (b) { return b.status === 'booked'; }); }
+function startManage(kind, ents) {
+  cur.intent = kind;
+  var act = activeBookings();
+  if (ents && ents.code) {
+    var hit = act.filter(function (b) { return b.code === ents.code; })[0];
+    if (!hit) return { text: T('no_code', { code: ents.code }), chips: [chip(T('c_book'), { t: 'start', flow: 'book', preset: {} })] };
+    return manage(kind, hit, ents);
+  }
+  if (!act.length) { S.flow = null; return { text: T('no_booking'), chips: [chip(T('c_book'), { t: 'start', flow: 'book', preset: {} })] }; }
+  if (act.length === 1) return manage(kind, act[0], ents);
+  S.flow = null;
+  return { text: T('which_booking'), chips: act.map(function (b) { return chip(svcName(b.service) + ', ' + fmtDay(b.day, S.lang) + ' ' + fmtTime(b.start, S.lang), { t: 'choose', kind: kind, code: b.code }); }) };
+}
+function manage(kind, b, ents) {
+  var v = { service: svcName(b.service), day: fmtDay(b.day, S.lang, true), time: fmtTime(b.start, S.lang), code: b.code };
+  if (kind === 'cancel') {
+    S.flow = { type: 'cancel', code: b.code };
+    var ret = retrieve('cancellation policy notice');
+    ret.used = ret.ranked.filter(function (r) { return r.doc.id === 'cancellation'; }); ret.accepted = true; ret.forced = true;
+    cur.retrieval = ret;
+    var policy = KB.filter(function (d) { return d.id === 'cancellation'; })[0].text[S.lang];
+    return { text: T('cancel_confirm', v) + '\n\n' + policy, chips: [chip(T('c_yes_cancel'), { t: 'confirmCancel', yes: true }), chip(T('c_keep'), { t: 'confirmCancel', yes: false })] };
+  }
+  S.flow = { type: 'reschedule', code: b.code, service: b.service, day: null, time: null, period: null };
+  var e = Object.assign({}, ents || {}); delete e.service;
+  applyEnts(S.flow, e);
+  return promptBook(T('resched_intro', v));
+}
+function doReschedule(lead) {
+  var f = S.flow, b = S.bookings.filter(function (x) { return x.code === f.code; })[0];
+  var old = { day: b.day, start: b.start, dur: b.dur };
+  tool('reschedule_appointment', { reference: b.code, new_date: f.day, new_time: fmtTime(f.time, 'en') }, function () { b.day = f.day; b.start = f.time; return b; },
+    function () { return 'Moved from ' + fmtDay(old.day, 'en') + ' ' + fmtTime(old.start, 'en') + '; old slot released'; });
+  var rec = S.crm.filter(function (r) { return r.id === b.crm; })[0];
+  if (rec) { rec.detail = describeBooking(b); rec.status = 'Rescheduled'; cur.records.push({ kind: 'crm', change: 'Updated', rec: Object.assign({}, rec) }); }
+  cur.records.push({ kind: 'slot', change: 'Released', day: old.day, start: old.start, dur: old.dur }, { kind: 'slot', change: 'Reserved', day: b.day, start: b.start, dur: b.dur });
+  S.flow = null; save();
+  return { text: (lead || []).concat(T('rescheduled', { code: b.code, day: fmtDay(b.day, S.lang, true), time: fmtTime(b.start, S.lang) })).join('\n\n'), card: bookingCard(b),
+    chips: [chip(T('c_cancel'), { t: 'choose', kind: 'cancel', code: b.code })] };
+}
+function confirmCancel(yes) {
+  var f = S.flow; cur.intent = 'cancel';
+  if (!f || f.type !== 'cancel') return { text: T('no_booking') };
+  var b = S.bookings.filter(function (x) { return x.code === f.code; })[0];
+  S.flow = null;
+  if (!yes) return { text: T('kept', { code: b.code }) };
+  tool('cancel_appointment', { reference: b.code }, function () { b.status = 'cancelled'; return b; }, function () { return 'Cancelled; slot released'; });
+  var rec = S.crm.filter(function (r) { return r.id === b.crm; })[0];
+  if (rec) { rec.status = 'Cancelled'; cur.records.push({ kind: 'crm', change: 'Updated', rec: Object.assign({}, rec) }); }
+  cur.records.push({ kind: 'slot', change: 'Released', day: b.day, start: b.start, dur: b.dur });
+  save();
+  return { text: T('cancelled', { code: b.code }), card: bookingCard(b, true), chips: [chip(T('c_book'), { t: 'start', flow: 'book', preset: {} })] };
+}
+
+/* ----- lead capture and human handover ----- */
+function startContact(kind, note, urgent) {
+  cur.intent = kind === 'lead' ? 'lead' : 'handover';
+  S.flow = { type: 'contact', kind: kind, note: note || '', urgent: !!urgent, step: 'details' };
+  var text = kind === 'lead' ? T('lead_intro') : T(S.hours === 'open' ? 'handover_open' : 'handover_closed');
+  return { text: text, form: { kind: kind, note: note || '' } };
+}
+function doContact(data) {
+  var f = S.flow, pr = f.urgent ? 'urgent' : 'normal';
+  cur.intent = f.kind === 'lead' ? 'lead' : 'handover';
+  var rec;
+  if (f.kind === 'lead') {
+    rec = tool('capture_lead', { name: data.name, phone: data.phone, email: data.email || 'not given', interest: data.note }, function () { return newCrm('Lead', data, data.note, 'New'); }, function (r) { return 'Saved as ' + r.id; });
+  } else {
+    rec = tool('handover_to_human', { name: data.name, phone: data.phone, question: data.note, priority: pr, clinic_status: S.hours === 'open' ? 'open' : 'after hours' },
+      function () { return newCrm('Handover', data, data.note, f.urgent ? 'Urgent' : 'New'); },
+      function (r) { return 'Queued as ' + r.id + (S.hours === 'open' ? '; front desk alerted' : '; held for opening time'); });
+  }
+  cur.records.push({ kind: 'crm', change: 'Created', rec: Object.assign({}, rec) });
+  S.contact = data; S.flow = null; save();
+  var first = data.name.split(' ')[0];
+  if (f.kind === 'lead') return { text: T('lead_done', { name: first }) };
+  return { text: T(S.hours === 'open' ? 'handover_done_open' : 'handover_done_closed', { name: first, priority: T(pr) }) };
+}
+
+/* ----- input while a flow is active ----- */
+function inFlow(text, cls, ents) {
+  var f = S.flow, n = norm(text);
+  if (/\b(never ?mind|stop|forget it|start over|no thanks|olvidalo|dejalo|parar|no gracias)\b/.test(n) || (f.type !== 'cancel' && /^\W*cancel(ar)?( (that|this|it|eso))?\W*$/.test(n))) {
+    S.flow = null; cur.note = 'Flow stopped at the visitor\u2019s request.'; return { text: T('aborted') };
+  }
+  if (f.type === 'cancel') {
+    if (/^\W*(yes|yeah|yep|si|confirm|ok|okay|do it)\b/.test(n)) return confirmCancel(true);
+    if (/^\W*(no|nope|keep)\b/.test(n)) return confirmCancel(false);
+  }
+  if (f.type === 'book' || f.type === 'reschedule') {
+    if (applyEnts(f, ents)) return promptBook();
+  }
+  if (['emergency', 'handover', 'reschedule', 'cancel'].indexOf(cls.top) > -1 || ((cls.top === 'book' || cls.top === 'availability') && f.type !== 'book' && f.type !== 'reschedule')) {
+    S.flow = null; return null;
+  }
+  /* A question in the middle of a flow: answer it from the knowledge base, then pick the flow back up. */
+  var ans = answerFaq(text, true);
+  if (ans) { cur.intent = 'faq'; cur.note = 'Answered a question mid-flow, then resumed.'; return resume(ans.text); }
+  cur.intent = 'unknown';
+  return resume(T('didnt_catch'));
+}
+function resume(prefix) {
+  var f = S.flow;
+  if (f.type === 'book' || f.type === 'reschedule') {
+    if (f.step === 'details') return { text: prefix + '\n\n' + T('form_open') };
+    var keep = cur.intent, r = promptBook(prefix + '\n\n' + T('back_to')); cur.intent = keep; return r;
+  }
+  if (f.type === 'cancel') {
+    return { text: prefix, chips: [chip(T('c_yes_cancel'), { t: 'confirmCancel', yes: true }), chip(T('c_keep'), { t: 'confirmCancel', yes: false })] };
+  }
+  return { text: prefix + '\n\n' + T('form_open') };
+}
+
+/* ----- quick replies and forms ----- */
+function onAction(a) {
+  cur.note = 'Quick reply selected. The button carries a structured value, so nothing had to be interpreted.';
+  switch (a.t) {
+    case 'help': cur.intent = 'greeting'; return { text: T('help'), chips: PROMPTS[S.lang].map(function (p) { return chip(p, say(p)); }) };
+    case 'start':
+      if (a.flow === 'book') { cur.ents = a.preset || {}; return startBook(a.preset || {}); }
+      return startContact(a.flow, a.note, a.urgent);
+    case 'choose': {
+      var b = activeBookings().filter(function (x) { return x.code === a.code; })[0];
+      cur.intent = a.kind;
+      if (!b) return { text: T('no_code', { code: a.code }) };
+      return manage(a.kind, b, {});
+    }
+    case 'confirmCancel': return confirmCancel(a.yes);
+    case 'more': if (S.flow) { S.flow.showAll = true; return promptBook(); } return greeting();
+    case 'pick':
+      if (!S.flow || (S.flow.type !== 'book' && S.flow.type !== 'reschedule')) return startBook(a.field === 'service' ? { service: a.value } : {});
+      if (a.field === 'day') { S.flow.day = a.value; S.flow.time = null; S.flow.period = a.value ? S.flow.period : null; S.flow.showAll = false; }
+      else S.flow[a.field] = a.value;
+      cur.ents = {}; if (a.value != null) cur.ents[a.field] = a.value;
+      S.flow.step = null;
+      return promptBook();
+  }
+  return greeting();
+}
+function onForm(kind, data) {
+  cur.note = 'Form submitted. Fields were validated in the browser before this step ran.';
+  if (data === null) { S.flow = null; cur.intent = kind === 'book' ? 'book' : 'handover'; return { text: T('aborted') }; }
+  if (!S.flow) return { text: T('aborted') };
+  if (kind === 'book' && S.flow.type === 'book') return doBook(data);
+  if (S.flow.type === 'contact') return doContact(data);
+  return { text: T('aborted') };
+}
+
+/* =====================================================================
+   9. Chat interface
+   ===================================================================== */
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var chatEl = $('#chat'), logEl = $('#log'), inputEl = $('#msgInput'), formSeq = 0;
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function wait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+/* Entry animations run once; the class is removed so they do not replay when a panel is re-shown. */
+function once(node, cls) { if (!reduced) setTimeout(function () { node.classList.remove(cls); }, 900); }
+function scrollDown() { logEl.scrollTop = logEl.scrollHeight; }
+function setBusy(b) { chatEl.dataset.busy = b ? 'true' : 'false'; $('.send', chatEl).disabled = b; }
+
+function addUser(text) {
+  $$('.chips', logEl).forEach(function (c) { c.remove(); });
+  var m = el('div', 'msg user' + (reduced ? '' : ' enter'));
+  m.appendChild(el('div', 'bubble', text));
+  logEl.appendChild(m); once(m, 'enter'); scrollDown();
+}
+
+function stream(node, text) {
+  if (reduced) { node.textContent = text; return Promise.resolve(); }
+  var parts = text.split(/(\s+)/), i = 0, step = Math.max(1, Math.ceil(parts.length / 45));
+  return new Promise(function (res) {
+    (function tick() {
+      i = Math.min(parts.length, i + step);
+      node.textContent = parts.slice(0, i).join('');
+      scrollDown();
+      if (i < parts.length) setTimeout(tick, 22); else res();
+    })();
+  });
+}
+
+function addBot(reply, turnIdx) {
+  var m = el('div', 'msg bot' + (reduced ? '' : ' enter'));
+  var bubble = el('div', 'bubble');
+  var visual = el('span'); visual.setAttribute('aria-hidden', 'true');
+  var spoken = el('span', 'sr', reply.text);
+  bubble.appendChild(visual); bubble.appendChild(spoken);
+  bubble.dataset.text = reply.text;
+  m.appendChild(bubble); logEl.appendChild(m); once(m, 'enter');
+  return stream(visual, reply.text).then(function () {
+    if (reply.card) {
+      var dl = el('dl', 'card' + (reply.card.cancelled ? ' cancelled' : ''));
+      reply.card.rows.forEach(function (r) { var d = el('div'); d.appendChild(el('dt', null, r[0])); d.appendChild(el('dd', null, r[1])); dl.appendChild(d); });
+      m.appendChild(dl);
+    }
+    if (reply.form) m.appendChild(buildForm(reply.form));
+    if (reply.chips && reply.chips.length) {
+      var wrap = el('div', 'chips');
+      reply.chips.forEach(function (c) {
+        var b = el('button', 'chip', c.label); b.type = 'button';
+        b.addEventListener('click', function () { submit({ action: c.action, label: c.label }); });
+        wrap.appendChild(b);
+      });
+      m.appendChild(wrap);
+    }
+    if (turnIdx != null) {
+      var why = el('button', 'why', T('why')); why.type = 'button';
+      why.addEventListener('click', function () { showTurn(turnIdx); selectTab('trace'); setView('desk'); });
+      m.appendChild(why);
+    }
+    scrollDown();
+    var first = reply.form && $('.cform input', m);
+    if (first && window.matchMedia && matchMedia('(pointer: fine)').matches) first.focus({ preventScroll: true });
+  });
+}
+
+function buildForm(spec) {
+  var id = 'f' + (++formSeq), isBook = spec.kind === 'book', c = S.contact || {};
+  var form = el('form', 'cform'); form.noValidate = true; form.dataset.kind = spec.kind;
+  function field(name, label, type, value, opts) {
+    opts = opts || {};
+    var w = el('div', 'field'), l = el('label'); l.htmlFor = id + '-' + name; l.textContent = label + ' ';
+    if (opts.optional) l.appendChild(el('span', 'opt', T('f_optional')));
+    var inp = type === 'textarea' ? el('textarea') : el('input');
+    if (type !== 'textarea') inp.type = type;
+    inp.id = id + '-' + name; inp.name = name; inp.value = value || '';
+    if (opts.auto) inp.autocomplete = opts.auto;
+    if (opts.mode) inp.inputMode = opts.mode;
+    if (!opts.optional) inp.required = true;
+    inp.setAttribute('aria-describedby', id + '-' + name + '-err');
+    var e = el('p', 'err'); e.id = id + '-' + name + '-err'; e.hidden = true;
+    w.appendChild(l); w.appendChild(inp); w.appendChild(e); form.appendChild(w);
+    inp.addEventListener('blur', function () { if (inp.value.trim()) check(inp); });
+    /* Clear an error as soon as the value becomes valid, so the layout never shifts under a click. */
+    inp.addEventListener('input', function () { if (inp.getAttribute('aria-invalid') === 'true') check(inp); });
+    return inp;
+  }
+  var fName = field('name', T('f_name'), 'text', c.name, { auto: 'name' });
+  var fPhone = field('phone', T('f_phone'), 'tel', c.phone, { auto: 'tel', mode: 'tel' });
+  var fEmail = field('email', T('f_email'), 'email', c.email, { auto: 'email', mode: 'email', optional: !isBook });
+  var fNote = isBook ? null : field('note', T('f_note'), 'textarea', spec.note, {});
+  var rules = {
+    name: function (v) { return /^[^\d\s]{2,}(\s+[^\d\s]{2,})+$/.test(v) ? '' : T('e_name'); },
+    phone: function (v) { var d = v.replace(/\D/g, ''); return d.length >= 7 && d.length <= 15 && /^[\d\s()+.-]+$/.test(v) ? '' : T('e_phone'); },
+    email: function (v) { if (!v && !isBook) return ''; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : T('e_email'); },
+    note: function (v) { return v.length >= 3 ? '' : T('e_note'); }
+  };
+  function check(inp) {
+    var msg = rules[inp.name](inp.value.trim()), e = $('#' + inp.id + '-err', form);
+    inp.setAttribute('aria-invalid', msg ? 'true' : 'false'); e.textContent = msg; e.hidden = !msg;
+    return !msg;
+  }
+  var actions = el('div', 'form-actions');
+  var ok = el('button', 'btn primary', T(isBook ? 'f_book' : 'f_send')); ok.type = 'submit';
+  var no = el('button', 'btn ghost', T('f_later')); no.type = 'button';
+  actions.appendChild(ok); actions.appendChild(no); form.appendChild(actions);
+  form.appendChild(el('p', 'form-note', T('f_demo')));
+  function lock() { $$('input,textarea,button', form).forEach(function (x) { x.disabled = true; }); form.classList.add('done'); }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (chatEl.dataset.busy === 'true') return;
+    var inputs = [fName, fPhone, fEmail].concat(fNote ? [fNote] : []);
+    var bad = inputs.filter(function (i) { return !check(i); });
+    if (bad.length) { bad[0].focus(); return; }
+    var data = { name: fName.value.trim().replace(/\s+/g, ' '), phone: fPhone.value.trim(), email: fEmail.value.trim(), note: fNote ? fNote.value.trim() : '' };
+    lock();
+    submit({ form: spec.kind, data: data, label: T('submitted') });
+  });
+  no.addEventListener('click', function () { if (chatEl.dataset.busy === 'true') return; lock(); submit({ form: spec.kind, data: null, label: T('f_later') }); });
+  return form;
+}
+
+function submit(inp) {
+  if (chatEl.dataset.busy === 'true') return;
+  setBusy(true);
+  addUser(inp.text || inp.label);
+  var reply = respond(inp), idx = turns.length - 1;
+  var typing = el('div', 'msg bot'); var tb = el('div', 'bubble typing'); tb.setAttribute('aria-hidden', 'true');
+  tb.innerHTML = '<i></i><i></i><i></i>'; typing.appendChild(tb);
+  logEl.appendChild(typing); scrollDown();
+  wait(reduced ? 0 : 420 + Math.min(480, reply.text.length * 2)).then(function () {
+    typing.remove();
+    showTurn(idx, true); renderCalendar(); renderCrm(); renderKb();
+    if ($('#app').dataset.view !== 'desk') $('#deskDot').hidden = false;
+    return addBot(reply, idx);
+  }).then(function () { setBusy(false); });
+}
+
+$('#composer').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var v = inputEl.value.trim();
+  if (!v || chatEl.dataset.busy === 'true') return;
+  inputEl.value = '';
+  submit({ text: v });
+});
+$('#siteCta').addEventListener('click', function () { submit({ action: { t: 'start', flow: 'book', preset: {} }, label: T('c_book') }); inputEl.focus({ preventScroll: true }); });
+
+function startConversation() {
+  logEl.innerHTML = '';
+  S.flow = null;
+  cur = { tools: [], records: [] };
+  addBot(greeting(), null);
+}
+
+/* =====================================================================
+   10. Inspector panels
+   ===================================================================== */
+var panelTrace = $('#panel-trace'), panelCal = $('#panel-cal'), panelCrm = $('#panel-crm'), panelKb = $('#panel-kb');
+
+function highlight(text, stems) {
+  return esc(text).replace(/[A-Za-z\u00C0-\u00FF0-9]+/g, function (w) {
+    var n = norm(w);
+    return !STOP.has(n) && stems.has(stem(n)) ? '<mark>' + w + '</mark>' : w;
+  });
+}
+function fmtVal(k, v) {
+  if (k === 'day') return fmtDay(v, 'en');
+  if (k === 'time') return fmtTime(v, 'en');
+  if (k === 'service') return SVC[v] ? SVC[v].name.en : v;
+  if (k === 'period') return v === 'am' ? 'morning' : 'afternoon';
+  return v;
+}
+
+function showTurn(i, animate) {
+  viewTurn = i;
+  var t = turns[i];
+  if (!t) {
+    panelTrace.innerHTML = '<div class="empty"><b>Nothing to show yet</b>Send a message on the left, or tap one of the suggested questions. Each reply is broken down here in four steps.' +
+      '<ol><li>Understand: which intent the message matches, and any service, day or time it mentions.</li><li>Read: the knowledge base passages that scored highest, with the matched words marked.</li><li>Act: the tool that ran, such as checking the diary or booking a slot.</li><li>Save: the CRM record and calendar slot that were written.</li></ol></div>';
+    return;
+  }
+  var h = '<div class="turnbar"><div><small>Message ' + t.n + ' of ' + turns.length + ', via ' + (t.channel === 'wa' ? 'WhatsApp' : 'website chat') + ', ' + (t.hours === 'open' ? 'clinic open' : 'after hours') + ', reply in ' + (t.lang === 'es' ? 'Spanish' : 'English') + '</small><q>' + esc(t.user) + '</q></div>' +
+    '<div class="turn-nav"><button type="button" id="prevTurn" aria-label="Previous message"' + (i === 0 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+    '<button type="button" id="nextTurn" aria-label="Next message"' + (i === turns.length - 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>';
+
+  h += '<ol class="steps' + (animate && !reduced ? ' animate' : '') + '">';
+
+  /* Step 1: understand */
+  h += '<li class="step" data-n="1" data-step="intent"><h3>Understand <span>the message</span></h3><div class="step-body">';
+  h += '<p class="intent-name" data-intent="' + t.intent + '">' + INTENT_LABEL[t.intent] + '</p>';
+  if (t.via === 'text') {
+    if (t.scores.length) {
+      var max = Math.max(ACTION_MIN, t.scores[0].score);
+      h += '<div class="bars">' + t.scores.map(function (s, k) {
+        return '<div class="bar-row' + (k === 0 ? ' top' : '') + '"><span>' + INTENT_LABEL[s.id] + '</span><span class="bar"><i style="--v:' + Math.min(1, s.score / max).toFixed(3) + '"></i></span><span class="num">' + s.score.toFixed(1) + '</span></div>';
+      }).join('') + '</div>';
+      h += '<p class="verdict">Rule score. An action intent needs ' + ACTION_MIN.toFixed(1) + ' or more; anything lower is treated as a question for the knowledge base.</p>';
+    } else {
+      h += '<p class="verdict">No action intent matched, so the message was treated as a question.</p>';
+    }
+  }
+  var ek = Object.keys(t.ents || {});
+  if (ek.length) h += '<div class="tags">' + ek.map(function (k) { return '<span class="tag"><b>' + k + '</b> ' + esc(fmtVal(k, t.ents[k])) + '</span>'; }).join('') + '</div>';
+  if (t.note) h += '<p class="muted">' + esc(t.note) + '</p>';
+  h += '</div></li>';
+
+  /* Step 2: read */
+  var r = t.retrieval;
+  h += '<li class="step' + (r ? '' : ' idle') + '" data-n="2" data-step="retrieval"><h3>Read <span>the knowledge base</span></h3><div class="step-body">';
+  if (!r) {
+    h += '<p class="muted">Not needed for this message.</p>';
+  } else {
+    var q = r.query;
+    h += '<div class="tags">' + q.terms.filter(function (x) { return !x.weak; }).map(function (x) { return '<span class="tag">' + esc(x.stem) + '</span>'; }).join('') +
+      q.expanded.map(function (x) { return '<span class="tag syn">' + esc(x.from) + ' \u2192 ' + esc(x.to.join(', ')) + '</span>'; }).join('') +
+      q.dropped.slice(0, 8).map(function (x) { return '<span class="tag drop">' + esc(x) + '</span>'; }).join('') + '</div>';
+    var stems = new Set();
+    r.ranked.forEach(function (x) { x.hit.forEach(function (s) { stems.add(s); }); });
+    var usedIds = r.used.map(function (u) { return u.doc.id; });
+    var topS = r.ranked.length ? r.ranked[0].score : 1;
+    if (!r.ranked.length) h += '<p class="muted">No passage shares a single meaningful word with this message.</p>';
+    h += r.ranked.slice(0, 3).map(function (x) {
+      var used = usedIds.indexOf(x.doc.id) > -1;
+      return '<article class="passage' + (used ? ' used' : '') + '" data-doc="' + x.doc.id + '"><header><h4>' + esc(x.doc.title[t.lang]) + '</h4><span class="flag' + (used ? '' : ' off') + '">' + (used ? 'Used in the reply' : 'Read, not used') + '</span></header>' +
+        '<p>' + highlight(x.doc.text[t.lang], stems) + '</p>' +
+        '<div class="bar-row"><span class="bar"><i style="--v:' + (x.score / topS).toFixed(3) + '"></i></span><span class="num">' + x.score.toFixed(2) + '</span></div></article>';
+    }).join('');
+    if (r.forced) {
+      h += '<p class="verdict">Policy passage attached by rule for this intent. Scored ' + r.scanned + ' passages in ' + r.ms.toFixed(1) + ' ms.</p>';
+    } else if (r.accepted) {
+      h += '<p class="verdict" data-verdict="answer"><b>Answered from the knowledge base.</b> Best score ' + r.topScore.toFixed(2) + ' (needs ' + MIN_SCORE.toFixed(1) + '), ' + Math.round(r.coverage * 100) + '% of the question\u2019s key words matched (needs ' + Math.round(MIN_COVERAGE * 100) + '%). Scored ' + r.scanned + ' passages in ' + r.ms.toFixed(1) + ' ms.</p>';
+    } else {
+      h += '<p class="verdict no" data-verdict="unknown"><b>Not confident enough to answer.</b> Best score ' + r.topScore.toFixed(2) + ' (needs ' + MIN_SCORE.toFixed(1) + '), ' + Math.round(r.coverage * 100) + '% of key words matched (needs ' + Math.round(MIN_COVERAGE * 100) + '%). The assistant said it does not know and offered a person instead of guessing.</p>';
+    }
+  }
+  h += '</div></li>';
+
+  /* Step 3: act */
+  h += '<li class="step' + (t.tools.length ? '' : ' idle') + '" data-n="3" data-step="tools"><h3>Act <span>with a tool</span></h3><div class="step-body">';
+  if (!t.tools.length) h += '<p class="muted">No tool was needed.</p>';
+  h += t.tools.map(function (c) {
+    return '<div class="call" data-tool="' + c.name + '"><div class="call-name">' + c.name + '<span>tool call</span></div><dl class="kv">' +
+      Object.keys(c.args).map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(c.args[k]) + '</dd></div>'; }).join('') +
+      '</dl><div class="call-result"><b>Result</b> ' + esc(c.result) + '</div></div>';
+  }).join('');
+  h += '</div></li>';
+
+  /* Step 4: save */
+  h += '<li class="step' + (t.records.length ? '' : ' idle') + '" data-n="4" data-step="records"><h3>Save <span>to CRM and calendar</span></h3><div class="step-body">';
+  if (!t.records.length) h += '<p class="muted">Nothing was written.</p>';
+  h += t.records.map(function (x) {
+    if (x.kind === 'crm') {
+      return '<div class="call" data-record="crm"><div class="call-name">CRM record ' + esc(x.rec.id) + '<span>' + x.change + '</span></div><dl class="kv">' +
+        '<div><dt>type</dt><dd>' + esc(x.rec.type) + '</dd></div><div><dt>name</dt><dd>' + esc(x.rec.name) + '</dd></div><div><dt>phone</dt><dd>' + esc(x.rec.phone) + '</dd></div>' +
+        (x.rec.email ? '<div><dt>email</dt><dd>' + esc(x.rec.email) + '</dd></div>' : '') +
+        '<div><dt>detail</dt><dd>' + esc(x.rec.detail) + '</dd></div><div><dt>status</dt><dd>' + esc(x.rec.status) + '</dd></div><div><dt>source</dt><dd>' + esc(x.rec.channel) + '</dd></div></dl></div>';
+    }
+    return '<div class="call" data-record="slot"><div class="call-name">Calendar slot<span>' + x.change + '</span></div><dl class="kv"><div><dt>date</dt><dd>' + fmtDay(x.day, 'en', true) + '</dd></div><div><dt>time</dt><dd>' + fmtTime(x.start, 'en') + ' to ' + fmtTime(x.start + x.dur, 'en') + '</dd></div></dl></div>';
+  }).join('');
+  if (t.records.length) h += '<p><button type="button" class="linkish" data-goto="crm">Open the CRM table</button> &nbsp; <button type="button" class="linkish" data-goto="cal">Open the calendar</button></p>';
+  h += '</div></li></ol>';
+
+  panelTrace.innerHTML = h;
+  panelTrace.scrollTop = 0;
+  if (animate) once($('.steps', panelTrace), 'animate');
+  var p = $('#prevTurn'), n = $('#nextTurn');
+  if (p) p.addEventListener('click', function () { showTurn(viewTurn - 1); $('#prevTurn').disabled || $('#prevTurn').focus(); });
+  if (n) n.addEventListener('click', function () { showTurn(viewTurn + 1); $('#nextTurn').disabled || $('#nextTurn').focus(); });
+  $$('[data-goto]', panelTrace).forEach(function (b) { b.addEventListener('click', function () { selectTab(b.dataset.goto); }); });
+}
+
+function renderCalendar() {
+  var days = bookableDays(), rows = [];
+  for (var t = 480; t < 1080; t += SLOT) rows.push(t);
+  var mine = activeBookings().length;
+  var h = '<p class="panel-lede">The clinic diary for the next seven days. The assistant only offers outlined slots, and a slot you book here turns yellow and stops being offered.</p>' +
+    '<div class="legend"><span><i class="open"></i>Open</span><span><i class="taken"></i>Taken (sample bookings)</span><span><i class="mine"></i>Booked in this demo</span><span><i class="shut"></i>Closed</span></div>' +
+    '<div class="cal-wrap"><table class="cal"><caption class="sr">Appointment slots by day and time. ' + mine + ' booked in this demo.</caption><thead><tr><th scope="col"><span class="sr">Time</span></th>' +
+    days.map(function (d) { var p = fmtDay(d.key, 'en').replace(',', '').split(' '); return '<th scope="col"><b>' + p[0] + '</b>' + p[2] + '</th>'; }).join('') + '</tr></thead><tbody>';
+  rows.forEach(function (t) {
+    h += '<tr><th scope="row">' + (t % 60 === 0 ? fmtTime(t, 'en').replace(':00', '') : '<span class="sr">' + fmtTime(t, 'en') + '</span>') + '</th>';
+    days.forEach(function (d) {
+      var inDay = daySlots(d.key).indexOf(t) > -1, b = inDay && bookedBy(d.key, t);
+      var st = !inDay ? 'shut' : b ? 'mine' : seedTaken(d.key, t) ? 'taken' : 'open';
+      var label = { shut: 'closed', mine: 'booked in this demo', taken: 'taken', open: 'open' }[st];
+      h += '<td class="' + st + '" data-day="' + d.key + '" data-min="' + t + '" data-state="' + st + '" title="' + fmtDay(d.key, 'en') + ' ' + fmtTime(t, 'en') + ': ' + label + (b ? ' (' + b.code + ')' : '') + '"><span class="sr">' + label + '</span></td>';
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div>';
+  panelCal.innerHTML = h;
+}
+
+function csv() {
+  var cols = ['id', 'type', 'name', 'phone', 'email', 'detail', 'status', 'channel', 'created'];
+  var q = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return [cols.join(',')].concat(S.crm.map(function (r) { return cols.map(function (c) { return q(r[c]); }).join(','); })).join('\n');
+}
+var exportOpen = false, lastCrmCount = 0;
+function renderCrm() {
+  $('#crmCount').textContent = S.crm.length;
+  if (!S.crm.length) {
+    panelCrm.innerHTML = '<div class="empty"><b>No records yet</b>Book a visit or ask for a call back in the chat. The contact appears here the moment the assistant saves it, ready to sync to a real CRM.</div>';
+    lastCrmCount = 0; return;
+  }
+  var fresh = S.crm.length > lastCrmCount; lastCrmCount = S.crm.length;
+  var h = '<p class="panel-lede">Contacts the assistant has saved. They are kept only in this browser.</p><table class="crm"><thead><tr><th scope="col">Contact</th><th scope="col">Type</th><th scope="col">Detail</th><th scope="col">Status</th></tr></thead><tbody>' +
+    S.crm.map(function (r, i) {
+      return '<tr data-id="' + r.id + '"' + (fresh && i === 0 && !reduced ? ' class="fresh"' : '') + '><td>' + esc(r.name) + '<small>' + esc(r.phone) + (r.email ? ', ' + esc(r.email) : '') + '</small></td><td>' + esc(r.type) + '<small>' + esc(r.channel) + '</small></td><td>' + esc(r.detail) + '</td><td><span class="status s-' + r.status.toLowerCase() + '">' + esc(r.status) + '</span></td></tr>';
+    }).join('') + '</tbody></table>' +
+    '<div class="crm-actions"><button type="button" class="btn ghost" id="exportBtn" aria-expanded="' + exportOpen + '" aria-controls="exportBox">' + (exportOpen ? 'Hide CSV export' : 'Show CSV export') + '</button></div>' +
+    '<div class="export" id="exportBox"' + (exportOpen ? '' : ' hidden') + '><label for="csvOut">CSV export. Select all and copy, or use the button.</label><textarea id="csvOut" readonly spellcheck="false">' + esc(csv()) + '</textarea>' +
+    '<div class="crm-actions"><button type="button" class="btn ghost" id="copyBtn">Copy CSV</button><span class="copied" id="copyMsg" role="status"></span></div></div>';
+  panelCrm.innerHTML = h;
+  $('#exportBtn').addEventListener('click', function () { exportOpen = !exportOpen; renderCrm(); $('#exportBtn').focus(); });
+  $('#copyBtn').addEventListener('click', function () {
+    var ta = $('#csvOut'), msg = $('#copyMsg');
+    var done = function (ok) { msg.textContent = ok ? 'Copied to clipboard.' : 'Copy is blocked here. The text is selected, press Ctrl or Cmd + C.'; };
+    ta.focus(); ta.select();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { done(false); });
+      else done(document.execCommand('copy'));
+    } catch (e) { done(false); }
+  });
+}
+
+var kbQuery = '';
+function renderKb(keepFocus) {
+  var last = turns[viewTurn] && turns[viewTurn].retrieval, usedIds = last ? last.used.map(function (u) { return u.doc.id; }) : [];
+  var list, stems = new Set();
+  if (kbQuery.trim()) {
+    list = retrieveAll(kbQuery).map(function (x) { x.hit.forEach(function (s) { stems.add(s); }); return { doc: x.doc, score: x.score }; });
+  } else {
+    list = KB.map(function (d) { return { doc: d, score: null }; });
+  }
+  var items = list.map(function (x) {
+    var used = usedIds.indexOf(x.doc.id) > -1;
+    return '<article class="passage' + (used ? ' used' : '') + '"><header><h4>' + esc(x.doc.title[S.lang]) + '</h4>' + (x.score != null ? '<span class="flag off num">' + x.score.toFixed(2) + '</span>' : used ? '<span class="flag">Used in the selected reply</span>' : '') + '</header><p>' + highlight(x.doc.text[S.lang], stems) + '</p></article>';
+  }).join('');
+  if (!keepFocus) {
+    panelKb.innerHTML = '<p class="panel-lede">The ' + KB.length + ' passages the assistant is allowed to answer from. In production this is your own website, policies and price rules.</p>' +
+      '<div class="kb-search"><label for="kbInput">Try the search engine directly</label><input id="kbInput" type="search" placeholder="e.g. nervous about the dentist" value="' + esc(kbQuery) + '"></div><div class="kb-list" id="kbList" aria-live="polite"></div>';
+    $('#kbInput').addEventListener('input', function (e) { kbQuery = e.target.value; renderKb(true); });
+  }
+  $('#kbList').innerHTML = items || '<p class="empty">No passage matches those words. In the chat, the assistant would say it does not know and offer a person.</p>';
+}
+function retrieveAll(text) {
+  var q = analyse(text);
+  return INDEX.docs.map(function (entry) {
+    var score = 0, hit = new Set();
+    q.terms.forEach(function (term) {
+      var own = term.weak ? 0 : bm25(entry, term.stem), alt = 0;
+      term.alts.forEach(function (a) { var s = bm25(entry, a) * 0.6; if (s > 0) { hit.add(a); alt = Math.max(alt, s); } });
+      if (own > 0) hit.add(term.stem);
+      score += Math.max(own, alt);
+    });
+    return { doc: entry.doc, score: score, hit: hit };
+  }).filter(function (r) { return r.score > 0; }).sort(function (a, b) { return b.score - a.score; });
+}
+
+/* ----- tabs ----- */
+var TABS = ['trace', 'cal', 'crm', 'kb'];
+function selectTab(name, focus) {
+  TABS.forEach(function (t) {
+    var on = t === name, tab = $('#tab-' + t);
+    tab.setAttribute('aria-selected', on ? 'true' : 'false'); tab.tabIndex = on ? 0 : -1;
+    $('#panel-' + t).hidden = !on;
+    if (on && focus) tab.focus();
+  });
+  if (name === 'kb') renderKb();
+}
+TABS.forEach(function (t, i) {
+  var tab = $('#tab-' + t);
+  tab.addEventListener('click', function () { selectTab(t); });
+  tab.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (e.key === 'Home') { e.preventDefault(); selectTab(TABS[0], true); }
+    else if (e.key === 'End') { e.preventDefault(); selectTab(TABS[TABS.length - 1], true); }
+    else if (d) { e.preventDefault(); selectTab(TABS[(i + d + TABS.length) % TABS.length], true); }
+  });
+});
+
+/* =====================================================================
+   11. Page controls
+   ===================================================================== */
+function setView(v) {
+  $('#app').dataset.view = v;
+  $$('.viewswitch button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === v ? 'true' : 'false'); });
+  if (v === 'desk') $('#deskDot').hidden = true;
+}
+$$('.viewswitch button').forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
+
+function mountChat() {
+  $('#stage').dataset.channel = S.channel;
+  $(S.channel === 'wa' ? '#slotWa' : '#slotWeb').appendChild(chatEl);
+  scrollDown();
+}
+function refreshStatus() {
+  $$('[data-status]').forEach(function (n) { n.textContent = T(S.hours === 'open' ? 'status_open' : 'status_closed'); });
+  inputEl.placeholder = T('placeholder');
+}
+$$('input[name="channel"]').forEach(function (r) { r.addEventListener('change', function () { S.channel = r.value; mountChat(); }); });
+$$('input[name="hours"]').forEach(function (r) { r.addEventListener('change', function () { S.hours = r.value; refreshStatus(); if (!turns.length) startConversation(); }); });
+$$('input[name="lang"]').forEach(function (r) { r.addEventListener('change', function () {
+  S.lang = r.value; refreshStatus();
+  try { localStorage.setItem('afd.lang', S.lang); } catch (e) {}
+  if (!turns.length) startConversation();
+  if (!panelKb.hidden) renderKb();
+}); });
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  var dark = t === 'dark';
+  $('#themeLabel').textContent = dark ? 'Light' : 'Dark';
+  $('#themeBtn').setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+}
+$('#themeBtn').addEventListener('click', function () {
+  var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(t);
+  try { localStorage.setItem('afd.theme', t); } catch (e) {}
+});
+
+$('#resetBtn').addEventListener('click', function () {
+  if (chatEl.dataset.busy === 'true') return;
+  S.bookings = []; S.crm = []; S.seq = 1001; S.contact = null; S.flow = null; turns = []; viewTurn = -1; exportOpen = false; kbQuery = '';
+  save(); showTurn(-1); renderCalendar(); renderCrm(); selectTab('trace'); startConversation();
+});
+
+/* Disclosure bar: keep the page offset equal to its real height. */
+var notice = $('#notice');
+function syncBar() { document.documentElement.style.setProperty('--bar-h', notice.offsetHeight + 'px'); }
+$('#noticeBtn').addEventListener('click', function () {
+  var open = notice.classList.toggle('open');
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  this.textContent = open ? 'Hide' : 'About this demo';
+  syncBar();
+});
+if (window.ResizeObserver) new ResizeObserver(syncBar).observe(notice);
+window.addEventListener('resize', syncBar);
+
+/* ----- start ----- */
+load();
+try { var savedLang = localStorage.getItem('afd.lang'); if (savedLang === 'es') { S.lang = 'es'; $('input[name="lang"][value="es"]').checked = true; } } catch (e) {}
+applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+syncBar(); mountChat(); refreshStatus();
+showTurn(-1); renderCalendar(); renderCrm();
+startConversation();
+})();
+</script>
+</body>
+</html>

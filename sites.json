@@ -412,5 +412,32 @@
   "Six Dubai holiday homes, from a Burj Khalifa view apartment to a glass cabin in the Hatta mountains, brought to life in a scroll-driven 3D photo sequence. Each home has a full detail sheet: gallery, room specs, amenities, neighbourhood distances and house rules. Search by dates and guests, see the full price with cleaning, Tourism Dirham and VAT, pick nights on a live calendar, walk the cabin in a real 360° photo, and estimate what an owner's home could earn.",
   "Holiday-home operators lose about 15% of every booking to platform fees. A site that shows each home honestly, prices the whole stay up front and answers the practical questions gives guests a reason to book direct, and the income estimator brings in new owners.",
   "Instrument Serif with Onest; sand, oasis green and sun gold. Depth-3D photo sequence hero, line-by-line text reveals, home detail sheets with lightbox, real 360 cabin tour, live calendar pricing, owner estimator."
+ ],
+ [
+  "ai-front-desk",
+  "AI front desk that answers and books for a dental clinic",
+  "AI & automation",
+  "Dental",
+  "A clinic chat assistant on the website and in a WhatsApp-style view, with a live panel that shows every step: what it understood, which knowledge-base passages it used, the booking tool it called and the CRM record it wrote. Books, moves and cancels visits against real open slots, hands over to a person when it doesn't know, and replies in English or Spanish.",
+  "Zocdoc's data shows 48% of dental patients prefer to book between 5 p.m. and 9 a.m., when the office is closed. An assistant that answers from the clinic's own information and books real slots covers those hours without guessing.",
+  "Bricolage Grotesque + Instrument Sans; harbour teal and enamel. Production version: OpenAI or Claude with retrieval, WhatsApp Business API, n8n and the clinic's CRM."
+ ],
+ [
+  "lead-autopilot",
+  "Lead autopilot: website enquiry to CRM, reply and owner alert",
+  "AI & automation",
+  "HVAC",
+  "Send a test enquiry and watch a 12-step workflow run: validate and dedupe, enrich, score the lead, route it, write the CRM record, send a personalised email and SMS, alert the owner for hot leads and schedule follow-ups. Click any step to see its input and output. A CRM-down switch shows retries, a fallback queue and replay. Includes the importable n8n workflow.",
+  "Home service companies win the job that answers first. This workflow replies in seconds, keeps one clean record per customer and never loses a lead when the CRM is down.",
+  "Bricolage Grotesque + IBM Plex Mono; furnace red on warm grey. n8n workflow with 45 nodes, OpenAI classification with a rules fallback, Google Sheets fallback queue, Twilio and email."
+ ],
+ [
+  "docs-desk",
+  "Docs desk: answers from company documents with citations",
+  "AI & automation",
+  "Logistics",
+  "A private question-and-answer desk for a logistics company's policies. Answers quote the exact sentence and cite the document, the inspector shows how each passage was found and scored, out-of-scope questions are refused, and an evaluation tab runs a test set. Drop in your own .txt, .md or PDF files to try it.",
+  "Staff lose time hunting through handbooks and policy PDFs. A desk that only answers from the company's own documents, and shows where each answer came from, is something a team can trust.",
+  "Newsreader + Hanken Grotesk; ink and highlighter yellow. Hybrid keyword and vector search in the browser; production version adds OpenAI or Claude for written answers with the same citations."
  ]
 ]

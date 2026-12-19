@@ -6,6 +6,9 @@ Website, web app and AI concepts for small businesses, organised by industry. Ev
 
 | Project | Industry | Tier | Demo |
 |---|---|---|---|
+| [AI front desk that answers and books for a dental clinic](sites/ai-front-desk/) | Dental | AI & automation | [Live demo](https://calvyrn.github.io/portfolio/sites/ai-front-desk/) |
+| [Lead autopilot: website enquiry to CRM, reply and owner alert](sites/lead-autopilot/) | HVAC | AI & automation | [Live demo](https://calvyrn.github.io/portfolio/sites/lead-autopilot/) |
+| [Docs desk: answers from company documents with citations](sites/docs-desk/) | Logistics | AI & automation | [Live demo](https://calvyrn.github.io/portfolio/sites/docs-desk/) |
 | [Architecture studio with a scroll-built 3D house](sites/architecture-studio/) | Architecture | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/architecture-studio/) |
 | [Car workshop with fixed prices and bay booking](sites/auto-service/) | Auto repair | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/auto-service/) |
 | [Paint protection studio with a photoreal 3D car](sites/detailing-studio/) | Automotive | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/detailing-studio/) |
@@ -54,6 +57,7 @@ Website, web app and AI concepts for small businesses, organised by industry. Ev
 | [Wedding photography studio](sites/wedding-photographer/) | Photography | Simple | [Live demo](https://calvyrn.github.io/portfolio/sites/wedding-photographer/) |
 
 **Tiers**
+- **AI & automation:** working AI assistants and workflows (chat and booking, lead handling, document Q&A) with every step visible.
 - **Simple:** fast one- or two-page sites with click-to-call, a clear offer and a short form.
 - **Medium:** sites with a working feature: online booking, ordering, intake, client portal or property search.
 - **High-end 3D:** interactive 3D and animation (Three.js, GSAP) for brands that want to stand out.
