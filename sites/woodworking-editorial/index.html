@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" class="no-js" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorrel &amp; Kerf Joinery | Custom kitchens, furniture, built-ins and doors</title>
+<meta name="description" content="We design and build kitchens, furniture, built-ins and doors in our own shop: solid hardwood, joinery you can see, and one small team from the first sketch to the last adjustment.">
+<meta name="theme-color" content="#ece8e1">
+<meta property="og:title" content="Sorrel &amp; Kerf Joinery | Custom kitchens, furniture, built-ins and doors">
+<meta property="og:description" content="We design and build kitchens, furniture, built-ins and doors in our own shop: solid hardwood, joinery you can see, and one small team from the first sketch to the last adjustment.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="preload" as="image" href="./img/plane-1440.webp" imagesrcset="./img/plane-800.webp 800w, ./img/plane-1440.webp 1440w" imagesizes="(min-width: 900px) 42vw, 100vw" fetchpriority="high">
+
+<link rel="stylesheet" href="./css/brand.css">
+<link rel="stylesheet" href="./css/site.css">
+<script type="application/json" id="brand-samples">[{"id":"sorrel","name":"Sorrel & Kerf","colorNames":{"primary":"Sorrel","accent":"Leaf","surface":"Bone"},"tokens":{"--primary":"#4a2620","--accent":"#93a05b","--surface":"#ece8e1","--text":"#1a1714","--on-primary":"#ece8e1","--on-accent":"#1a1714","--accent-text":"#586037","--accent-on-primary":"#93a05b","--muted":"#5d5a56","--surface-2":"#e2dcd5","--line":"#cac7c0","--primary-soft":"#d9d1ca","--primary-text":"#4a2620","--error":"#b3261e","--scrim":"rgba(20, 16, 12, 0.55)","--scheme":"light","--radius":"2px","--font-heading":"'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif","--font-body":"'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"}},{"id":"quillmoor","name":"Quillmoor Cabinetry","colorNames":{"primary":"Ink","accent":"Copper","surface":"Paper"},"tokens":{"--primary":"#1f2b47","--accent":"#c9803a","--surface":"#f1efe9","--text":"#15171c","--on-primary":"#f1efe9","--on-accent":"#15171c","--accent-text":"#8d5a29","--accent-on-primary":"#cc8644","--muted":"#5b5c5e","--surface-2":"#e4e3df","--line":"#ceccc8","--primary-soft":"#d8d7d6","--primary-text":"#1f2b47","--error":"#b3261e","--scrim":"rgba(20, 16, 12, 0.55)","--scheme":"light","--radius":"2px","--font-heading":"'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif","--font-body":"'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"}},{"id":"emberline","name":"Emberline Turning","colorNames":{"primary":"Ash","accent":"Patina","surface":"Charcoal"},"tokens":{"--primary":"#d8c7a6","--accent":"#7fb09e","--surface":"#171614","--text":"#ece6da","--on-primary":"#171614","--on-accent":"#171614","--accent-text":"#7fb09e","--accent-on-primary":"#40584f","--muted":"#a8a39b","--surface-2":"#23211d","--line":"#393734","--primary-soft":"#2e2b26","--primary-text":"#d8c7a6","--error":"#ce726d","--scrim":"rgba(0, 0, 0, 0.6)","--scheme":"dark","--radius":"2px","--font-heading":"'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif","--font-body":"'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"}}]</script>
+<script src="./js/theme-boot.js"></script>
+<script defer src="./vendor/lenis.min.js"></script>
+<script defer src="./vendor/gsap.min.js"></script>
+<script defer src="./vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="./js/site.js"></script>
+</head>
+<body class="page-home" data-page="home" data-default-name="Sorrel &amp; Kerf">
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar" role="note"><span>Sample site for a fictional shop. Concept, design and build by Calvyrn. The quote form does not send.</span></div>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Sorrel &amp; Kerf, home">
+      <span class="brand-mark" data-brand-mark><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <path pathLength="1" d="M36.5 6.4A26 26 0 1 1 27.5 6.4"/>
+  <path pathLength="1" d="M32 2V20"/>
+  <path pathLength="1" d="M32 24C40 28 45 34 42 42C40 47 35 49 32 50C29 49 24 47 22 42C19 34 24 28 32 24Z" style="fill:var(--accent);stroke:var(--primary-text)"/>
+  <path pathLength="1" d="M32 26V58"/>
+  <path pathLength="1" d="M32 36L38 31M32 43L37 39M32 36L26 31M32 43L27 39"/>
+</svg></span>
+      <span class="brand-text"><span class="brand-name" data-brand-name>Sorrel &amp; Kerf</span><span class="brand-tag">Joinery and furniture</span></span>
+    </a>
+    <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+      <ul>
+        
+        <li><a href="./" aria-current="page">Home</a></li>
+        
+        <li><a href="./about/">About</a></li>
+        
+        <li><a href="./work/">Work</a></li>
+        
+        <li><a href="./services/">Services</a></li>
+        
+        <li class="nav-cta-item"><a class="btn btn-solid nav-cta" href="./contact/">Start a quote</a></li>
+      </ul>
+      <p class="nav-contact"><a href="tel:+18455550182">(845) 555-0182</a><br><a href="mailto:studio@example.com">studio@example.com</a></p>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span class="menu-label">Menu</span>
+    </button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+
+<div class="intro" data-intro>
+  <div class="intro-center" aria-hidden="true">
+    <div class="intro-mark"><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <path pathLength="1" d="M36.5 6.4A26 26 0 1 1 27.5 6.4"/>
+  <path pathLength="1" d="M32 2V20"/>
+  <path pathLength="1" d="M32 24C40 28 45 34 42 42C40 47 35 49 32 50C29 49 24 47 22 42C19 34 24 28 32 24Z" style="fill:var(--accent);stroke:var(--primary-text)"/>
+  <path pathLength="1" d="M32 26V58"/>
+  <path pathLength="1" d="M32 36L38 31M32 43L37 39M32 36L26 31M32 43L27 39"/>
+</svg></div>
+    <p class="intro-name">Sorrel &amp; Kerf</p>
+    <ul class="intro-swatches">
+      <li style="--c: var(--primary)"><i></i><span data-swatch-name="primary">Sorrel</span><code data-swatch-hex="--primary">#4a2620</code></li>
+      <li style="--c: var(--accent)"><i></i><span data-swatch-name="accent">Leaf</span><code data-swatch-hex="--accent">#93a05b</code></li>
+      <li style="--c: var(--surface)"><i></i><span data-swatch-name="surface">Bone</span><code data-swatch-hex="--surface">#ece8e1</code></li>
+    </ul>
+  </div>
+  <div class="intro-bloom" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <button class="intro-skip" type="button" data-intro-skip>Skip intro</button>
+</div>
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <p class="hero-kicker">Kitchens, furniture, built-ins and doors, made in the Hudson Valley</p>
+    <h1 class="hero-title rise" id="hero-h" data-rise><span class="line"><span class="line-in">Drawn for the room.</span></span><span class="line"><span class="line-in">Built at the bench.</span></span></h1>
+    <figure class="hero-fig">
+      <div class="hero-img-wrap" data-hero-img><img src="./img/plane-1440.webp" srcset="./img/plane-800.webp 800w, ./img/plane-1440.webp 1440w" sizes="(min-width: 900px) 42vw, 100vw" alt="A woodworker marks a line on a board with a pencil, surrounded by plane shavings" width="1440" height="960" fetchpriority="high" decoding="async"></div>
+      <figcaption><span class="fig-no">Fig. 1</span> Marking the shoulder of a tenon before the first cut.</figcaption>
+    </figure>
+    <div class="hero-foot">
+      <p class="lead">We design and build kitchens, furniture, built-ins and doors in our own shop: solid hardwood, joinery you can see, and one small team from the first sketch to the last adjustment.</p>
+      <div class="ctas">
+        <a class="btn btn-solid" href="./contact/">Start a quote</a>
+        <a class="btn btn-line" href="./work/">See selected work</a>
+      </div>
+    </div>
+    <nav class="hero-index" aria-label="Services">
+      <ol>
+        <li><a href="./services/#kitchens"><span class="idx">01</span>Kitchens</a></li><li><a href="./services/#furniture"><span class="idx">02</span>Furniture</a></li><li><a href="./services/#built-ins"><span class="idx">03</span>Built-ins</a></li><li><a href="./services/#doors"><span class="idx">04</span>Doors</a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="mark-sec" aria-labelledby="mark-h">
+  <div class="wrap mark-grid">
+    <div class="mark-art" data-draw>
+      <svg class="mark-guides" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <circle cx="32" cy="32" r="26" pathLength="1"/><circle cx="32" cy="32" r="13" pathLength="1"/>
+        <path d="M0 32H64M32 0V64M6 6L58 58M58 6L6 58" pathLength="1"/>
+      </svg>
+      <div class="mark-big" data-brand-mark><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <path pathLength="1" d="M36.5 6.4A26 26 0 1 1 27.5 6.4"/>
+  <path pathLength="1" d="M32 2V20"/>
+  <path pathLength="1" d="M32 24C40 28 45 34 42 42C40 47 35 49 32 50C29 49 24 47 22 42C19 34 24 28 32 24Z" style="fill:var(--accent);stroke:var(--primary-text)"/>
+  <path pathLength="1" d="M32 26V58"/>
+  <path pathLength="1" d="M32 36L38 31M32 43L37 39M32 36L26 31M32 43L27 39"/>
+</svg></div>
+    </div>
+    <div class="mark-copy">
+      <p class="label"><span class="label-no">§</span> The mark</p>
+      <h2 class="h2" id="mark-h">Everything here starts from one small drawing.</h2>
+      <p>Our mark is a sorrel leaf, which grows along the creek behind the shop, set inside a saw kerf: the thin gap a blade leaves in a board.</p><p>The colors on every page come straight from it. Sorrel for the outline, leaf green for the fill, bone for the paper we draw on.</p>
+      <ul class="swatches">
+        <li style="--c: var(--primary)"><i></i><span class="sw-name" data-swatch-name="primary">Sorrel</span><code data-swatch-hex="--primary">#4a2620</code></li>
+        <li style="--c: var(--accent)"><i></i><span class="sw-name" data-swatch-name="accent">Leaf</span><code data-swatch-hex="--accent">#93a05b</code></li>
+        <li style="--c: var(--surface)"><i></i><span class="sw-name" data-swatch-name="surface">Bone</span><code data-swatch-hex="--surface">#ece8e1</code></li>
+      </ul>
+      
+      <div class="mark-demo">
+        <p class="mark-demo-h"><strong>Demo tool:</strong> pick a sample logo and the whole site re-themes around it.</p>
+        
+<div class="bp bp-compact" data-brand-preview>
+  <div class="bp-chips" role="group" aria-label="Sample logos">
+    
+    <button type="button" class="bp-chip" data-sample="sorrel" aria-pressed="true" style="--primary:#4a2620;--primary-text:#4a2620;--accent:#93a05b;--surface:#ece8e1;--text:#1a1714;--line:#cac7c0;--muted:#5d5a56">
+      <span class="bp-mark"><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <path pathLength="1" d="M36.5 6.4A26 26 0 1 1 27.5 6.4"/>
+  <path pathLength="1" d="M32 2V20"/>
+  <path pathLength="1" d="M32 24C40 28 45 34 42 42C40 47 35 49 32 50C29 49 24 47 22 42C19 34 24 28 32 24Z" style="fill:var(--accent);stroke:var(--primary-text)"/>
+  <path pathLength="1" d="M32 26V58"/>
+  <path pathLength="1" d="M32 36L38 31M32 43L37 39M32 36L26 31M32 43L27 39"/>
+</svg></span>
+      <span class="bp-text">
+        <span class="bp-name">Sorrel &amp; Kerf</span>
+        
+        <span class="bp-swatches" aria-hidden="true"><i style="background:#4a2620"></i><i style="background:#93a05b"></i><i style="background:#ece8e1"></i></span>
+      </span>
+    </button>
+    
+    <button type="button" class="bp-chip" data-sample="quillmoor" aria-pressed="false" style="--primary:#1f2b47;--primary-text:#1f2b47;--accent:#c9803a;--surface:#f1efe9;--text:#15171c;--line:#ceccc8;--muted:#5b5c5e">
+      <span class="bp-mark"><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <path pathLength="1" d="M10 10H54V54H10Z"/>
+  <path pathLength="1" d="M21 10L25 27H39L43 10" style="fill:var(--accent)"/>
+  <path pathLength="1" d="M10 40H54"/>
+  <path pathLength="1" d="M24 40V54M40 40V54"/>
+</svg></span>
+      <span class="bp-text">
+        <span class="bp-name">Quillmoor Cabinetry</span>
+        
+        <span class="bp-swatches" aria-hidden="true"><i style="background:#1f2b47"></i><i style="background:#c9803a"></i><i style="background:#f1efe9"></i></span>
+      </span>
+    </button>
+    
+    <button type="button" class="bp-chip" data-sample="emberline" aria-pressed="false" style="--primary:#d8c7a6;--primary-text:#d8c7a6;--accent:#7fb09e;--surface:#171614;--text:#ece6da;--line:#393734;--muted:#a8a39b">
+      <span class="bp-mark"><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <circle pathLength="1" cx="32" cy="33" r="25"/>
+  <circle pathLength="1" cx="30" cy="35" r="17"/>
+  <circle pathLength="1" cx="29" cy="36" r="9.5" style="fill:var(--accent)"/>
+  <path pathLength="1" d="M48 14L39 26"/>
+  <circle pathLength="1" cx="28.5" cy="36.5" r="2.4"/>
+</svg></span>
+      <span class="bp-text">
+        <span class="bp-name">Emberline Turning</span>
+        
+        <span class="bp-swatches" aria-hidden="true"><i style="background:#d8c7a6"></i><i style="background:#7fb09e"></i><i style="background:#171614"></i></span>
+      </span>
+    </button>
+    
+  </div>
+  <p class="bp-status" data-bp-status aria-live="polite"></p>
+</div>
+
+
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="making" data-making aria-labelledby="making-h">
+  <div class="making-sticky">
+    <img class="making-poster" src="./img/plane-1440.webp" srcset="./img/plane-800.webp 800w, ./img/plane-1440.webp 1440w" sizes="100vw" alt="" width="1440" height="960" loading="lazy" decoding="async">
+    <canvas class="making-canvas" data-making-canvas aria-hidden="true"></canvas>
+    <div class="making-shade" aria-hidden="true"></div>
+    <div class="wrap making-ui">
+      <div class="making-head">
+        <p class="label label-light"><span class="label-no">§</span> How a piece is made</p>
+        <h2 class="h2 making-h" id="making-h">Five stages, one bench.</h2>
+      </div>
+      <ol class="making-chapters" data-chapters>
+        
+        <li class="chapter is-active" data-chapter="0" data-img="plane">
+          <img class="chapter-img" src="./img/plane-1440.webp" srcset="./img/plane-800.webp 800w, ./img/plane-1440.webp 1440w" sizes="(min-width: 900px) 60vw, 100vw" alt="" width="1440" height="960" loading="lazy" decoding="async">
+          <div class="chapter-copy">
+            <span class="chapter-no">01</span>
+            <h3 class="chapter-title">Mark</h3>
+            <p>Every part starts as a pencil line on a flattened board. We mark from one face and one edge so every joint agrees.</p>
+          </div>
+        </li>
+        
+        <li class="chapter" data-chapter="1" data-img="mortise">
+          <img class="chapter-img" src="./img/mortise-1440.webp" srcset="./img/mortise-800.webp 800w, ./img/mortise-1440.webp 1440w" sizes="(min-width: 900px) 60vw, 100vw" alt="" width="1440" height="960" loading="lazy" decoding="async">
+          <div class="chapter-copy">
+            <span class="chapter-no">02</span>
+            <h3 class="chapter-title">Cut</h3>
+            <p>Mortises are cut by machine and fitted by hand, so a tenon slides home with hand pressure and no gaps.</p>
+          </div>
+        </li>
+        
+        <li class="chapter" data-chapter="2" data-img="lathe">
+          <img class="chapter-img" src="./img/lathe-1440.webp" srcset="./img/lathe-800.webp 800w, ./img/lathe-1440.webp 1440w" sizes="(min-width: 900px) 60vw, 100vw" alt="" width="1440" height="960" loading="lazy" decoding="async">
+          <div class="chapter-copy">
+            <span class="chapter-no">03</span>
+            <h3 class="chapter-title">Turn</h3>
+            <p>Legs, spindles and pulls are turned on the lathe from the same boards as the rest of the piece.</p>
+          </div>
+        </li>
+        
+        <li class="chapter" data-chapter="3" data-img="carve">
+          <img class="chapter-img" src="./img/carve-1440.webp" srcset="./img/carve-800.webp 800w, ./img/carve-1440.webp 1440w" sizes="(min-width: 900px) 60vw, 100vw" alt="" width="1440" height="960" loading="lazy" decoding="async">
+          <div class="chapter-copy">
+            <span class="chapter-no">04</span>
+            <h3 class="chapter-title">Shape</h3>
+            <p>Edges, profiles and details are shaped with chisels and gouges where a router would look mechanical.</p>
+          </div>
+        </li>
+        
+        <li class="chapter" data-chapter="4" data-img="joint">
+          <img class="chapter-img" src="./img/joint-1440.webp" srcset="./img/joint-800.webp 800w, ./img/joint-1440.webp 1440w" sizes="(min-width: 900px) 60vw, 100vw" alt="" width="1440" height="960" loading="lazy" decoding="async">
+          <div class="chapter-copy">
+            <span class="chapter-no">05</span>
+            <h3 class="chapter-title">Join</h3>
+            <p>Dovetails and through-tenons are left visible where they matter. Good joinery is part of the design.</p>
+          </div>
+        </li>
+        
+      </ol>
+      <div class="making-meter" aria-hidden="true"><span class="making-count"><span data-making-index>01</span> / 05</span><span class="making-bar"><i data-making-bar></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="rail" data-rail aria-labelledby="work-h">
+  <div class="rail-sticky">
+    <div class="wrap rail-head">
+      <div>
+        <p class="label"><span class="label-no">§</span> Selected work</p>
+        <h2 class="h2" id="work-h">Recent pieces, drawn and built here.</h2>
+      </div>
+      <a class="link-arrow" href="./work/">All projects <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="rail-viewport" data-rail-viewport>
+      <div class="rail-track" data-rail-track>
+        
+        
+<article class="card card-rail" data-category="kitchens">
+  <a class="card-link" href="./work/rift-oak-farmhouse-kitchen/">
+    <div class="card-media">
+      <div class="card-drawing" data-draw><svg class="drawing" viewBox="0 0 600 400" role="img" aria-label="Rift oak farmhouse kitchen, front elevation drawing" focusable="false"><path class="dw-floor" d="M30 340H570" pathLength="1"/><path class="dw-line" d="M54 242h492v9h-492Z" pathLength="1"/><path class="dw-line" d="M60 328L540 328" pathLength="1"/><path class="dw-line" d="M60 251h120v89h-120Z" pathLength="1"/><path class="dw-line" d="M68 258h104v18h-104Z" pathLength="1"/><path class="dw-line" d="M68 283h104v38h-104Z" pathLength="1"/><path class="dw-line" d="M112 267L128 267" pathLength="1"/><path class="dw-line" d="M180 251h120v89h-120Z" pathLength="1"/><path class="dw-line" d="M188 258h104v18h-104Z" pathLength="1"/><path class="dw-line" d="M188 283h104v38h-104Z" pathLength="1"/><path class="dw-line" d="M232 267L248 267" pathLength="1"/><path class="dw-line" d="M300 251h120v89h-120Z" pathLength="1"/><path class="dw-line" d="M308 258h104v18h-104Z" pathLength="1"/><path class="dw-line" d="M308 283h104v38h-104Z" pathLength="1"/><path class="dw-line" d="M352 267L368 267" pathLength="1"/><path class="dw-line" d="M420 251h120v89h-120Z" pathLength="1"/><path class="dw-line" d="M428 258h104v18h-104Z" pathLength="1"/><path class="dw-line" d="M428 283h104v38h-104Z" pathLength="1"/><path class="dw-line" d="M472 267L488 267" pathLength="1"/><path class="dw-line" d="M60 70h160v104h-160Z" pathLength="1"/><path class="dw-line" d="M68 78h68v88h-68Z" pathLength="1"/><path class="dw-line" d="M144 78h68v88h-68Z" pathLength="1"/><path class="dw-line" d="M380 70h160v104h-160Z" pathLength="1"/><path class="dw-line" d="M388 78h68v88h-68Z" pathLength="1"/><path class="dw-line" d="M464 78h68v88h-68Z" pathLength="1"/><path class="dw-line" d="M252 80h96v120h-96Z" pathLength="1"/><path class="dw-line" d="M300 80L300 200" pathLength="1"/><path class="dw-line" d="M252 140L348 140" pathLength="1"/><path class="dw-line" d="M240 206L360 206" pathLength="1"/><path class="dw-dim" d="M60 372L540 372M60 366L60 378M540 366L540 378" pathLength="1"/><path class="dw-dim" d="M562 242L562 340M556 242L568 242M556 340L568 340" pathLength="1"/><text class="dw-label" x="300" y="363" text-anchor="middle">18'-0&quot;</text><text class="dw-label" x="572" y="295" text-anchor="start">36&quot;</text><text class="dw-title" x="30" y="392">Front elevation</text></svg></div>
+      <img class="card-photo" src="./img/mortise-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
+    </div>
+    <div class="card-body">
+      <p class="card-meta"><span>Kitchens</span><span>Rift-sawn white oak</span></p>
+      <h3 class="card-title">Rift oak farmhouse kitchen</h3>
+      <p class="card-sum">Inset shaker cabinets for a 1920s farmhouse, with a tall pantry run and an island that seats four.</p>
+    </div>
+  </a>
+</article>
+
+        
+        
+<article class="card card-rail" data-category="furniture">
+  <a class="card-link" href="./work/walnut-trestle-table/">
+    <div class="card-media">
+      <div class="card-drawing" data-draw><svg class="drawing" viewBox="0 0 600 400" role="img" aria-label="Walnut trestle dining table, front elevation drawing" focusable="false"><path class="dw-floor" d="M30 340H570" pathLength="1"/><path class="dw-line" d="M60 168h480v14h-480Z" pathLength="1"/><path class="dw-line" d="M136 182h26v140h-26Z" pathLength="1"/><path class="dw-line" d="M438 182h26v140h-26Z" pathLength="1"/><path class="dw-line" d="M96 340V330Q96 322 106 322H192Q202 322 202 330V340Z" pathLength="1"/><path class="dw-line" d="M398 340V330Q398 322 408 322H494Q504 322 504 330V340Z" pathLength="1"/><path class="dw-line" d="M162 226h276v18h-276Z" pathLength="1"/><path class="dw-line" d="M464 228h14v14h-14Z" pathLength="1"/><path class="dw-line" d="M470 222L472 248" pathLength="1"/><path class="dw-dim" d="M60 140L540 140M60 134L60 146M540 134L540 146" pathLength="1"/><path class="dw-dim" d="M566 168L566 340M560 168L572 168M560 340L572 340" pathLength="1"/><text class="dw-label" x="300" y="131" text-anchor="middle">9'-0&quot;</text><text class="dw-label" x="576" y="258" text-anchor="start">30&quot;</text><text class="dw-title" x="30" y="392">Front elevation</text></svg></div>
+      <img class="card-photo" src="./img/plane-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
+    </div>
+    <div class="card-body">
+      <p class="card-meta"><span>Furniture</span><span>Black walnut</span></p>
+      <h3 class="card-title">Walnut trestle dining table</h3>
+      <p class="card-sum">A ten-seat table with a bookmatched top and a through-tenon trestle base that comes apart for moving.</p>
+    </div>
+  </a>
+</article>
+
+        
+        
+<article class="card card-rail" data-category="furniture">
+  <a class="card-link" href="./work/ash-counter-stools/">
+    <div class="card-media">
+      <div class="card-drawing" data-draw><svg class="drawing" viewBox="0 0 600 400" role="img" aria-label="Ash counter stools, front elevation drawing" focusable="false"><path class="dw-floor" d="M30 340H570" pathLength="1"/><path class="dw-line" d="M226 150Q300 162 374 150V166Q300 176 226 166Z" pathLength="1"/><path class="dw-line" d="M246 168L218 340H232L258 170" pathLength="1"/><path class="dw-line" d="M354 168L382 340H368L342 170" pathLength="1"/><path class="dw-line" d="M236 270L364 270" pathLength="1"/><path class="dw-line" d="M228 304L372 304" pathLength="1"/><path class="dw-line" d="M470 120V340M494 120V340" pathLength="1"/><path class="dw-line" d="M470 150Q462 158 470 166M494 150Q502 158 494 166M470 210Q464 220 470 230M494 210Q500 220 494 230" pathLength="1"/><path class="dw-line" d="M470 120L494 120" pathLength="1"/><path class="dw-line" d="M470 340L494 340" pathLength="1"/><path class="dw-dim" d="M190 150L190 340M184 150L196 150M184 340L196 340" pathLength="1"/><path class="dw-dim" d="M458 106L506 106M458 100L458 112M506 100L506 112" pathLength="1"/><text class="dw-label" x="200" y="249" text-anchor="start">26&quot;</text><text class="dw-label" x="482" y="97" text-anchor="middle">Leg</text><text class="dw-title" x="30" y="392">Front elevation</text></svg></div>
+      <img class="card-photo" src="./img/lathe-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
+    </div>
+    <div class="card-body">
+      <p class="card-meta"><span>Furniture</span><span>White ash</span></p>
+      <h3 class="card-title">Ash counter stools</h3>
+      <p class="card-sum">Four stools with turned legs and carved seats, made to tuck fully under a kitchen island.</p>
+    </div>
+  </a>
+</article>
+
+        
+        
+<article class="card card-rail" data-category="built-ins">
+  <a class="card-link" href="./work/painted-library-wall/">
+    <div class="card-media">
+      <div class="card-drawing" data-draw><svg class="drawing" viewBox="0 0 600 400" role="img" aria-label="Painted library wall, front elevation drawing" focusable="false"><path class="dw-floor" d="M30 340H570" pathLength="1"/><path class="dw-line" d="M60 40h480v300h-480Z" pathLength="1"/><path class="dw-line" d="M60 62L540 62" pathLength="1"/><path class="dw-line" d="M180 62L180 340" pathLength="1"/><path class="dw-line" d="M300 62L300 340" pathLength="1"/><path class="dw-line" d="M420 62L420 340" pathLength="1"/><path class="dw-line" d="M60 104L540 104" pathLength="1"/><path class="dw-line" d="M60 146L540 146" pathLength="1"/><path class="dw-line" d="M60 188L540 188" pathLength="1"/><path class="dw-line" d="M60 230L540 230" pathLength="1"/><path class="dw-line" d="M60 250L540 250" pathLength="1"/><path class="dw-line" d="M68 258h50v74h-50Z" pathLength="1"/><path class="dw-line" d="M122 258h50v74h-50Z" pathLength="1"/><path class="dw-line" d="M188 258h50v74h-50Z" pathLength="1"/><path class="dw-line" d="M242 258h50v74h-50Z" pathLength="1"/><path class="dw-line" d="M308 258h50v74h-50Z" pathLength="1"/><path class="dw-line" d="M362 258h50v74h-50Z" pathLength="1"/><path class="dw-line" d="M428 258h50v74h-50Z" pathLength="1"/><path class="dw-line" d="M482 258h50v74h-50Z" pathLength="1"/><path class="dw-line" d="M372 62L414 340M402 62L444 340" pathLength="1"/><path class="dw-line" d="M377 100L408 100" pathLength="1"/><path class="dw-line" d="M385 150L416 150" pathLength="1"/><path class="dw-line" d="M392 200L423 200" pathLength="1"/><path class="dw-line" d="M400 250L431 250" pathLength="1"/><path class="dw-line" d="M407 300L438 300" pathLength="1"/><path class="dw-dim" d="M60 372L540 372M60 366L60 378M540 366L540 378" pathLength="1"/><path class="dw-dim" d="M562 40L562 340M556 40L568 40M556 340L568 340" pathLength="1"/><text class="dw-label" x="300" y="363" text-anchor="middle">14'-0&quot;</text><text class="dw-label" x="572" y="194" text-anchor="start">9'-6&quot;</text><text class="dw-title" x="30" y="392">Front elevation</text></svg></div>
+      <img class="card-photo" src="./img/plane-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
+    </div>
+    <div class="card-body">
+      <p class="card-meta"><span>Built-ins</span><span>Poplar and maple, painted</span></p>
+      <h3 class="card-title">Painted library wall</h3>
+      <p class="card-sum">Floor-to-ceiling bookcases with a rolling ladder rail, closed cabinets below and lighting in every bay.</p>
+    </div>
+  </a>
+</article>
+
+        
+        
+<article class="card card-rail" data-category="doors">
+  <a class="card-link" href="./work/arched-oak-entry-door/">
+    <div class="card-media">
+      <div class="card-drawing" data-draw><svg class="drawing" viewBox="0 0 600 400" role="img" aria-label="Arched oak entry door, front elevation drawing" focusable="false"><path class="dw-floor" d="M30 340H570" pathLength="1"/><path class="dw-line" d="M206 340V124A94 94 0 0 1 394 124V340" pathLength="1"/><path class="dw-line" d="M220 340V128A80 80 0 0 1 380 128V340Z" pathLength="1"/><path class="dw-line" d="M240 196V136A60 60 0 0 1 360 136V196Z" pathLength="1"/><path class="dw-line" d="M300 76L300 196" pathLength="1"/><path class="dw-line" d="M240 150L360 150" pathLength="1"/><path class="dw-line" d="M240 220h52v100h-52Z" pathLength="1"/><path class="dw-line" d="M308 220h52v100h-52Z" pathLength="1"/><path class="dw-line" d="M248 228h36v84h-36Z" pathLength="1"/><path class="dw-line" d="M316 228h36v84h-36Z" pathLength="1"/><path class="dw-line" d="M366 268h6v20h-6Z" pathLength="1"/><path class="dw-dim" d="M220 372L380 372M220 366L220 378M380 366L380 378" pathLength="1"/><path class="dw-dim" d="M424 34L424 340M418 34L430 34M418 340L430 340" pathLength="1"/><text class="dw-label" x="300" y="363" text-anchor="middle">42&quot;</text><text class="dw-label" x="434" y="191" text-anchor="start">96&quot;</text><text class="dw-title" x="30" y="392">Front elevation</text></svg></div>
+      <img class="card-photo" src="./img/mortise-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
+    </div>
+    <div class="card-body">
+      <p class="card-meta"><span>Doors</span><span>Quartersawn white oak</span></p>
+      <h3 class="card-title">Arched oak entry door</h3>
+      <p class="card-sum">A stile-and-rail entry door with an arched top rail and divided glass, built to stay flat through humid summers.</p>
+    </div>
+  </a>
+</article>
+
+        
+        <a class="rail-end" href="./work/"><span class="rail-end-h">See every project</span><span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" aria-labelledby="svc-h">
+  <div class="wrap">
+    <p class="label"><span class="label-no">§</span> What we make</p>
+    <h2 class="h2 svc-h" id="svc-h">Four kinds of work, priced from a drawing.</h2>
+    <ol class="svc-list" data-svc-list>
+      
+      <li class="svc-row" data-img="./img/mortise-800.webp">
+        <a href="./services/#kitchens">
+          <span class="svc-no">01</span>
+          <span class="svc-name">Kitchens</span>
+          <span class="svc-sum">Inset, frameless or shaker cabinetry made to the inch for your room.</span>
+          <span class="svc-from"><small>from</small> $28,000</span>
+        </a>
+      </li>
+      
+      <li class="svc-row" data-img="./img/lathe-800.webp">
+        <a href="./services/#furniture">
+          <span class="svc-no">02</span>
+          <span class="svc-name">Furniture</span>
+          <span class="svc-sum">Dining tables, beds, desks and stools sized to your space.</span>
+          <span class="svc-from"><small>from</small> $2,400</span>
+        </a>
+      </li>
+      
+      <li class="svc-row" data-img="./img/joint-800.webp">
+        <a href="./services/#built-ins">
+          <span class="svc-no">03</span>
+          <span class="svc-name">Built-ins</span>
+          <span class="svc-sum">Bookcases, window seats, mudrooms and media walls that look original to the house.</span>
+          <span class="svc-from"><small>from</small> $6,500</span>
+        </a>
+      </li>
+      
+      <li class="svc-row" data-img="./img/carve-800.webp">
+        <a href="./services/#doors">
+          <span class="svc-no">04</span>
+          <span class="svc-name">Doors</span>
+          <span class="svc-sum">Entry, interior and sliding doors built from stable, properly dried hardwood.</span>
+          <span class="svc-from"><small>from</small> $3,200</span>
+        </a>
+      </li>
+      
+    </ol>
+  </div>
+  <div class="svc-float" data-svc-float aria-hidden="true"><img alt="" width="800" height="533"></div>
+</section>
+
+<section class="process" data-process aria-labelledby="process-h">
+  <div class="wrap">
+    <p class="label"><span class="label-no">§</span> From sketch to install</p>
+    <h2 class="h2" id="process-h">What working with us looks like.</h2>
+    <div class="process-body">
+      <svg class="process-line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-process-path d="M0 70C90 40 150 96 240 66S390 30 470 62S640 100 720 58S880 34 1000 64" pathLength="1"/></svg>
+      <ol class="process-steps">
+        
+        <li class="process-step"><span class="process-no">01</span><h3>Visit and measure</h3><p>We come to the room, take measurements and talk through how it is used day to day.</p></li>
+        
+        <li class="process-step"><span class="process-no">02</span><h3>Sketch</h3><p>Pencil sketches first, so ideas stay cheap to change. We agree a direction together.</p></li>
+        
+        <li class="process-step"><span class="process-no">03</span><h3>Drawings and one price</h3><p>Scaled drawings, wood and finish samples and a single written price. Changes are priced before we make them.</p></li>
+        
+        <li class="process-step"><span class="process-no">04</span><h3>Built at the bench</h3><p>Lumber is milled, joined and finished in our shop. You get progress photos along the way.</p></li>
+        
+        <li class="process-step"><span class="process-no">05</span><h3>Install and walk-through</h3><p>The people who built it install it, adjust every door and drawer and show you how to care for it.</p></li>
+        
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="wrap cta-inner">
+    <h2 class="cta-h" id="cta-h">Tell us about the room.</h2>
+    <div>
+      <p>Four short steps: what you want made, roughly how big, when, and how to reach you. We reply within two business days.</p>
+      <div class="ctas">
+        <a class="btn btn-on-dark" href="./contact/">Start a quote</a>
+        <a class="link-light" href="tel:+18455550182">or call (845) 555-0182</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-statement">Drawn for the room.<br>Built at the bench.</p>
+      <a class="btn btn-on-dark" href="./contact/">Start a quote</a>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <h2 class="footer-h">Visit or call</h2>
+        <ul class="plain">
+          <li><a href="tel:+18455550182">(845) 555-0182</a></li>
+          <li><a href="mailto:studio@example.com">studio@example.com</a></li>
+          <li>Workshop visits by appointment</li><li>Hudson Valley, New York</li>
+          <li>Mon to Fri, 8:00 am to 4:30 pm</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Pages</h2>
+        <ul class="plain">
+          <li><a href="./">Home</a></li><li><a href="./about/">About</a></li><li><a href="./work/">Work</a></li><li><a href="./services/">Services</a></li><li><a href="./contact/">Get a quote</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-preview">
+        <h2 class="footer-h">Brand preview</h2>
+        <p class="footer-small">Demo tool: see this site re-theme around a different logo.</p>
+        
+<div class="bp bp-compact" data-brand-preview>
+  <div class="bp-chips" role="group" aria-label="Sample logos">
+    
+    <button type="button" class="bp-chip" data-sample="sorrel" aria-pressed="true" style="--primary:#4a2620;--primary-text:#4a2620;--accent:#93a05b;--surface:#ece8e1;--text:#1a1714;--line:#cac7c0;--muted:#5d5a56">
+      <span class="bp-mark"><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <path pathLength="1" d="M36.5 6.4A26 26 0 1 1 27.5 6.4"/>
+  <path pathLength="1" d="M32 2V20"/>
+  <path pathLength="1" d="M32 24C40 28 45 34 42 42C40 47 35 49 32 50C29 49 24 47 22 42C19 34 24 28 32 24Z" style="fill:var(--accent);stroke:var(--primary-text)"/>
+  <path pathLength="1" d="M32 26V58"/>
+  <path pathLength="1" d="M32 36L38 31M32 43L37 39M32 36L26 31M32 43L27 39"/>
+</svg></span>
+      <span class="bp-text">
+        <span class="bp-name">Sorrel &amp; Kerf</span>
+        
+        <span class="bp-swatches" aria-hidden="true"><i style="background:#4a2620"></i><i style="background:#93a05b"></i><i style="background:#ece8e1"></i></span>
+      </span>
+    </button>
+    
+    <button type="button" class="bp-chip" data-sample="quillmoor" aria-pressed="false" style="--primary:#1f2b47;--primary-text:#1f2b47;--accent:#c9803a;--surface:#f1efe9;--text:#15171c;--line:#ceccc8;--muted:#5b5c5e">
+      <span class="bp-mark"><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <path pathLength="1" d="M10 10H54V54H10Z"/>
+  <path pathLength="1" d="M21 10L25 27H39L43 10" style="fill:var(--accent)"/>
+  <path pathLength="1" d="M10 40H54"/>
+  <path pathLength="1" d="M24 40V54M40 40V54"/>
+</svg></span>
+      <span class="bp-text">
+        <span class="bp-name">Quillmoor Cabinetry</span>
+        
+        <span class="bp-swatches" aria-hidden="true"><i style="background:#1f2b47"></i><i style="background:#c9803a"></i><i style="background:#f1efe9"></i></span>
+      </span>
+    </button>
+    
+    <button type="button" class="bp-chip" data-sample="emberline" aria-pressed="false" style="--primary:#d8c7a6;--primary-text:#d8c7a6;--accent:#7fb09e;--surface:#171614;--text:#ece6da;--line:#393734;--muted:#a8a39b">
+      <span class="bp-mark"><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <circle pathLength="1" cx="32" cy="33" r="25"/>
+  <circle pathLength="1" cx="30" cy="35" r="17"/>
+  <circle pathLength="1" cx="29" cy="36" r="9.5" style="fill:var(--accent)"/>
+  <path pathLength="1" d="M48 14L39 26"/>
+  <circle pathLength="1" cx="28.5" cy="36.5" r="2.4"/>
+</svg></span>
+      <span class="bp-text">
+        <span class="bp-name">Emberline Turning</span>
+        
+        <span class="bp-swatches" aria-hidden="true"><i style="background:#d8c7a6"></i><i style="background:#7fb09e"></i><i style="background:#171614"></i></span>
+      </span>
+    </button>
+    
+  </div>
+  <p class="bp-status" data-bp-status aria-live="polite"></p>
+</div>
+
+
+      </div>
+      
+    </div>
+    <div class="footer-base">
+      <p><span class="footer-brand"><span class="brand-mark" data-brand-mark><svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--primary-text)">
+  
+  <path pathLength="1" d="M36.5 6.4A26 26 0 1 1 27.5 6.4"/>
+  <path pathLength="1" d="M32 2V20"/>
+  <path pathLength="1" d="M32 24C40 28 45 34 42 42C40 47 35 49 32 50C29 49 24 47 22 42C19 34 24 28 32 24Z" style="fill:var(--accent);stroke:var(--primary-text)"/>
+  <path pathLength="1" d="M32 26V58"/>
+  <path pathLength="1" d="M32 36L38 31M32 43L37 39M32 36L26 31M32 43L27 39"/>
+</svg></span><span data-brand-name>Sorrel &amp; Kerf</span></span></p>
+      <p>&copy; 2026 Sorrel &amp; Kerf Joinery. A sample site for a fictional business. Workshop photos: Unsplash. The 3D effect comes from depth estimated on the real photos. Concept, design and build: <a href="https://calvyrn.com">Calvyrn</a>.</p>
+    </div>
+  </div>
+</footer>
+<div class="bp-pill" data-bp-pill hidden>
+  <span>Previewing <strong data-bp-pill-name></strong></span>
+  <button type="button" class="bp-reset" data-bp-reset>Reset</button>
+</div>
+</body>
+</html>
+

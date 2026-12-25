@@ -1,0 +1,27 @@
+/* Generated from config/brand.json. Edit that file, not this one. */
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url('../fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Familjen Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/familjen-grotesk-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Familjen Grotesk'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/familjen-grotesk-latin-600-normal.woff2') format('woff2'); }
+:root {
+  --primary: #4a2620;
+  --accent: #93a05b;
+  --surface: #ece8e1;
+  --text: #1a1714;
+  --on-primary: #ece8e1;
+  --on-accent: #1a1714;
+  --accent-text: #586037;
+  --accent-on-primary: #93a05b;
+  --muted: #5d5a56;
+  --surface-2: #e2dcd5;
+  --line: #cac7c0;
+  --primary-soft: #d9d1ca;
+  --primary-text: #4a2620;
+  --error: #b3261e;
+  --scrim: rgba(20, 16, 12, 0.55);
+  --scheme: light;
+  --radius: 2px;
+  --font-heading: 'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-body: 'Familjen Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}

@@ -25,6 +25,7 @@ Website, web app and AI concepts for small businesses, organised by industry. Ev
 | [Judo and wrestling club with a family membership calculator](sites/judo-club/) | Fitness | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/judo-club/) |
 | [Coffee roastery with a 3D cup and subscriptions](sites/coffee-roastery/) | Food & drink | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/coffee-roastery/) |
 | [Made-to-order sofa studio with a photoreal 3D room](sites/upholstery/) | Furniture | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/upholstery/) |
+| [Woodworking company built around its logo, with depth-3D scroll story](sites/woodworking-editorial/) | Furniture | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/woodworking-editorial/) |
 | [Heat pump installer with an exploded 3D unit](sites/heatpump-exploded/) | HVAC | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/heatpump-exploded/) |
 | [Lake lodge with a walk-through 360° room tour](sites/lodge-tour/) | Hospitality | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/lodge-tour/) |
 | [Seaview rental suite you walk through in real 360°](sites/seaview-suite/) | Hospitality | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/seaview-suite/) |

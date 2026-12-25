@@ -448,5 +448,14 @@
   "Five-page Node.js site for a kitchens, furniture, built-ins and doors shop: gallery filter with project dialog, service pages with lead times, and a quote form with budget and timeline. One brand file re-themes it from the client's logo.",
   "Custom shops win work on photos of past jobs and a fast reply. Asking for budget and timeline up front lets the shop answer with a realistic range instead of phone tag.",
   "Fraunces + Figtree; walnut, brass, warm cream. Express 5 + EJS app exported to static HTML."
+ ],
+ [
+  "woodworking-editorial",
+  "Woodworking company built around its logo, with depth-3D scroll story",
+  "High-end 3D",
+  "Furniture",
+  "Five-page Node.js site for a custom woodworking shop. The logo draws itself and its colors bloom into the page, real workshop photos move in depth as you scroll, every project has a case study with a measured drawing, and a four-step quote wizard. A Brand preview re-themes the whole site around three sample logos live.",
+  "A shop that only has a logo needs a site that looks made for that logo. Watching the site re-theme around different logos makes that visible, and the wizard asks size and budget up front.",
+  "Cormorant Garamond with Familjen Grotesk; bone, sorrel and leaf green taken from the mark. Depth-3D photo story (WebGL, depth estimated on real photos), GSAP ScrollTrigger and Lenis, Express 5 + EJS exported to static HTML."
  ]
 ]
