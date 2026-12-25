@@ -1,0 +1,21 @@
+/* Generated from config/brand.json. Edit that file, not this one. */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/fraunces-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/figtree-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/figtree-latin-600-normal.woff2') format('woff2'); }
+:root {
+  --primary: #3d2b1f;
+  --accent: #c98b3f;
+  --surface: #f7f2ea;
+  --text: #1f1a16;
+  --on-primary: #f7f2ea;
+  --on-accent: #1f1a16;
+  --accent-text: #835a29;
+  --accent-on-primary: #c98b3f;
+  --muted: #645f5a;
+  --surface-2: #ece6de;
+  --line: #d4cfc8;
+  --primary-soft: #e1dad2;
+  --radius: 6px;
+  --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

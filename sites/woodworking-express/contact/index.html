@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a quote | Hartwell &amp; Grain Woodworks</title>
+<meta name="description" content="A few details help us give you a realistic price range on the first call. Fields marked required are needed to reply.">
+<meta name="theme-color" content="#3d2b1f">
+<meta property="og:title" content="Request a quote | Hartwell &amp; Grain Woodworks">
+<meta property="og:description" content="A few details help us give you a realistic price range on the first call. Fields marked required are needed to reply.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/brand.css">
+<link rel="stylesheet" href="../css/site.css">
+<script type="module" src="../js/site.js"></script>
+<noscript><style>.site-nav { display: block !important; } .menu-btn { display: none !important; }</style></noscript>
+</head>
+<body class="page-contact">
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar" role="note">Open-source sample site for a fictional business. Photos are placeholders and the quote form does not send.</div>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <img src="../img/logo.svg" alt="" width="40" height="40">
+      <span class="brand-text"><span class="brand-name">Hartwell &amp; Grain</span><span class="brand-tag">Custom woodworking</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+      <ul>
+        
+        <li><a href="../">Home</a></li>
+        
+        <li><a href="../about/">About</a></li>
+        
+        <li><a href="../work/">Our work</a></li>
+        
+        <li><a href="../services/">Services</a></li>
+        
+        <li><a href="../contact/" class="btn btn-accent nav-cta" aria-current="page">Get a quote</a></li>
+        
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Request a quote</p>
+    <h1>Tell us about your project.</h1>
+    <p class="lead">A few details help us give you a realistic price range on the first call. Fields marked required are needed to reply.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap contact-grid">
+    <div class="form-card">
+      
+      
+      <div class="error-summary" role="alert" tabindex="-1" data-error-summary hidden></div>
+      
+      <form method="post" action="#" novalidate data-quote-form data-demo>
+        <div class="row-2">
+          <div class="field">
+            <label for="name">Name <span class="req">required</span></label>
+            
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required value="">
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">required</span></label>
+            
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required value="">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="phone">Phone <span class="opt">optional</span></label>
+            
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" value="">
+          </div>
+          <div class="field">
+            <label for="location">Project location <span class="opt">optional</span></label>
+            <p class="hint" id="location-hint">Town or ZIP code</p>
+            
+            <input id="location" name="location" type="text" autocomplete="postal-code" maxlength="80" value="" aria-describedby="location-hint">
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Project type <span class="req">required</span></legend>
+          
+          <div class="choice-grid">
+            
+            <label class="choice"><input type="radio" name="projectType" value="Kitchen" id="projectType" required><span>Kitchen</span></label>
+            
+            <label class="choice"><input type="radio" name="projectType" value="Furniture"><span>Furniture</span></label>
+            
+            <label class="choice"><input type="radio" name="projectType" value="Built-ins"><span>Built-ins</span></label>
+            
+            <label class="choice"><input type="radio" name="projectType" value="Doors"><span>Doors</span></label>
+            
+            <label class="choice"><input type="radio" name="projectType" value="Something else"><span>Something else</span></label>
+            
+          </div>
+        </fieldset>
+        <div class="row-2">
+          <div class="field">
+            <label for="budget">Budget <span class="req">required</span></label>
+            
+            <select id="budget" name="budget" required>
+              <option value="">Choose a range</option>
+              <option>Under $5,000</option><option>$5,000 to $15,000</option><option>$15,000 to $40,000</option><option>Over $40,000</option><option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timeline">Timeline <span class="opt">optional</span></label>
+            
+            <select id="timeline" name="timeline">
+              <option value="">Choose one</option>
+              <option>As soon as possible</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option><option>Just planning for now</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Project details <span class="req">required</span></label>
+          <p class="hint" id="message-hint">The room, the piece, rough sizes and any woods or finishes you like.</p>
+          
+          <textarea id="message" name="message" rows="6" maxlength="2000" required aria-describedby="message-hint"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="company_website">Leave this field empty</label>
+          <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-accent btn-lg" type="submit">Send request</button>
+          <p class="form-note">We only use your details to reply about this project.</p>
+        </div>
+        <div class="notice notice-info" role="status" data-demo-result hidden></div>
+      </form>
+    </div>
+    <aside class="contact-aside" aria-labelledby="direct-h">
+      <h2 id="direct-h">Prefer to talk?</h2>
+      <p>Call or email and ask for a site visit.</p>
+      <ul class="plain contact-list">
+        <li><span>Phone</span><a href="tel:+18285550147">(828) 555-0147</a></li>
+        <li><span>Email</span><a href="mailto:shop@example.com">shop@example.com</a></li>
+        <li><span>Hours</span>Mon to Fri, 8:00 am to 5:00 pm</li>
+        <li><span>Workshop</span>Workshop visits by appointment, Asheville, North Carolina</li>
+      </ul>
+      <h3 class="small-h">What happens next</h3>
+      <ol class="next-steps">
+        <li>We reply within two business days.</li>
+        <li>We visit, measure and talk it through.</li>
+        <li>You get drawings and one written price.</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-light" href="../">
+        <img src="../img/logo.svg" alt="" width="40" height="40" loading="lazy">
+        <span class="brand-text"><span class="brand-name">Hartwell &amp; Grain</span><span class="brand-tag">Custom woodworking</span></span>
+      </a>
+      <p>Kitchens, furniture, built-ins and doors, designed and built in our own shop.</p>
+    </div>
+    <div>
+      <h2 class="footer-h">Visit or call</h2>
+      <ul class="plain">
+        <li><a href="tel:+18285550147">(828) 555-0147</a></li>
+        <li><a href="mailto:shop@example.com">shop@example.com</a></li>
+        <li>Workshop visits by appointment</li><li>Asheville, North Carolina</li>
+        <li>Mon to Fri, 8:00 am to 5:00 pm</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Pages</h2>
+      <ul class="plain">
+        <li><a href="../">Home</a></li><li><a href="../about/">About</a></li><li><a href="../work/">Our work</a></li><li><a href="../services/">Services</a></li><li><a href="../contact/">Get a quote</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>&copy; 2026 Hartwell &amp; Grain Woodworks. A sample site for a fictional business; images are placeholders.</p>
+  </div>
+</footer>
+</body>
+</html>
+

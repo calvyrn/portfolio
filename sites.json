@@ -439,5 +439,14 @@
   "A private question-and-answer desk for a logistics company's policies. Answers quote the exact sentence and cite the document, the inspector shows how each passage was found and scored, out-of-scope questions are refused, and an evaluation tab runs a test set. Drop in your own .txt, .md or PDF files to try it.",
   "Staff lose time hunting through handbooks and policy PDFs. A desk that only answers from the company's own documents, and shows where each answer came from, is something a team can trust.",
   "Newsreader + Hanken Grotesk; ink and highlighter yellow. Hybrid keyword and vector search in the browser; production version adds OpenAI or Claude for written answers with the same citations."
+ ],
+ [
+  "woodworking-express",
+  "Custom woodworking shop with a filterable gallery and quote form",
+  "Medium",
+  "Furniture",
+  "Five-page Node.js site for a kitchens, furniture, built-ins and doors shop: gallery filter with project dialog, service pages with lead times, and a quote form with budget and timeline. One brand file re-themes it from the client's logo.",
+  "Custom shops win work on photos of past jobs and a fast reply. Asking for budget and timeline up front lets the shop answer with a realistic range instead of phone tag.",
+  "Fraunces + Figtree; walnut, brass, warm cream. Express 5 + EJS app exported to static HTML."
  ]
 ]
