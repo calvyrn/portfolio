@@ -475,5 +475,14 @@
   "Five-page Node.js site whose home page is a live 3D dining table: scroll around it, watch the mortise and tenon pull apart, then pick wood, edge, base, finish and size with a live price and lead time, and send that exact design with the quote request.",
   "A custom table is a $5,000 decision made from a description. Seeing your own table in your wood and size, with an honest price range, and sending that design with the request, gives the shop a lead it can price in one call.",
   "Cormorant Garamond with Geist; blackened steel, verdigris and limewash. Three.js table modelled in code with real mortise cavities, scanned PBR wood, soft shadows, scroll-staged camera and exploded joinery, Lenis. Express 5 + EJS app exported to static HTML."
+ ],
+ [
+  "woodworking-showroom-360",
+  "Custom joinery: walk through finished rooms in 360°",
+  "High-end 3D",
+  "Furniture",
+  "Five-page Node.js site for a woodworking company that only has a logo. Scroll through a sunlit kitchen, a pine-lined attic and a stair hall in real 360° photos with each room's woodwork named, then tap tour hotspots for the wood and finish, read project stories, see \"from\" prices and send a quote with rooms and photos.",
+  "People hire a joinery shop for how the finished room will feel. Walking through finished rooms, with the woodwork named, prices up front and promises in writing, turns browsers into quote requests the shop can price in one call.",
+  "Noto Serif Display with Plus Jakarta Sans; linen, paper and honey oak with a deep green from the logo, light throughout. Real 360 photos (Poly Haven, signs painted out), scroll director with frosted caption cards, interactive tour with project-card hotspots, WebP photos, Express 5 + EJS app exported to static HTML."
  ]
 ]

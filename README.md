@@ -28,6 +28,7 @@ Website, web app and AI concepts for small businesses, organised by industry. Ev
 | [Woodworking company built around its logo, with depth-3D scroll story](sites/woodworking-editorial/) | Furniture | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/woodworking-editorial/) |
 | [Custom woodworking company: walk the workshop in real 360°](sites/woodworking-workshop-360/) | Furniture | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/woodworking-workshop-360/) |
 | [Furniture maker with a real-time 3D table configurator](sites/woodworking-configurator-3d/) | Furniture | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/woodworking-configurator-3d/) |
+| [Custom joinery: walk through finished rooms in 360°](sites/woodworking-showroom-360/) | Furniture | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/woodworking-showroom-360/) |
 | [Heat pump installer with an exploded 3D unit](sites/heatpump-exploded/) | HVAC | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/heatpump-exploded/) |
 | [Lake lodge with a walk-through 360° room tour](sites/lodge-tour/) | Hospitality | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/lodge-tour/) |
 | [Seaview rental suite you walk through in real 360°](sites/seaview-suite/) | Hospitality | High-end 3D | [Live demo](https://calvyrn.github.io/portfolio/sites/seaview-suite/) |

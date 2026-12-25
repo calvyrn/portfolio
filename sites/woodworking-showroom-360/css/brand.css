@@ -1,0 +1,23 @@
+/* Generated from config/brand.json. Edit that file, not this one. */
+@font-face { font-family: 'Noto Serif Display'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../fonts/noto-serif-display-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Serif Display'; font-style: italic; font-weight: 100 900; font-display: swap; src: url('../fonts/noto-serif-display-latin-wght-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('../fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); }
+:root {
+  --primary: #2f4b3c;
+  --primary-2: #3d5648;
+  --accent: #c68e4e;
+  --surface: #f3ece1;
+  --surface-2: #e7e2d7;
+  --text: #131e18;
+  --on-primary: #f3ece1;
+  --on-accent: #131e18;
+  --accent-text: #815c33;
+  --accent-on-primary: #dfc19d;
+  --muted: #5e615a;
+  --muted-on-primary: #c2c6bf;
+  --line: #cfcbc1;
+  --line-on-primary: #4e6556;
+  --radius: 14px;
+  --font-heading: 'Noto Serif Display', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
