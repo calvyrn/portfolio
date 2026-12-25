@@ -484,5 +484,14 @@
   "Five-page Node.js site for a woodworking company that only has a logo. Scroll through a sunlit kitchen, a pine-lined attic and a stair hall in real 360° photos with each room's woodwork named, then tap tour hotspots for the wood and finish, read project stories, see \"from\" prices and send a quote with rooms and photos.",
   "People hire a joinery shop for how the finished room will feel. Walking through finished rooms, with the woodwork named, prices up front and promises in writing, turns browsers into quote requests the shop can price in one call.",
   "Noto Serif Display with Plus Jakarta Sans; linen, paper and honey oak with a deep green from the logo, light throughout. Real 360 photos (Poly Haven, signs painted out), scroll director with frosted caption cards, interactive tour with project-card hotspots, WebP photos, Express 5 + EJS app exported to static HTML."
+ ],
+ [
+  "woodworking-bright-craftsman",
+  "Woodworking company: bright, photo-led and built around its logo",
+  "Medium",
+  "Furniture",
+  "Five-page Node.js site for a kitchen, built-in, furniture and stair maker. A slow crossfade through four finished rooms, services with real photos and \"from\" prices, a sticky recent-work list, real wood-grain close-ups, a before/after refinishing slider, a filterable masonry portfolio with project stories and a quote form with rooms, budget and photos.",
+  "People hiring a woodworker buy with their eyes. Bright, real photos of finished rooms, prices up front and a form that asks for room photos turn browsers into quote requests the shop can price.",
+  "Noto Serif Display with Plus Jakarta Sans; linen, natural oak and a spruce green from the butterfly-key logo. Real photos only, WebP with portrait hero crops, Lenis and a light GSAP reveal. Express 5 + EJS app exported to static HTML."
  ]
 ]

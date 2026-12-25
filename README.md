@@ -48,6 +48,7 @@ Website, web app and AI concepts for small businesses, organised by industry. Ev
 | [Auto shop with repair tracking](sites/auto-repair/) | Auto repair | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/auto-repair/) |
 | [Dental practice with online booking](sites/dental-booking/) | Dental | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/dental-booking/) |
 | [Custom woodworking shop with a filterable gallery and quote form](sites/woodworking-express/) | Furniture | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/woodworking-express/) |
+| [Woodworking company: bright, photo-led and built around its logo](sites/woodworking-bright-craftsman/) | Furniture | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/woodworking-bright-craftsman/) |
 | [24/7 HVAC with a troubleshooter](sites/hvac-emergency/) | HVAC | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/hvac-emergency/) |
 | [Home cleaning with instant price calculator](sites/cleaning-quote/) | Home cleaning | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/cleaning-quote/) |
 | [Boutique hotel with direct booking](sites/boutique-hotel/) | Hospitality | Medium | [Live demo](https://calvyrn.github.io/portfolio/sites/boutique-hotel/) |
