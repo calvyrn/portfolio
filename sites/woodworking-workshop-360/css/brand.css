@@ -1,0 +1,23 @@
+/* Generated from config/brand.json. Edit that file, not this one. */
+@font-face { font-family: 'Besley'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('../fonts/besley-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Besley'; font-style: italic; font-weight: 400 900; font-display: swap; src: url('../fonts/besley-latin-wght-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('../fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); }
+:root {
+  --primary: #17130F;
+  --primary-2: #26221d;
+  --accent: #3F6BDE;
+  --surface: #EDE5D6;
+  --surface-2: #e0d8ca;
+  --text: #1A1612;
+  --on-primary: #EDE5D6;
+  --on-accent: #ffffff;
+  --accent-text: #3256b2;
+  --accent-on-primary: #6b8adc;
+  --muted: #5f5b53;
+  --muted-on-primary: #938d82;
+  --line: #cbc4b7;
+  --line-on-primary: #39352f;
+  --radius: 4px;
+  --font-heading: 'Besley', Georgia, 'Times New Roman', serif;
+  --font-body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
