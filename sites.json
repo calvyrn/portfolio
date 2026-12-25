@@ -466,5 +466,14 @@
   "Five-page Node.js site for a furniture, kitchen and door maker. Scroll walks you through a real 360° workshop from the timber store to the daylit finishing loft, then a depth-3D finishing photo, services with \"from\" prices, a pinned strip of recent work, a filterable portfolio with lightbox and a quote form with budget, timeline and photo upload.",
   "A custom shop sells trust in its hands and its space. Walking the real workshop, seeing prices up front and sending room photos with the first message turns browsers into quote requests the shop can price.",
   "Besley with Schibsted Grotesk; ebonized oak, linseed paper and a chalk-line blue from the logo. Real 360 photos, scroll director, depth-3D photo, Express 5 + EJS app exported to static HTML."
+ ],
+ [
+  "woodworking-configurator-3d",
+  "Furniture maker with a real-time 3D table configurator",
+  "High-end 3D",
+  "Furniture",
+  "Five-page Node.js site whose home page is a live 3D dining table: scroll around it, watch the mortise and tenon pull apart, then pick wood, edge, base, finish and size with a live price and lead time, and send that exact design with the quote request.",
+  "A custom table is a $5,000 decision made from a description. Seeing your own table in your wood and size, with an honest price range, and sending that design with the request, gives the shop a lead it can price in one call.",
+  "Cormorant Garamond with Geist; blackened steel, verdigris and limewash. Three.js table modelled in code with real mortise cavities, scanned PBR wood, soft shadows, scroll-staged camera and exploded joinery, Lenis. Express 5 + EJS app exported to static HTML."
  ]
 ]
